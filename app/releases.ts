@@ -12,8 +12,6 @@ export const DOWNLOAD_KEYS = [
   "S.tand-Android",
   "BTN",
   "TrackpadGuard",
-  "WhattoEat",
-  "WhattoEat-Android",
   "DenimDex-Android",
   "OurButton-Android",
   "Stargram-Android",
@@ -130,18 +128,6 @@ export const RELEASE_DOWNLOADS: Record<DownloadKey, ReleaseDownload> = {
     repo: "TrackpadGuard",
     assetPattern: /\.dmg$/i,
     fallbackUrl: "https://github.com/armsone/TrackpadGuard/releases/download/v2.0.6/TrackpadGuard-2.0.6.dmg",
-  },
-  WhattoEat: {
-    label: "오늘 뭐 먹지?? Mac",
-    repo: "WhattoEat",
-    assetPattern: /^WhattoEat-Mac-.*\.dmg$/i,
-    fallbackUrl: "https://github.com/armsone/WhattoEat/releases/download/v0.5.1/WhattoEat-Mac-0.5.1-202610061956.dmg",
-  },
-  "WhattoEat-Android": {
-    label: "오늘 뭐 먹지?? Android",
-    repo: "WhattoEat-Android",
-    assetPattern: /^WhattoEat-(?:Android-)?\d+\.\d+\.\d+\.apk$/i,
-    fallbackUrl: "https://github.com/armsone/WhattoEat-Android/releases/download/android-v0.5.4/WhattoEat-Android-0.5.4.apk",
   },
   "DenimDex-Android": {
     label: "DenimDex Android",

@@ -24,8 +24,6 @@
 | Stargram-Android | main | [a8c2de6c](https://github.com/armsone/Stargram-Android/commit/a8c2de6c1870cd33176cfc576a4abd4b0ad21c32) |
 | SuperThumbnail-MacOS | main | [433e34c2](https://github.com/armsone/SuperThumbnail-MacOS/commit/433e34c226dbacd066846b8558edf2ffcc634ac0) |
 | TrackpadGuard | main | [19d03d86](https://github.com/armsone/TrackpadGuard/commit/19d03d86aaf41a38897f39897954a2fa6d65dea1) |
-| WhattoEat | main | [c668dd5d](https://github.com/armsone/WhattoEat/commit/c668dd5d4f8e5315c009135b61bf5524e8e923f7) |
-| WhattoEat-Android | main | [01ec190d](https://github.com/armsone/WhattoEat-Android/commit/01ec190dd8ade9802ab0a3813eb5d60fa9290992) |
 
 ## Windows 안내와 스크립트
 

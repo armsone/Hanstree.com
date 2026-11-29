@@ -21,7 +21,6 @@ const INVENTORY_SLUGS = [
   "htoms-brief",
   "starmanager",
   "button",
-  "whattoeat",
 ];
 
 const VALID_STATUSES = ["pending", "selected", "rejected", "invited"];

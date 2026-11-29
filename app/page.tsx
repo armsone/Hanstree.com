@@ -63,7 +63,6 @@ const homeKoreanNames: Record<string, string> = {
   button: "아워버튼",
   starmanager: "스타그램",
   "minecraft-server": "나스오에스",
-  whattoeat: "오늘 뭐 먹지??",
   denimdex: "데님덱스",
   "alfred-navermap": "네이버 지도 길찾기",
   aibi: "아이비",

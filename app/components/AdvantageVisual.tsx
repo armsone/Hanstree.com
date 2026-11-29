@@ -41,7 +41,7 @@ const iconImages: Partial<Record<AdvantageVariant, string>> = {
   "people": "/apps/button/features/feature-03.webp",
   "bell": "/apps/button/features/feature-01.webp",
   "camera": "/apps/hanai/features/feature-05.webp",
-  "meal": "/apps/whattoeat/features/feature-02.webp",
+  "meal": "/icons/support-20260918.webp",
   "chat": "/apps/starmanager/features/feature-02.webp",
   "drive-eject": "/apps/cleanusb/icon-v2.webp",
   "storage-network": "/apps/nasfinder/features/feature-01.webp",

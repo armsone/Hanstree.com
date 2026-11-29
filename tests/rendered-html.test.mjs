@@ -45,18 +45,18 @@ test("server-renders the NasFinder.com homepage", async () => {
   assert.match(html, /AutoShorts/);
   for (const slug of [
     "nasfinder", "super-thumbnail", "hanclip", "stand", "btn", "trackpadguard",
-    "htoms-brief", "intosharp", "button", "starmanager", "minecraft-server", "whattoeat", "denimdex", "aibi", "autoshorts",
+    "htoms-brief", "intosharp", "button", "starmanager", "minecraft-server", "denimdex", "aibi", "autoshorts",
   ]) {
     assert.match(html, new RegExp(`/apps/${slug}/home-card\\.webp`), slug);
   }
   assert.doesNotMatch(html, /\/apps\/ccmb\/screens\/ios-dashboard\.jpg/);
   assert.match(html, /class="hero-product-image"/);
   assert.match(html, /class="app-row-representative"/);
-  assert.match(html, /What to Eat/);
+  assert.doesNotMatch(html, /What to Eat/);
   assert.match(html, /NasOS · Minecraft Server/);
-  assert.equal((html.match(/class="hero-product(?:\s|")/g) ?? []).length, 17);
+  assert.equal((html.match(/class="hero-product(?:\s|")/g) ?? []).length, 16);
   assert.match(html, /href="\/apps\/intosharp" class="hero-product hero-product-intosharp"[^>]*aria-label="인투샾 제품 자세히 보기"/);
-  assert.equal((html.match(/class="app-row-hit-area"/g) ?? []).length, 17);
+  assert.equal((html.match(/class="app-row-hit-area"/g) ?? []).length, 16);
   assert.match(html, /href="\/apps\/intosharp" class="app-row-hit-area" aria-label="인투샾 제품 자세히 보기"/);
   assert.match(html, />40<\/strong><span>현재 소개하는 제품/);
   assert.doesNotMatch(html, /플랫폼별 제공 버전/);
@@ -130,7 +130,7 @@ test("keeps every home product card title readable without ellipsis", async () =
 test("keeps every app detail hero focused on one clear entry path and a representative product scene", async () => {
   const slugs = [
     "nasfinder", "super-thumbnail", "hanclip", "stand", "btn", "trackpadguard",
-    "htoms-brief", "intosharp", "button", "starmanager", "minecraft-server", "whattoeat", "denimdex", "aibi",
+    "htoms-brief", "intosharp", "button", "starmanager", "minecraft-server", "denimdex", "aibi",
   ];
 
   for (const slug of slugs) {
@@ -662,28 +662,6 @@ test("renders current app release and TestFlight information", async () => {
   assert.doesNotMatch(hanClip, /android-editor-finish-pets\.png/);
 });
 
-test("reports the current WhattoEat TestFlight invitation and latest build review", async () => {
-  const [pageResponse, buildsResponse] = await Promise.all([
-    render("/apps/whattoeat"),
-    render("/api/testflight-builds"),
-  ]);
-  assert.equal(pageResponse.status, 200);
-  assert.equal(buildsResponse.status, 200);
-
-  const page = await pageResponse.text();
-  const builds = await buildsResponse.json();
-  const whattoeat = builds.builds.find((build) => build.slug === "whattoeat");
-
-  assert.match(page, /0\.5\.0 \(202609132101\)/);
-  assert.match(page, /0\.5\.0 Public Beta 승인/);
-  assert.match(page, /href="https:\/\/testflight\.apple\.com\/join\/A444RsAc"/);
-  assert.match(page, /TestFlight 바로 참여/);
-  assert.doesNotMatch(page, /최신 빌드는 Apple 심사를 기다리고 있습니다|기존 공개 링크 열기/);
-  assert.equal(whattoeat?.build, "202609132101");
-  assert.equal(whattoeat?.inviteUrl, "https://testflight.apple.com/join/A444RsAc");
-  assert.equal(whattoeat?.publicBetaState, "approved");
-});
-
 test("routes public download buttons through the allowlisted release redirect", async () => {
   const [unknown, missing] = await Promise.all([
     render("/api/release-download?app=Unknown-Repo"),
@@ -782,10 +760,7 @@ test("keeps verified public TestFlight data and excludes internal-only HtOMS", a
   assert.equal(bySlug.get("denimdex")?.expiresAt, "2026-12-31T07:59:00-08:00");
   assert.equal(bySlug.get("denimdex")?.inviteUrl, "https://testflight.apple.com/join/5pBrz6ME");
   assert.equal(bySlug.get("denimdex")?.publicBetaState, "approved");
-  assert.equal(bySlug.get("whattoeat")?.build, "202609132101");
-  assert.equal(bySlug.get("whattoeat")?.uploadedAt, "2026-09-13T05:09:41-07:00");
-  assert.equal(bySlug.get("whattoeat")?.expiresAt, "2026-12-12T04:09:41-08:00");
-  assert.equal(bySlug.get("whattoeat")?.publicBetaState, "approved");
+  assert.equal(bySlug.has("whattoeat"), false);
 });
 
 test("tracks every public download in the site counter with download wording", async () => {

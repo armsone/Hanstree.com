@@ -23,8 +23,6 @@
 | CCMB (Mac 은퇴 · HTT 이관) | - | CCMB | Mac 독립 앱 은퇴 · HTT 통합으로 이관 (/apps/htt 안내) |
 | BTN | [v2.0.3](https://github.com/armsone/BTN/releases/tag/v2.0.3) | BTN | release.json 추가 및 공개 내용 확인 |
 | TrackpadGuard | [v2.0.6](https://github.com/armsone/TrackpadGuard/releases/tag/v2.0.6) | TrackpadGuard | release.json 추가 및 공개 내용 확인 |
-| WhattoEat | [v0.5.1](https://github.com/armsone/WhattoEat/releases/tag/v0.5.1) | WhattoEat | release.json 추가 및 공개 내용 확인 |
-| WhattoEat-Android | [android-v0.5.4](https://github.com/armsone/WhattoEat-Android/releases/tag/android-v0.5.4) | WhattoEat-Android | release.json 추가 및 공개 내용 확인 |
 | DenimDex-Android | [android-v0.3.3](https://github.com/armsone/DenimDex-Android/releases/tag/android-v0.3.3) | DenimDex-Android | release.json 추가 및 공개 내용 확인 |
 | OurButton-Android | [android-v2.2.0](https://github.com/armsone/OurButton-Android/releases/tag/android-v2.2.0) | OurButton-Android | release.json 추가 및 공개 내용 확인 |
 | Stargram-Android | [android-v2.6.5](https://github.com/armsone/Stargram-Android/releases/tag/android-v2.6.5) | Stargram-Android | release.json 추가 및 공개 내용 확인 |
