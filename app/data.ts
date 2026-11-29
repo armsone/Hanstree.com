@@ -55,11 +55,13 @@ const appCatalog: AppData[] = [
     heroImage: "/apps/hana/icon.png",
     artwork: "intelligence",
     platforms: [
-      { name: "Android", status: "공개", detail: "Android 8.0 이상 · 허용된 계정 필요", url: releaseDownloadPath("Hana-Android"), downloadLabel: "Android용 APK 다운로드", availabilityNote: "설치 후 소유자가 허용한 하나 계정으로 로그인해야 합니다." },
-      { name: "iPhone · iPad", status: "TestFlight", detail: "0.6.16 (202611271519) · iOS·iPadOS 17+", url: "https://testflight.apple.com/join/ss4nfE3z", availabilityNote: "공개 TestFlight 링크로 Apple 승인을 마친 0.6.16 빌드에 참여할 수 있습니다. 정원은 10,000명입니다." },
+      { name: "Android", status: "공개", detail: "0.7.8 · Android 8.0 이상 · 허용된 계정 필요", url: releaseDownloadPath("Hana-Android"), downloadLabel: "Android용 APK 다운로드", availabilityNote: "설치 후 소유자가 허용한 하나 계정으로 로그인해야 합니다." },
+      { name: "iPhone · iPad", status: "TestFlight", detail: "0.6.16 (202611271519) 제공 중 · 최신 0.7.8 (202611291632) 외부 베타 심사 중 · iOS·iPadOS 17+", url: "https://testflight.apple.com/join/ss4nfE3z", availabilityNote: "공개 TestFlight 링크로 Apple 승인을 마친 0.6.16 빌드에 참여할 수 있습니다. 최신 0.7.8 빌드는 심사 중이며, 승인 전까지는 0.6.16 빌드가 제공됩니다. 정원은 10,000명입니다." },
     ],
     features: [
       { title: "휴대폰에서 하나와 대화", body: "하나를 열어 계정으로 로그인하고 놀이터의 대화를 이용합니다." },
+      { title: "오늘 뭐 먹지 식당 검색", body: "현재 위치나 직접 지정한 장소를 중심으로 주변 식당을 검색하고, 정사각형 사진을 눌러 상세 정보와 지도 선택을 확인합니다. 예시 음식 사진은 실제 식당 사진과 다를 수 있습니다." },
+      { title: "iPhone 잠금 화면 위젯", body: "지원되는 iPhone의 잠금 화면에 투명 인물 원형 위젯을 추가해 하나를 빠르게 열 수 있습니다." },
       { title: "필요한 자료 첨부", body: "기기에서 파일을 선택해 대화에 첨부할 수 있습니다." },
       { title: "음성으로 질문하고 답변 듣기", body: "기기의 음성 인식으로 질문을 준비하고 하나의 답변을 소리로 들을 수 있습니다. 음성 인식 처리는 기기와 설정에 따라 달라질 수 있습니다." },
     ],
@@ -69,13 +71,19 @@ const appCatalog: AppData[] = [
       { title: "하나에게 이야기하기", body: "질문을 입력하거나 음성으로 준비하고 필요한 파일을 첨부합니다." },
     ],
     progress: [
-      { state: "done", title: "Android 0.4.0 공개", body: "Android 8.0 이상용 설치 파일을 공개했습니다. 사용하려면 허용된 계정이 필요합니다." },
+      { state: "done", title: "Android 0.7.8 공개", body: "Android 8.0 이상용 설치 파일(APK)을 공개했습니다. 사용하려면 소유자가 허용한 계정이 필요합니다." },
+      { state: "active", title: "iPhone·iPad 0.7.8 외부 베타 심사 중", body: "최신 0.7.8 빌드(202611291632)가 Apple 외부 베타 심사 중입니다. 승인 전까지는 이전 승인 빌드인 0.6.16(202611271519)으로 공개 TestFlight 링크에서 참여할 수 있습니다(정원 10,000명)." },
       { state: "done", title: "iPhone·iPad 0.6.16 공개 베타 승인", body: "0.6.16 빌드 202611271519가 Apple 외부 베타 심사를 승인받아 공개 TestFlight 링크에서 참여할 수 있습니다(정원 10,000명)." },
+      { state: "done", title: "Android 0.4.0 공개", body: "Android 8.0 이상용 설치 파일을 공개했습니다. 사용하려면 허용된 계정이 필요합니다." },
+    ],
+    screenshots: [
+      { src: "/apps/hana/screens/nearby-restaurants-078.png", alt: "하나 '오늘 뭐 먹지' 서울시청 주변 식당 검색 화면", layout: "phone" },
     ],
     github: [],
     privacy: [
       "로그인 세션은 앱의 웹 저장소에 보관됩니다. 대화와 첨부 자료는 연결된 하나 서비스에서 처리합니다.",
       "음성 입력을 선택하면 기기 및 설정에 따라 Apple 또는 Android 음성 인식 서비스에서 음성을 처리할 수 있습니다.",
+      "위치 권한을 허용하거나 수동으로 위치를 지정한 경우, 식당 검색을 위해 검색 중심 좌표가 서비스에 전달됩니다.",
       "알림은 사용자가 허용한 경우에만 사용하며 기기 알림 식별자가 서비스에 등록될 수 있습니다.",
     ],
   },
