@@ -541,7 +541,7 @@ const appCatalog: AppData[] = [
     icon: "/apps/stand/icon.png",
     artwork: "clock",
     platforms: [
-      { name: "iOS · iPadOS", status: "TestFlight", detail: "iOS·iPadOS 17+", availabilityNote: "2.6.3(202611290011)은 Apple 외부 베타 심사 대기 중이며, 심사 완료 전까지 기존 공개 TestFlight 링크에서 2.5.9 승인 빌드로 참여할 수 있습니다." },
+      { name: "iOS · iPadOS", status: "TestFlight", detail: "iOS·iPadOS 17+", availabilityNote: "2.6.3(202611290011)이 Apple 외부 베타 승인을 받아 기존 공개 TestFlight 링크에서 최신 승인 빌드로 참여할 수 있습니다." },
       {
         name: "macOS",
         status: "공개",
@@ -594,7 +594,7 @@ const appCatalog: AppData[] = [
       { title: "Mac에서 시작", body: "공증된 DMG를 열고 S.tand를 응용 프로그램 폴더로 옮긴 뒤 실행합니다. 이후에는 앱이 업데이트를 확인하고 종료·교체 설치·재실행까지 이어서 처리합니다." },
     ],
     progress: [
-      { state: "done", title: "Android 2.6.13 공개 · iPhone·iPad 2.6.3 외부 베타 심사 제출", body: "휴대전화 가로 화면에서 플레이어와 시계를 나란히 보고, 플립 시계 숫자의 글꼴을 따로 선택할 수 있습니다. Android는 공식 APK로 받을 수 있습니다. iPhone·iPad 2.6.3은 외부 베타 심사 중이며, 공개 링크에서는 승인된 2.5.9를 이용할 수 있습니다." },
+      { state: "done", title: "Android 2.6.13 공개 · iPhone·iPad 2.6.3 외부 베타 승인", body: "휴대전화 가로 화면에서 플레이어와 시계를 나란히 보고, 플립 시계 숫자의 글꼴을 따로 선택할 수 있습니다. Android는 공식 APK로 받을 수 있습니다. iPhone·iPad 2.6.3(202611290011)은 Apple 외부 베타 승인을 받아 기존 공개 TestFlight 링크에서 참여할 수 있습니다." },
       { state: "done", title: "iPhone·iPad 2.5.9 외부 베타 승인", body: "build 202610081804가 Apple 외부 베타 심사 승인을 받아 기존 Public Beta 링크에서 참여할 수 있습니다. 화면 이탈 시 일시정지를 유지하고 복귀 후 직접 다시 재생하도록 바꿨으며, 빠방 카테고리를 빠방넷과 같은 순서로 맞췄습니다." },
       { state: "done", title: "Mac 2.5.9 공개", body: "화면 이탈 시 일시정지를 유지하고 복귀 후 직접 다시 재생하도록 바꿨습니다. 빠방 카테고리를 빠방넷과 같은 순서로 맞췄습니다. 이를 반영한 build 202610081804를 Apple 공증까지 마쳐 공개했습니다." },
       { state: "done", title: "Android·Google TV 2.6.7 공개", body: "화면 이탈 시 일시정지를 유지하고 복귀 후 직접 다시 재생하도록 바꿨습니다. 빠방 카테고리를 빠방넷과 같은 순서로 맞췄습니다. 이를 반영한 버전코드 404284 APK를 공개했습니다. 실제 기기에서 기존 데이터를 보존한 설치·재실행을 확인했습니다." },
