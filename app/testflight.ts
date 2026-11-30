@@ -25,7 +25,7 @@ export type TestFlightBuild = {
 // 확인되지 않은 날짜를 추정해서 입력하지 않습니다.
 // 나스파인더는 현재 빌드를 실시간 조회로만 보여 주고, 지난 빌드는 data.ts 진행 이력에 남깁니다.
 export const testFlightBuilds: TestFlightBuild[] = [
-  { slug: "nasfinder", appName: "나스파인더", build: "202611291626", uploadedAt: "2026-11-28T23:40:39-08:00", expiresAt: "2027-02-26T23:40:39-08:00", inviteUrl: "https://testflight.apple.com/join/3m3bhwJz", inviteAvailable: true, publicBetaState: "approved" },
+  { slug: "nasfinder", appName: "나스파인더", build: "202612010038", uploadedAt: "2026-11-30T14:17:36-08:00", expiresAt: "2027-02-28T14:17:36-08:00", inviteUrl: "https://testflight.apple.com/join/3m3bhwJz", inviteAvailable: true, publicBetaState: "waitingForReview" },
   { slug: "hanclip", appName: "한클립", build: "202611121250", uploadedAt: "2026-11-11T23:28:19-08:00", expiresAt: "2027-02-09T23:28:19-08:00", inviteUrl: "https://testflight.apple.com/join/m2YsgUJW", inviteAvailable: true, publicBetaState: "approved" },
   { slug: "stand", appName: "S.tand", build: "202611291626", uploadedAt: "2026-11-28T23:36:44-08:00", expiresAt: "2027-02-26T23:36:44-08:00", inviteAvailable: true, inviteUrl: "https://testflight.apple.com/join/mGUYTjdp", publicBetaState: "approved" },
   { slug: "starmanager", appName: "Stargram", build: "202610030015", uploadedAt: "2026-10-03T00:50:00+09:00", expiresAt: "2027-01-01T00:50:00+09:00", inviteUrl: "https://testflight.apple.com/join/nzmW4WxW", inviteAvailable: true, publicBetaState: "approved" },
