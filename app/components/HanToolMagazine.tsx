@@ -381,8 +381,7 @@ export async function HanToolPage({ app }: { app: AppData }) {
               <div className={styles.proseColumn}>
                 <p>
                   메뉴 막대 아이콘을 누르거나 단축키(기본 Command 두 번 연타 또는 ⇧⌃⌥⌘B)를 누르면 하나의
-                  단정한 통합 작업 창이 나타납니다. 창을 열었을 때 가장 먼저 마주하는 것은 광활하고 빠른
-                  통합 브라우저입니다. 여기서 왼쪽 사이드바를 통해 한 번의 탭으로 다운로드 내역, 플래너,
+                  단정한 통합 작업 창이 나타납니다. 한브라는 라운지 홈에서 시작합니다. 열어 둔 탭을 유지하면서 날씨와 시각, 뉴스 브리핑을 보고, 하나에 로그인하면 다른 회원이 공유한 즐겨찾기와 한마디도 읽을 수 있습니다. 여기서 왼쪽 사이드바를 통해 한 번의 탭으로 다운로드 내역, 플래너,
                   AI 비서, 그리고 시스템 도구로 전환할 수 있습니다.
                 </p>
                 <p>
@@ -922,7 +921,7 @@ export async function HanToolPage({ app }: { app: AppData }) {
                 <div className={styles.faqContent}>
                   <p>
                     한툴은 공식 웹사이트에서 서명된 DMG를 내려받아 응용 프로그램 폴더로 옮기면 바로 설치하여 사용할 수 있습니다.
-                    별도의 한툴 자체 계정 가입 절차는 없으며, 브라우저와 내장 도구를 즉시 활용할 수 있습니다. AI 비서 패널의 경우
+                    별도의 한툴 자체 계정 가입 절차는 없으며, 브라우저와 내장 도구를 즉시 활용할 수 있습니다. 라운지에서 회원의 공유 글을 읽거나 글을 올릴 때는 하나 로그인이 필요합니다. AI 비서 패널의 경우
                     사용자가 각 AI 서비스 공식 웹사이트에서 기존에 보유한 로그인 세션과 개별 서비스 이용 약관에 따라 직접 연결하여 이용합니다.
                   </p>
                 </div>
@@ -1035,7 +1034,7 @@ export async function HanToolPage({ app }: { app: AppData }) {
               <div className={styles.footNavLeft}>
                 <strong>한툴 HanTool</strong>
                 <span style={{ color: "var(--muted, #6e6d65)", fontSize: "0.84rem" }}>
-                  Hanstree Flagship Mac Workspace · 1.27.0
+                  Hanstree Flagship Mac Workspace · <ReleaseVersion platform={mac} appSlug={app.slug} />
                 </span>
               </div>
               <div className={styles.footNavLinks}>
