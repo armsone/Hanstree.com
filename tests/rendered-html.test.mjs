@@ -42,10 +42,10 @@ test("server-renders the NasFinder.com homepage", async () => {
   assert.match(html, /HtOMS Brief/);
   assert.match(html, /Button/);
   assert.match(html, /AIBI/);
-  assert.match(html, /AutoShorts/);
+  assert.doesNotMatch(html, /href="\/apps\/(?:autoshorts|cleanusb|alfred-navermap)(?:["/#?])/);
   for (const slug of [
     "nasfinder", "super-thumbnail", "hanclip", "stand", "btn", "trackpadguard",
-    "htoms-brief", "intosharp", "button", "starmanager", "minecraft-server", "denimdex", "aibi", "autoshorts",
+    "htoms-brief", "intosharp", "button", "starmanager", "minecraft-server", "denimdex", "aibi",
   ]) {
     assert.match(html, new RegExp(`/apps/${slug}/home-card\\.webp`), slug);
   }

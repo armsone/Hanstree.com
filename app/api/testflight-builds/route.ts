@@ -105,15 +105,17 @@ async function readMarketingVersion(buildId: string, token: string) {
 // 최신 빌드가 심사 중이어도 공개 링크로 지금 설치할 수 있는 빌드는 따로 찾습니다. 읽기 전용 조회만 사용합니다.
 // 기존 Public Beta 그룹(정적 목록의 공개 링크와 일치) 소속의, 처리 완료·만료 전·외부 승인(BETA_APPROVED/IN_BETA_TESTING) 최신 빌드만 인정합니다.
 // 조회가 실패하거나 확인되지 않으면 null이며, 이는 링크 폐쇄를 뜻하지 않고 화면에서 버전만 표시하지 않습니다.
-async function readApprovedBuild(appId: string, inviteUrl: string | null, token: string): Promise<TestFlightApprovedBuild | null> {
-  if (!inviteUrl) return null;
+async function readPublicGroup(appId: string, inviteUrl: string | null, token: string): Promise<{ inviteAvailable?: boolean; approvedBuild: TestFlightApprovedBuild | null }> {
+  if (!inviteUrl) return { inviteAvailable: false, approvedBuild: null };
+  let inviteAvailable: boolean | undefined;
   try {
     const groups = await appStoreRequest<{ publicLink?: string | null; publicLinkEnabled?: boolean; isInternalGroup?: boolean }>(
       `/apps/${encodeURIComponent(appId)}/betaGroups?fields[betaGroups]=publicLink,publicLinkEnabled,isInternalGroup&limit=50`,
       token,
     );
     const group = groups.data.find((item) => !item.attributes.isInternalGroup && item.attributes.publicLinkEnabled !== false && item.attributes.publicLink === inviteUrl);
-    if (!group) return null;
+    if (!group) return { inviteAvailable: false, approvedBuild: null };
+    inviteAvailable = true;
     const builds = await appStoreRequest<{
       version: string;
       uploadedDate: string;
@@ -133,16 +135,16 @@ async function readApprovedBuild(appId: string, inviteUrl: string | null, token:
       if (detail?.attributes.externalBuildState !== "BETA_APPROVED" && detail?.attributes.externalBuildState !== "IN_BETA_TESTING") continue;
       const versionId = build.relationships?.preReleaseVersion?.data?.id;
       const version = builds.included?.find((item) => item.type === "preReleaseVersions" && item.id === versionId)?.attributes.version;
-      return {
+      return { inviteAvailable, approvedBuild: {
         build: build.attributes.version,
         marketingVersion: typeof version === "string" && /^\d+(?:\.\d+){1,3}$/.test(version) ? version : null,
         uploadedAt: build.attributes.uploadedDate,
         expiresAt: build.attributes.expirationDate ?? null,
-      };
+      } };
     }
-    return null;
+    return { inviteAvailable, approvedBuild: null };
   } catch {
-    return null;
+    return { inviteAvailable, approvedBuild: null };
   }
 }
 
@@ -176,11 +178,7 @@ async function readLatestBuild(source: (typeof APP_SOURCES)[number], token: stri
   const detailId = build.relationships?.buildBetaDetail?.data?.id ?? build.id;
   const externalBuildState = builds.included?.find((item) => item.type === "buildBetaDetails" && item.id === detailId)?.attributes.externalBuildState;
   const publicBetaState = publicBetaStateFromBuild(reviewState, externalBuildState, build.attributes.processingState);
-  const newestExpired = Boolean(build.attributes.expired) || Boolean(build.attributes.expirationDate && new Date(build.attributes.expirationDate).getTime() <= Date.now());
-  // 최신 빌드가 승인됐으면 그 빌드가 설치 가능한 빌드이고, 아니면 공개 그룹에서 승인된 이전 빌드를 찾습니다.
-  const approvedBuild: TestFlightApprovedBuild | null = publicBetaState === "approved"
-    ? newestExpired ? null : { build: build.attributes.version, marketingVersion, uploadedAt: build.attributes.uploadedDate, expiresAt: build.attributes.expirationDate ?? null }
-    : await readApprovedBuild(app.id, fallback?.inviteUrl ?? null, token);
+  const { inviteAvailable, approvedBuild } = await readPublicGroup(app.id, fallback?.inviteUrl ?? null, token);
 
   return {
     slug: source.slug,
@@ -190,7 +188,7 @@ async function readLatestBuild(source: (typeof APP_SOURCES)[number], token: stri
     uploadedAt: build.attributes.uploadedDate,
     expiresAt: build.attributes.expirationDate ?? null,
     inviteUrl: fallback?.inviteUrl ?? null,
-    inviteAvailable: fallback?.inviteAvailable,
+    inviteAvailable,
     publicBetaState,
     approvedBuild,
   };
@@ -201,7 +199,7 @@ export async function GET() {
   try {
     const token = await createToken();
     const settled = await Promise.allSettled(APP_SOURCES.map((source) => readLatestBuild(source, token)));
-    // slug 기준으로 병합해, 일부 앱만 조회에 성공해도 나머지는 검증된 정적 정보를 유지합니다.
+    // slug 기준으로 병합해, 일부 앱만 조회에 성공해도 조회하지 못한 앱은 초대 주소만 유지합니다.
     const liveBySlug = new Map<TestFlightBuild["slug"], TestFlightBuild>();
     for (const result of settled) {
       if (result.status === "fulfilled") liveBySlug.set(result.value.slug, result.value);

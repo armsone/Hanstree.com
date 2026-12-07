@@ -395,6 +395,96 @@
     "height": 1323,
     "srcSet": "/optimized/1a9882fb6cebb0de-128.webp 128w, /apps/hanstree-workroom/screens/login-019.png 518w"
   },
+  "/apps/hantool/guide-art/browser.webp": {
+    "src": "/optimized/bd2cc4301787c756-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/bd2cc4301787c756-128.webp 128w, /optimized/bd2cc4301787c756-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/capture.webp": {
+    "src": "/optimized/a2813e77f5966421-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/a2813e77f5966421-128.webp 128w, /optimized/a2813e77f5966421-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/care.webp": {
+    "src": "/optimized/eb132ecf0be6e296-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/eb132ecf0be6e296-128.webp 128w, /optimized/eb132ecf0be6e296-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/clipboard.webp": {
+    "src": "/optimized/e449f4e3bc50d578-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/e449f4e3bc50d578-128.webp 128w, /optimized/e449f4e3bc50d578-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/dictation.webp": {
+    "src": "/optimized/751943398758c7ae-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/751943398758c7ae-128.webp 128w, /optimized/751943398758c7ae-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/download.webp": {
+    "src": "/optimized/1325d7f4ec02da36-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/1325d7f4ec02da36-128.webp 128w, /optimized/1325d7f4ec02da36-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/keyboard.webp": {
+    "src": "/optimized/8513dd788d5954bf-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/8513dd788d5954bf-128.webp 128w, /optimized/8513dd788d5954bf-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/lounge.webp": {
+    "src": "/optimized/77eae13e43054893-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/77eae13e43054893-128.webp 128w, /optimized/77eae13e43054893-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/planner.webp": {
+    "src": "/optimized/2138c23577fb481c-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/2138c23577fb481c-128.webp 128w, /optimized/2138c23577fb481c-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/recording-choice.webp": {
+    "src": "/optimized/8c78c2b944bbe2c4-920.webp",
+    "width": 920,
+    "height": 308,
+    "srcSet": "/optimized/8c78c2b944bbe2c4-128.webp 128w, /optimized/8c78c2b944bbe2c4-640.webp 640w, /optimized/8c78c2b944bbe2c4-920.webp 920w"
+  },
+  "/apps/hantool/guide-art/server.webp": {
+    "src": "/optimized/6a715cc69d1008e3-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/6a715cc69d1008e3-128.webp 128w, /optimized/6a715cc69d1008e3-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/settings.webp": {
+    "src": "/optimized/3f5bc53258f463f5-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/3f5bc53258f463f5-128.webp 128w, /optimized/3f5bc53258f463f5-440.webp 440w"
+  },
+  "/apps/hantool/guide-art/studio.webp": {
+    "src": "/optimized/6819dd2a2cb5ff76-1440.webp",
+    "width": 1440,
+    "height": 810,
+    "srcSet": "/optimized/6819dd2a2cb5ff76-128.webp 128w, /optimized/6819dd2a2cb5ff76-640.webp 640w, /optimized/6819dd2a2cb5ff76-1280.webp 1280w, /optimized/6819dd2a2cb5ff76-1440.webp 1440w"
+  },
+  "/apps/hantool/guide-art/trackpad-region.webp": {
+    "src": "/optimized/d0f577f78febed75-760.webp",
+    "width": 760,
+    "height": 475,
+    "srcSet": "/optimized/d0f577f78febed75-128.webp 128w, /optimized/d0f577f78febed75-640.webp 640w, /optimized/d0f577f78febed75-760.webp 760w"
+  },
+  "/apps/hantool/guide-art/translate.webp": {
+    "src": "/optimized/dcfac547e74521ab-440.webp",
+    "width": 440,
+    "height": 440,
+    "srcSet": "/optimized/dcfac547e74521ab-128.webp 128w, /optimized/dcfac547e74521ab-440.webp 440w"
+  },
   "/apps/hantool/icon.png": {
     "src": "/optimized/56a916ae2aa1c4a6-1254.webp",
     "width": 1254,

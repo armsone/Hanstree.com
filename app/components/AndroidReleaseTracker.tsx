@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "./SiteImage";
+import { appCardIconBySlug } from "../media";
 import { useEffect, useState } from "react";
 import { AdvantageVisual, type AdvantageVariant } from "./AdvantageVisual";
 import { ClientDownloadQrCode } from "./ClientDownloadQrCode";
@@ -101,7 +102,7 @@ export function AndroidReleaseTracker() {
           const { productVersion, buildNumber, internalCode } = releaseIdentityFor(release);
           const displayName = release.appName;
           return <article className="android-release-card" key={release.repo}>
-            <div className="android-release-head"><span className="android-app-mark"><Image className="release-app-icon" src={`/apps/${appSlug}/icon-card.webp`} alt={`${displayName} 앱 아이콘`} width={256} height={256} sizes="56px" unoptimized /><span className="android-platform-badge"><img src="/brands/android.svg" alt="Android" /></span></span><div><p>{release.repo}</p><h3>{displayName}</h3></div></div>
+            <div className="android-release-head"><span className="android-app-mark"><Image className="release-app-icon" src={appCardIconBySlug(appSlug)} alt={`${displayName} 앱 아이콘`} width={256} height={256} sizes="56px" unoptimized /><span className="android-platform-badge"><img src="/brands/android.svg" alt="Android" /></span></span><div><p>{release.repo}</p><h3>{displayName}</h3></div></div>
             {release.available ? <>
               <div className="android-version"><strong>{productVersion}</strong><span>{release.verificationSource === "github-live" ? "최신 확인 공개판" : "마지막 확인 공개판"}</span></div>
               <dl>

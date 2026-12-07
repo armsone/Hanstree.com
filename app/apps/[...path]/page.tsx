@@ -14,11 +14,10 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { AdvantageVisual, type AdvantageVariant } from "../../components/AdvantageVisual";
 import { AppDownloadCta } from "../../components/AppDownloadCta";
 import { AppArtwork, AppHeroArtwork, AppIcon } from "../../components/AppVisuals";
-import { CleanUSBPage } from "../../components/CleanUSBPage";
 import { HanToolPage } from "../../components/HanToolMagazine";
 import { ContactReveal } from "../../components/ContactReveal";
 import { DownloadQrCode } from "../../components/DownloadQrCode";
-import { apps, familyApps, findApp, productFamilyOf, type AppData } from "../../data";
+import { apps, familyApps, findApp, integratedHanToolFeatures, productFamilyOf, type AppData } from "../../data";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
 import { testFlightBuilds } from "../../testflight";
 import { getSiteBrand } from "../../site-brand";
@@ -28,6 +27,46 @@ type RouteProps = { params: Promise<{ path: string[] }> };
 const campaignSlugs = new Set(["super-thumbnail", "hanclip", "stand", "intosharp", "barobogi"]);
 
 const contentVisuals: Record<string, AdvantageVariant> = {
+  "재료 선택과 만들기": "folder-pick",
+  "영상 제작: 예고편과 뮤직비디오": "film-reel",
+  "음악 선택과 배경음악 자동 조절": "music-timeline",
+  "편집본 자동저장과 이어하기": "resume-progress",
+  "파일 작업과 지원 제한 안내": "doc-scroll",
+  "Android 좋은 사진 고르기": "photo-stack",
+  "계정으로 로그인": "lock-local",
+  "하나에게 이야기하기": "chat",
+  "팀원에게 개발 맡기기": "people",
+  "릴리즈 기록 자동 갱신": "clock-refresh",
+  "답글과 내 알림 확인": "bell",
+  "대화로 게시 요청": "chat",
+  "마스터가 수정하고 릴리즈": "check-badge",
+  "백업과 협업": "archive-stack",
+  "작업실 열기": "homepage-flag",
+  "프로젝트 만들기": "folder-pick",
+  "팀장에게 요청": "chat",
+  "파일과 결과 확인": "check-source",
+  "이미지 확인과 공유": "photo-stack",
+  "즐겨찾기와 일상을 라운지에 나누기": "heart-share",
+  "앱 설치와 시스템 권한 허용": "shield-safe",
+  "한툴 작업 창 열기와 사용 방법 확인": "two-panels",
+  "원하는 모듈과 세부 기능 켜기": "toggle-control",
+  "기능별 단축키와 입력 변환 활용": "keyboard-lock",
+  "통합 브라우저와 단축키 활용(macOS 15.4+)": "search-bar",
+  "비서 사이드 패널과 명령어 활용": "two-panels",
+  "플래너에게 작업 맡기기": "people",
+  "기존 데이터 자동 재사용과 원본 보존": "vault-ready",
+  "자원 정리 시 선택 점검과 최종 확인": "check-badge",
+  "화면 캡처·녹화 사용하기": "camera",
+  "오프라인 받아쓰기 시작과 종료": "sermon-mic",
+  "Mac 관리 지금 점검과 개인 파일 정리": "mac-local",
+  "Mac 환경은 한툴 이용 안내": "mac-local",
+  "압축 풀고 로드": "archive-stack",
+  "처음 한 번 준비": "settings",
+  "업데이트": "clock-refresh",
+  "TestFlight 설치 안내": "download",
+  "화면 번역 단축어 받기": "download",
+  "사진·클립보드로 번역": "photo-stack",
+  "인앱 웹보기와 번역 제공자 고르기": "search-bar",
   "연결 추가": "storage-network",
   "탐색과 미리보기": "eye-browse",
   "폰하드와 전송": "phone-drive",
@@ -366,7 +405,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   const app = findApp(path[0]);
   if (!app) return {};
   const isLegacyHantoolSlug = ["htt", "btn", "backtonormal", "trackpadguard", "inputmate", "htd"].includes(path[0]);
-  const canonicalSlug = isLegacyHantoolSlug ? "hantool" : path[0];
+  const canonicalSlug = isLegacyHantoolSlug || integratedHanToolFeatures.has(path[0]) ? "hantool" : path[0];
   const section = path[1];
   const suffix = section === "privacy" ? "개인정보처리방침" : section === "terms" ? "이용약관" : section === "support" ? "지원" : section === "data-deletion" ? "데이터 삭제" : section === "google-oauth" ? "Google API Use & Data Handling" : null;
   const title = suffix ? `${app.name} ${suffix}` : `${app.name} — ${app.tagline}`;
@@ -386,6 +425,11 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
 
 export default async function AppRoute({ params }: RouteProps) {
   const { path } = await params;
+  const feature = integratedHanToolFeatures.get(path[0]);
+  if (feature) {
+    const section = path.slice(1).join("/");
+    permanentRedirect(section ? `/apps/hantool/${section}` : `/apps/hantool#${feature}`);
+  }
   if (path[0] === "ccmb") {
     permanentRedirect("/apps/hana");
   }
@@ -400,7 +444,6 @@ export default async function AppRoute({ params }: RouteProps) {
   if (section === "google-oauth" && app.slug !== "nasfinder") notFound();
   if (section && !["privacy", "terms", "support", "data-deletion", "google-oauth"].includes(section)) notFound();
   if (section === "google-oauth") return <GoogleOAuthPage />;
-  if (app.slug === "cleanusb" && !section) return <CleanUSBPage app={app} />;
   if (app.slug === "hantool" && !section) return <HanToolPage app={app} />;
   if (section) return <InfoPage app={app} section={section} />;
 
@@ -742,7 +785,7 @@ function ProductSpotlight({ app }: { app: NonNullable<ReturnType<typeof findApp>
         </div>
         <div className="product-promo-image product-promo-artwork reveal"><AppArtwork app={app} mode="spotlight" /><div className="product-promo-image-label"><span>{app.eyebrow}</span><strong>{app.slug === "hanai" ? "기억과 지식이 모이는 규장각" : app.tagline}</strong></div></div>
         <div className="product-promo-facts reveal" aria-label={`${app.name}이 주는 핵심 가치`}>
-          {app.features.slice(0, app.slug === "alfred-navermap" ? 4 : 3).map((feature, index) => <p key={feature.title}><strong>{String(index + 1).padStart(2, "0")}</strong><span>{feature.title}</span></p>)}
+          {app.features.slice(0, 3).map((feature, index) => <p key={feature.title}><strong>{String(index + 1).padStart(2, "0")}</strong><span>{feature.title}</span></p>)}
         </div>
       </div>
     </section>
@@ -1205,7 +1248,31 @@ function NasFinderPromotion() {
   );
 }
 
+const productSupport: Record<string, { checks: string[]; report: string }> = {
+  hanai: {
+    checks: ["Swift Package 또는 Kotlin/JVM 가운데 프로젝트가 사용하는 배포판과 버전을 확인하세요.", "문제가 생긴 입력으로 다시 실행해 기대한 결과와 실제 결과를 비교하세요."],
+    report: "사용한 패키지·모델 버전, 실행 환경과 재현 가능한 최소 입력을 알려주세요.",
+  },
+  aibi: {
+    checks: ["아이비를 연결한 앱에서 AI 제공사 로그인 상태와 현재 페이지를 확인하세요.", "어느 단계에서 요청 전송 또는 답변 수신이 멈췄는지 확인하세요."],
+    report: "호스트 앱, AI 제공사, 운영체제와 멈춘 단계를 적어 주세요. 로그인 세션이나 실제 대화 내용은 보내지 마세요.",
+  },
+  "hanstree-workroom": {
+    checks: ["사용 중인 브라우저와 소유자로부터 허용받은 계정을 확인하세요.", "작업 목록과 해당 작업의 상태를 확인한 뒤, 저장 전 입력을 보존하고 화면을 다시 여세요."],
+    report: "브라우저 이름, 화면에 표시된 상태와 문제가 난 단계를 알려주세요. 비공개 작업 내용과 서버 주소는 가려 주세요.",
+  },
+  intosharp: {
+    checks: ["브라우저에서 공식 주소를 열고, 처음 문제가 나타난 화면을 확인하세요.", "다른 페이지가 열리는지 확인해 사이트 전체의 문제와 특정 화면의 문제를 구분하세요."],
+    report: "기기, 브라우저 이름, 오류가 나타난 공개 페이지와 선택한 메뉴를 알려주세요.",
+  },
+  "minecraft-server": {
+    checks: ["NasOS 서버 설정과 한스트리 마을 행동 팩 중 사용하는 배포물을 확인하세요.", "서버 또는 게임의 버전과 내려받은 파일 버전을 비교하세요."],
+    report: "배포물 이름, 서버·게임 버전, 문제가 나타난 설치 단계를 알려주세요.",
+  },
+};
+
 function InfoPage({ app, section }: { app: NonNullable<ReturnType<typeof findApp>>; section: string }) {
+  const support = productSupport[app.slug];
   const isPrivacy = section === "privacy";
   const isTerms = section === "terms";
   const isDeletion = section === "data-deletion";
@@ -1347,15 +1414,15 @@ function InfoPage({ app, section }: { app: NonNullable<ReturnType<typeof findApp
             <LegalSection title="먼저 확인할 내용"><ul><li>공식 주소 https://ppabang.net에서 빠방넷을 엽니다.</li><li>YouTube 영상을 원활히 재생할 수 있도록 네트워크 연결 상태를 확인합니다.</li><li>Google TV에서는 별도 로그인이나 연결 없이 리모컨 방향키로 카테고리를 이동하며 쇼츠를 선택합니다.</li><li>빠방넷은 Google 계정 로그인이나 연결 없이 동작합니다. 과거에 Google 연결을 사용했던 경우 Google 계정 보안 설정에서 기존 권한을 철회할 수 있습니다.</li></ul></LegalSection>
             <LegalSection title="저장 정보 정리"><p>빠방넷에 저장된 시청 기록과 최근 영상 정보는 브라우저의 ppabang.net 사이트 데이터를 삭제하면 함께 제거됩니다.</p></LegalSection>
           </> : <>
-            <LegalSection title="먼저 확인할 내용"><ul><li>앱과 운영체제를 최신 버전으로 업데이트합니다.</li><li>필요한 권한과 네트워크 연결 상태를 확인합니다.</li><li>앱을 완전히 종료한 뒤 다시 실행합니다.</li><li>같은 문제가 반복되면 재현 단계를 기록합니다.</li></ul></LegalSection>
-            <LegalSection title="오류를 알려주실 때"><p>앱 버전, 기기와 운영체제, 사용한 기능, 재현 단계와 예상한 결과를 적어 주세요. 화면이나 로그에 계정·서버·파일 등 개인 정보가 있다면 반드시 가려 주세요.</p></LegalSection>
+            <LegalSection title="먼저 확인할 내용"><ul>{(support?.checks ?? ["제품 페이지에서 현재 기기와 설치 버전의 지원 범위를 확인하세요.", "문제가 생긴 기능의 권한과 연결 상태를 확인하고 재현 단계를 기록하세요."]).map((check) => <li key={check}>{check}</li>)}</ul></LegalSection>
+            <LegalSection title="오류를 알려주실 때"><p>{support?.report ?? "앱 버전, 기기와 운영체제, 사용한 기능, 재현 단계와 예상한 결과를 적어 주세요."} 화면이나 로그를 첨부할 때는 개인정보를 가려 주세요.</p></LegalSection>
           </>}
           <div className="support-options">
             {app.github.map((url) => <Link className="button button-primary" href={`${url}/issues`} key={url}>GitHub에 제보하기 <span aria-hidden="true">↗</span></Link>)}
             <ContactReveal />
           </div>
         </>}
-        <p className="policy-note">시행일: 2026년 8월 14일 · 마지막 변경일: {(isPrivacy || isDeletion) && app.privacyUpdatedAt ? app.privacyUpdatedAt : "2026년 9월 18일"}</p>
+        {(isPrivacy || isTerms || isDeletion) && <p className="policy-note">시행일: 2026년 8월 14일 · 마지막 변경일: {(isPrivacy || isDeletion) && app.privacyUpdatedAt ? app.privacyUpdatedAt : "2026년 9월 18일"}</p>}
       </article>
       <SiteFooter currentPageName={app.name} />
     </main>

@@ -16,21 +16,20 @@ export type TestFlightBuild = {
   expiresAt?: string | null;
   inviteUrl: string | null;
   inviteAvailable?: boolean;
-  publicBetaState: "approved" | "waitingForReview" | "rejected" | "needsExternalBuild" | "needsReviewAccount" | "internalOnly";
+  publicBetaState: "unverified" | "approved" | "waitingForReview" | "rejected" | "needsExternalBuild" | "needsReviewAccount" | "internalOnly";
   // ASC 실시간 조회로만 채웁니다(정적 목록에는 없음). 확인된 승인 빌드가 없으면 null이며, 링크 폐쇄를 뜻하지 않습니다.
   approvedBuild?: TestFlightApprovedBuild | null;
 };
 
-// TestFlight 업로드가 확인되면 이 목록의 빌드 번호와 ISO 8601 시각만 갱신합니다.
-// 확인되지 않은 날짜를 추정해서 입력하지 않습니다.
-// 나스파인더는 현재 빌드를 실시간 조회로만 보여 주고, 지난 빌드는 data.ts 진행 이력에 남깁니다.
+// 초대 주소는 제품 식별 정보입니다. 최신 업로드·사용 기한·승인 상태는
+// App Store Connect 응답을 받을 때만 표시합니다.
 export const testFlightBuilds: TestFlightBuild[] = [
-  { slug: "nasfinder", appName: "나스파인더", build: "202612010038", uploadedAt: "2026-11-30T14:17:36-08:00", expiresAt: "2027-02-28T14:17:36-08:00", inviteUrl: "https://testflight.apple.com/join/3m3bhwJz", inviteAvailable: true, publicBetaState: "waitingForReview" },
-  { slug: "hanclip", appName: "한클립", build: "202611121250", uploadedAt: "2026-11-11T23:28:19-08:00", expiresAt: "2027-02-09T23:28:19-08:00", inviteUrl: "https://testflight.apple.com/join/m2YsgUJW", inviteAvailable: true, publicBetaState: "approved" },
-  { slug: "stand", appName: "S.tand", build: "202611291626", uploadedAt: "2026-11-28T23:36:44-08:00", expiresAt: "2027-02-26T23:36:44-08:00", inviteAvailable: true, inviteUrl: "https://testflight.apple.com/join/mGUYTjdp", publicBetaState: "approved" },
-  { slug: "starmanager", appName: "Stargram", build: "202610030015", uploadedAt: "2026-10-03T00:50:00+09:00", expiresAt: "2027-01-01T00:50:00+09:00", inviteUrl: "https://testflight.apple.com/join/nzmW4WxW", inviteAvailable: true, publicBetaState: "approved" },
-  { slug: "button", appName: "OurButton", build: "202610141355", uploadedAt: "2026-10-14T01:33:36-07:00", expiresAt: "2027-01-12T00:33:36-08:00", inviteUrl: "https://testflight.apple.com/join/RKcxgTkc", inviteAvailable: true, publicBetaState: "waitingForReview" },
-  { slug: "denimdex", appName: "데님덱스", build: "202610030015", uploadedAt: "2026-10-02T08:59:00-07:00", expiresAt: "2026-12-31T07:59:00-08:00", inviteUrl: "https://testflight.apple.com/join/5pBrz6ME", inviteAvailable: true, publicBetaState: "approved" },
-  { slug: "barobogi", appName: "바로보기", build: "43", uploadedAt: "2026-10-12T05:55:10-07:00", expiresAt: "2027-01-10T04:55:10-08:00", inviteUrl: "https://testflight.apple.com/join/98v2mG4q", inviteAvailable: true, publicBetaState: "approved" },
-  { slug: "hana", appName: "하나", build: "202611291632", uploadedAt: "2026-11-29T00:23:15-08:00", expiresAt: "2027-02-27T00:23:15-08:00", inviteUrl: "https://testflight.apple.com/join/ss4nfE3z", inviteAvailable: true, publicBetaState: "approved" },
+  { slug: "nasfinder", appName: "나스파인더", inviteUrl: "https://testflight.apple.com/join/3m3bhwJz", build: null, uploadedAt: null, publicBetaState: "unverified" },
+  { slug: "hanclip", appName: "한클립", inviteUrl: "https://testflight.apple.com/join/m2YsgUJW", build: null, uploadedAt: null, publicBetaState: "unverified" },
+  { slug: "stand", appName: "S.tand", inviteUrl: "https://testflight.apple.com/join/mGUYTjdp", build: null, uploadedAt: null, publicBetaState: "unverified" },
+  { slug: "starmanager", appName: "Stargram", inviteUrl: "https://testflight.apple.com/join/nzmW4WxW", build: null, uploadedAt: null, publicBetaState: "unverified" },
+  { slug: "button", appName: "OurButton", inviteUrl: "https://testflight.apple.com/join/RKcxgTkc", build: null, uploadedAt: null, publicBetaState: "unverified" },
+  { slug: "denimdex", appName: "데님덱스", inviteUrl: "https://testflight.apple.com/join/5pBrz6ME", build: null, uploadedAt: null, publicBetaState: "unverified" },
+  { slug: "barobogi", appName: "바로보기", inviteUrl: "https://testflight.apple.com/join/98v2mG4q", build: null, uploadedAt: null, publicBetaState: "unverified" },
+  { slug: "hana", appName: "하나", inviteUrl: "https://testflight.apple.com/join/ss4nfE3z", build: null, uploadedAt: null, publicBetaState: "unverified" },
 ];

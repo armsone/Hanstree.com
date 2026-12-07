@@ -6,6 +6,17 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const requested = new URL(request.url).searchParams.get("app");
+  const integratedFeatures: Record<string, string> = {
+    "CleanUSB-MacOS": "care",
+    "Alfred-NaverMap": "browser",
+    AutoShorts: "browser",
+  };
+  if (requested && Object.hasOwn(integratedFeatures, requested)) {
+    return new Response(null, {
+      status: 308,
+      headers: { Location: `/apps/hantool#${integratedFeatures[requested]}` },
+    });
+  }
   if (requested === "CCMB" || requested === "CCMB-Android") {
     return Response.json({ error: "지원하지 않는 다운로드 항목입니다." }, { status: 404 });
   }

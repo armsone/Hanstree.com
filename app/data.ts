@@ -56,14 +56,14 @@ const appCatalog: AppData[] = [
     artwork: "intelligence",
     platforms: [
       { name: "Android", status: "공개", detail: "0.7.8 · Android 8.0 이상 · 허용된 계정 필요", url: releaseDownloadPath("Hana-Android"), downloadLabel: "Android용 APK 다운로드", availabilityNote: "설치 후 소유자가 허용한 하나 계정으로 로그인해야 합니다." },
-      { name: "iPhone · iPad", status: "TestFlight", detail: "0.7.8 (202611291632) 공개 베타 · iOS·iPadOS 17+", url: "https://testflight.apple.com/join/ss4nfE3z", availabilityNote: "공개 TestFlight 링크로 Apple 승인을 마친 0.7.8(202611291632) 빌드에 참여할 수 있습니다. 정원은 10,000명입니다." },
+      { name: "iPhone · iPad", status: "TestFlight", detail: "iOS·iPadOS 17+", url: "https://testflight.apple.com/join/ss4nfE3z", availabilityNote: "참여는 Apple TestFlight에서 진행합니다. 초대 링크와 최신 빌드의 심사 상태는 이 페이지의 TestFlight 안내에서 확인하세요." },
     ],
     features: [
-      { title: "휴대폰에서 하나와 대화", body: "하나를 열어 계정으로 로그인하고 놀이터의 대화를 이용합니다." },
-      { title: "오늘 뭐 먹지 식당 검색", body: "현재 위치나 직접 지정한 장소를 중심으로 주변 식당을 검색하고, 정사각형 사진을 눌러 상세 정보와 지도 선택을 확인합니다. 예시 음식 사진은 실제 식당 사진과 다를 수 있습니다." },
-      { title: "iPhone 잠금 화면 위젯", body: "지원되는 iPhone의 잠금 화면에 투명 인물 원형 위젯을 추가해 하나를 빠르게 열 수 있습니다." },
-      { title: "필요한 자료 첨부", body: "기기에서 파일을 선택해 대화에 첨부할 수 있습니다." },
-      { title: "음성으로 질문하고 답변 듣기", body: "기기의 음성 인식으로 질문을 준비하고 하나의 답변을 소리로 들을 수 있습니다. 음성 인식 처리는 기기와 설정에 따라 달라질 수 있습니다." },
+      { title: "휴대폰에서 하나와 대화", body: "하나를 열어 계정으로 로그인하고 놀이터의 대화를 이용합니다.", icon: "/apps/starmanager/features/feature-02.webp" },
+      { title: "오늘 뭐 먹지 식당 검색", body: "현재 위치나 직접 지정한 장소를 중심으로 주변 식당을 검색하고, 정사각형 사진을 눌러 상세 정보와 지도 선택을 확인합니다. 예시 음식 사진은 실제 식당 사진과 다를 수 있습니다.", icon: "/apps/hana/screens/nearby-restaurants-078.png" },
+      { title: "iPhone 잠금 화면 위젯", body: "지원되는 iPhone의 잠금 화면에 투명 인물 원형 위젯을 추가해 하나를 빠르게 열 수 있습니다.", icon: "/apps/trackpadguard/features/feature-07.webp" },
+      { title: "필요한 자료 첨부", body: "기기에서 파일을 선택해 대화에 첨부할 수 있습니다.", icon: "/apps/super-thumbnail/features/feature-01.webp" },
+      { title: "음성으로 질문하고 답변 듣기", body: "기기의 음성 인식으로 질문을 준비하고 하나의 답변을 소리로 들을 수 있습니다. 음성 인식 처리는 기기와 설정에 따라 달라질 수 있습니다.", icon: "/apps/button/features/feature-02.webp" },
     ],
     guide: [
       { title: "앱 설치", body: "Android 설치 파일을 내려받아 기기의 설치 안내를 따릅니다. iPhone·iPad는 공개 TestFlight 링크로 베타에 참여합니다." },
@@ -118,15 +118,15 @@ const appCatalog: AppData[] = [
       commands: ["하나 · 하나야 → 하나 전용 창 열기", "놀 · 놀이터 → 기본 브라우저에서 놀이터 열기", "하나 경기도 광주의 맛집 5곳 추천해줘 → 전용 창에 질문", "하나 자유 5 → 자유게시판 최신 5개", "하나 고객 5 → 권한이 있는 고객센터 최신 5개", "Esc · ⌘W → 창 숨기기 / ⌘N → 새 Alfred 대화"],
     }],
     features: [
-      { title: "대화에서 코드 수정과 빌드까지", body: "알프레도 전용창과 일반 프로젝트 대화에서 Claude와 Gemini에게 실제 코드 수정과 빌드를 맡깁니다. 접근·수정 권한이 있는 프로젝트에서 작업하고, 수정 파일과 빌드 결과를 대화로 확인합니다." },
-      { title: "댓글에서 이어가는 대화", body: "자유게시판 댓글 아래에 답글을 이어 갑니다. 내 글에 댓글이 달리거나 내 댓글에 답글이 달리면 커뮤니티 알림에서 확인하고 해당 댓글로 이동합니다." },
-      { title: "놀이터의 변화 한눈에", body: "커뮤니티의 고객센터와 설정 사이에 있는 히스토리에서 첫 제작부터 기능 추가와 수정 기록을 오래된 순서로 살펴봅니다. 릴리즈할 때 지난 기록 이후 변경된 기능 영역을 자동으로 추가하며, 같은 변경은 중복 등록하지 않습니다." },
-      { title: "마스터의 계정 사용 기록", body: "설정의 계정관리에서 마스터가 계정별 로그인 횟수와 화면 사용시간을 확인합니다. 남아 있던 이전 로그인 기록은 확인 가능한 최소 횟수로 따로 표시하며, 이전 사용시간은 복원하지 않습니다." },
-      { title: "대화에서 게시글까지", body: "마스터와 일반 계정 모두 대화에서 자유게시판 글이나 비공개 고객센터 문의 작성을 요청할 수 있습니다. 현재 로그인한 계정으로 글을 등록하고, 해당 대화의 첨부·생성 이미지를 함께 넣습니다." },
-      { title: "프로젝트별 GitHub 백업", body: "프로젝트마다 내 GitHub 연결과 저장소 폴더를 선택합니다. 백업·가져오기·동기화를 구분해 필요한 작업을 직접 실행하고 상태를 확인합니다." },
-      { title: "함께할 사람 초대", body: "프로젝트 관리에서 계정을 목록으로 선택해 초대합니다. 상대가 수락하면 읽기 전용 또는 함께 쓰기 권한으로 참여하며, 이름·삭제·구성원 관리는 프로젝트 주인과 마스터가 맡습니다." },
-      { title: "문서 미리보기와 대화 정리", body: "결과 화면에서 Markdown 문서를 미리 보고, 컨텍스트 사용량 옆의 초기화·압축으로 길어진 대화를 정리합니다." },
-      { title: "고객센터 문의 자동 검토", body: "고객센터 게시판의 요청을 마스터 전용 ‘놀이터 관리’에서 조사하고 수정 준비와 처리 상태를 확인합니다. 마스터는 준비된 변경을 검토해 적용하거나 거절하고, 같은 관리 대화에서 추가 요청을 이어갈 수 있습니다." },
+      { title: "대화에서 코드 수정과 빌드까지", body: "알프레도 전용창과 일반 프로젝트 대화에서 Claude와 Gemini에게 실제 코드 수정과 빌드를 맡깁니다. 접근·수정 권한이 있는 프로젝트에서 작업하고, 수정 파일과 빌드 결과를 대화로 확인합니다.", icon: "/apps/nasfinder/features/feature-10.webp" },
+      { title: "댓글에서 이어가는 대화", body: "자유게시판 댓글 아래에 답글을 이어 갑니다. 내 글에 댓글이 달리거나 내 댓글에 답글이 달리면 커뮤니티 알림에서 확인하고 해당 댓글로 이동합니다.", icon: "/apps/starmanager/features/feature-02.webp" },
+      { title: "놀이터의 변화 한눈에", body: "커뮤니티의 고객센터와 설정 사이에 있는 히스토리에서 첫 제작부터 기능 추가와 수정 기록을 오래된 순서로 살펴봅니다. 릴리즈할 때 지난 기록 이후 변경된 기능 영역을 자동으로 추가하며, 같은 변경은 중복 등록하지 않습니다.", icon: "/apps/stand/features/feature-03.webp" },
+      { title: "마스터의 계정 사용 기록", body: "설정의 계정관리에서 마스터가 계정별 로그인 횟수와 화면 사용시간을 확인합니다. 남아 있던 이전 로그인 기록은 확인 가능한 최소 횟수로 따로 표시하며, 이전 사용시간은 복원하지 않습니다.", icon: "/apps/super-thumbnail/features/feature-10.webp" },
+      { title: "대화에서 게시글까지", body: "마스터와 일반 계정 모두 대화에서 자유게시판 글이나 비공개 고객센터 문의 작성을 요청할 수 있습니다. 현재 로그인한 계정으로 글을 등록하고, 해당 대화의 첨부·생성 이미지를 함께 넣습니다.", icon: "/apps/starmanager/features/feature-07.webp" },
+      { title: "프로젝트별 GitHub 백업", body: "프로젝트마다 내 GitHub 연결과 저장소 폴더를 선택합니다. 백업·가져오기·동기화를 구분해 필요한 작업을 직접 실행하고 상태를 확인합니다.", icon: "/apps/hanclip/features/feature-07.webp" },
+      { title: "함께할 사람 초대", body: "프로젝트 관리에서 계정을 목록으로 선택해 초대합니다. 상대가 수락하면 읽기 전용 또는 함께 쓰기 권한으로 참여하며, 이름·삭제·구성원 관리는 프로젝트 주인과 마스터가 맡습니다.", icon: "/apps/button/features/feature-03.webp" },
+      { title: "문서 미리보기와 대화 정리", body: "결과 화면에서 Markdown 문서를 미리 보고, 컨텍스트 사용량 옆의 초기화·압축으로 길어진 대화를 정리합니다.", icon: "/shared/feature-art/feature-04.webp" },
+      { title: "고객센터 문의 자동 검토", body: "고객센터 게시판의 요청을 마스터 전용 ‘놀이터 관리’에서 조사하고 수정 준비와 처리 상태를 확인합니다. 마스터는 준비된 변경을 검토해 적용하거나 거절하고, 같은 관리 대화에서 추가 요청을 이어갈 수 있습니다.", icon: "/icons/support-20260918.webp" },
       { title: "만든 이미지를 바로 보고 공유", body: "사진을 첨부해 요청하고 생성된 이미지를 대화에서 바로 확인합니다. ‘원본 보기’로 크게 열고 ‘링크 복사’로 나눌 수 있습니다. 공유 주소를 아는 사람은 해당 이미지 한 장을 로그인 없이 열 수 있으며, 생성 완료부터 7일 뒤에는 링크가 만료됩니다.", icon: "/apps/super-thumbnail/features/feature-08.webp" },
       { title: "길어진 목록도 편하게", body: "왼쪽 프로젝트 목록이 화면보다 길어져도 스크롤 막대 없이 스크롤해 끝까지 볼 수 있습니다. 터치로 목록을 넘기고, 길게 눌러 순서를 바꿉니다. 프로젝트를 오가도 펼쳐 둔 목록은 그대로 열려 있습니다.", icon: "/apps/trackpadguard/features/feature-05.webp" },
       { title: "아이디어별 프로젝트", body: "브라우저에서 프로젝트 폴더와 대화를 여러 개 만들어 아이디어마다 따로 이어갑니다. 실제 프로젝트 만들기를 확인했습니다.", icon: "/shared/feature-art/feature-01.webp" },
@@ -184,39 +184,6 @@ const appCatalog: AppData[] = [
     ],
   },
   {
-    slug: "cleanusb",
-    name: "클린USB",
-    english: "CleanUSB",
-    eyebrow: "CLEAN BEFORE YOU EJECT",
-    tagline: "파일은 전하고. 흔적은 덜고.",
-    summary: "USB를 건넸더니 상대 PC에 .DS_Store 같은 숨은 파일이 잔뜩 보였던 적 있나요? 클린USB는 꺼내기 전에 외장 드라이브의 숨은 보조 파일을 미리 보여주고, 고른 것만 정리한 뒤 메뉴바에서 바로 꺼냅니다. 한국어 화면으로 정리부터 꺼내기까지 이어집니다.",
-    theme: "blue",
-    icon: "/apps/cleanusb/icon.png",
-    heroImage: "/apps/cleanusb/campaign-hero.webp",
-    spotlightImage: "/apps/cleanusb/campaign-selection.webp",
-    screenshots: [{ src: "/apps/cleanusb/screens/start.png", alt: "CleanUSB 0.1.0 실제 시작 화면 · 외장 드라이브 미연결 상태", layout: "landscape" }],
-    artwork: "cleanup",
-    platforms: [{ name: "Mac", status: "공개", detail: "0.1.0 (202609141608) · macOS 13+ · Apple Silicon·Intel Universal", url: releaseDownloadPath("CleanUSB-MacOS"), downloadLabel: "Mac용 DMG 받기", availabilityNote: "Developer ID 서명 · Apple 공증 완료" }],
-    features: [
-      { title: "삭제 전에 직접 확인", body: "파일 종류와 용량, 경로를 살펴보고 정리할 항목을 선택합니다. 경로 검색과 Finder에서 보기로 대상을 확인할 수 있습니다.", icon: "/apps/btn/features/feature-03.webp" },
-      { title: "자주 남는 보조 파일부터", body: "기본 대상은 .DS_Store와 Thumbs.db입니다. 메타데이터가 들어갈 수 있는 ._ 파일은 안내를 확인한 뒤 별도로 선택합니다.", icon: "/apps/btn/features/feature-05.webp" },
-      { title: "메뉴바에서 꺼내기까지", body: "메뉴바에서 정리 창을 열거나 드라이브를 바로 꺼낼 수 있습니다. 작업이 끝나지 않았거나 오류가 있으면 자동 꺼내기를 진행하지 않습니다.", icon: "/apps/cleanusb/icon-v2.webp" },
-      { title: "내가 시작할 때만 정리", body: "연결만으로 파일을 지우지 않습니다. 검사 후 선택한 파일을 확인하고 실행하며, 최근 작업 요약 20개는 이 Mac에 보관합니다.", icon: "/apps/trackpadguard/features/feature-05.webp" },
-    ],
-    guide: [
-      { title: "설치", body: "DMG를 열고 CleanUSB를 응용 프로그램 폴더로 옮긴 뒤 실행하세요." },
-      { title: "드라이브 검사", body: "USB나 외장 드라이브를 연결하고 검사하세요. 내부 디스크, 네트워크 드라이브, 읽기 전용 볼륨과 디스크 이미지는 대상에서 제외합니다." },
-      { title: "확인하고 정리", body: "목록에서 정리할 파일을 선택한 뒤 확인 창에서 실행하세요. ._ 파일은 리소스 포크나 태그 정보를 담을 수 있으므로 필요한 경우에만 선택하세요." },
-      { title: "꺼내기", body: "완료 결과를 확인하고 꺼내기를 누르세요. 다른 앱이 드라이브를 사용 중이면 해당 작업을 끝낸 후 다시 시도하세요." },
-    ],
-    progress: [
-      { state: "done", title: "0.1.0 공개", body: "Universal 앱 빌드, Developer ID 서명과 Apple 공증, 설치·실행 및 공개 DMG 다운로드 확인 완료" },
-      { state: "next", title: "실제 장치 검증 확대", body: "실물 USB의 삭제·꺼내기와 Intel Mac·이전 macOS에서의 실행 검증은 아직 완료되지 않았습니다." },
-    ],
-    github: ["https://github.com/armsone/CleanUSB-MacOS"],
-    privacy: ["드라이브 검사는 기기 안에서 처리하며 파일 내용을 서버로 전송하지 않습니다.", "최근 작업 요약은 이 Mac에 최대 20개 보관합니다.", "정리한 파일은 휴지통으로 이동하지 않고 삭제됩니다. 실행 전 대상을 확인하세요."],
-  },
-  {
     slug: "nasfinder",
     name: "나스파인더",
     english: "NasFinder",
@@ -231,7 +198,7 @@ const appCatalog: AppData[] = [
         name: "iPhone · iPad",
         status: "TestFlight",
         detail: "iOS·iPadOS 17+",
-        availabilityNote: "2.48.0을 Apple 외부 베타 심사에 제출했습니다. 제출 시점에 공개 TestFlight 링크로 설치할 수 있는 버전은 2.41.2였습니다. 지금 설치할 수 있는 버전은 실시간 상태 표시에서 확인하세요.",
+        availabilityNote: "참여는 Apple TestFlight에서 진행합니다. 초대 링크와 최신 빌드의 심사 상태는 이 페이지의 TestFlight 안내에서 확인하세요.",
       },
       {
         name: "Mac용 NasFinder",
@@ -410,8 +377,8 @@ const appCatalog: AppData[] = [
     icon: "/apps/hanclip/icon.png",
     artwork: "phones",
     platforms: [
-      { name: "iOS · iPadOS", status: "TestFlight", detail: "iOS·iPadOS 17+", availabilityNote: "기존 공개 베타 참여 링크는 유지됩니다. 설치 가능한 버전과 빌드는 Apple 승인 상태에 따라 위에 실시간으로 표시됩니다." },
-      { name: "Mac", status: "TestFlight", detail: "Apple Silicon · iPad 앱 호환 모드", availabilityNote: "같은 TestFlight 빌드 · 설치 가능한 버전과 빌드는 Apple 승인 상태에 따라 위에 실시간으로 표시됩니다." },
+      { name: "iOS · iPadOS", status: "TestFlight", detail: "iOS·iPadOS 17+", availabilityNote: "참여는 Apple TestFlight에서 진행합니다. 초대 링크와 최신 빌드의 심사 상태는 이 페이지의 TestFlight 안내에서 확인하세요." },
+      { name: "Mac", status: "TestFlight", detail: "Apple Silicon · iPad 앱 호환 모드", availabilityNote: "참여는 Apple TestFlight에서 진행합니다. 초대 링크와 최신 빌드의 심사 상태는 이 페이지의 TestFlight 안내에서 확인하세요." },
       {
         name: "Android",
         status: "공개",
@@ -550,7 +517,7 @@ const appCatalog: AppData[] = [
     icon: "/apps/stand/icon.png",
     artwork: "clock",
     platforms: [
-      { name: "iOS · iPadOS", status: "TestFlight", detail: "iOS·iPadOS 17+", availabilityNote: "2.6.4(202611291626)가 Apple 외부 베타 승인을 받아 기존 공개 TestFlight 링크에서 참여할 수 있습니다." },
+      { name: "iOS · iPadOS", status: "TestFlight", detail: "iOS·iPadOS 17+", availabilityNote: "참여는 Apple TestFlight에서 진행합니다. 초대 링크와 최신 빌드의 심사 상태는 이 페이지의 TestFlight 안내에서 확인하세요." },
       {
         name: "macOS",
         status: "공개",
@@ -727,7 +694,7 @@ const appCatalog: AppData[] = [
     icon: "/apps/button/icon.png",
     artwork: "phones",
     platforms: [
-      { name: "iPhone", status: "TestFlight", detail: "2.2.1 (202610141355) · iOS 17+", availabilityNote: "앱·위젯의 방 정보 공유와 자녀의 연속 호출 제한을 보강한 2.2.1은 Apple 외부 심사 대기 중입니다. 승인 전까지 기존 공개 링크에서 2.2.0 승인 빌드로 참여할 수 있습니다." },
+      { name: "iPhone", status: "TestFlight", detail: "iOS 17+", availabilityNote: "참여는 Apple TestFlight에서 진행합니다. 초대 링크와 최신 빌드의 심사 상태는 이 페이지의 TestFlight 안내에서 확인하세요." },
       {
         name: "Android",
         status: "공개",
@@ -749,7 +716,7 @@ const appCatalog: AppData[] = [
       { title: "자녀의 연속 호출 방지", body: "자녀가 호출한 뒤에는 10초 동안 남은 시간을 표시해 실수로 연속 전송하는 일을 막고, 부모는 제한 없이 바로 다시 보낼 수 있습니다.", icon: "/apps/button/features/feature-09.webp" },
       { title: "부모와 자녀 모두 음성 전송", body: "부모와 자녀 모두 톡톡·띵동·음성을 보낼 수 있고, 자녀의 연속 호출만 10초 동안 제한합니다.", icon: "/apps/button/features/feature-10.webp" },
       { title: "Android 위젯 방 설정과 구성 확인", body: "Android 2.2.1의 부모·자녀 홈 위젯에 연결할 방을 바로 설정할 수 있습니다. 유효한 자사 위젯만 구성하도록 확인하고 기존 방·알림 설정은 그대로 유지합니다. iPhone에는 아직 제공하지 않습니다.", icon: "/apps/button/features/feature-05.webp" },
-      { title: "iPhone 앱과 위젯을 함께", body: "외부 심사 대기 중인 iPhone 2.2.1은 앱에서 연결한 방 정보를 위젯과 공유합니다. 자녀가 앱과 위젯을 번갈아 사용해도 띵동 호출의 10초 간격을 함께 유지하며, 위젯은 공유 상태를 확인하거나 저장하지 못하면 호출을 보내지 않고 안내합니다.", icon: "/apps/button/features/feature-09.webp" },
+      { title: "iPhone 앱과 위젯을 함께", body: "iPhone 앱은 앱에서 연결한 방 정보를 위젯과 공유합니다. 자녀가 앱과 위젯을 번갈아 사용해도 띵동 호출의 10초 간격을 함께 유지하며, 위젯은 공유 상태를 확인하거나 저장하지 못하면 호출을 보내지 않고 안내합니다.", icon: "/apps/button/features/feature-09.webp" },
     ],
     guide: [
       { title: "공간 만들기", body: "한 기기에서 가족 공간을 만들고 표시된 QR 코드를 가족 기기에서 스캔합니다. 다른 가족용 공간도 별도로 추가할 수 있습니다." },
@@ -807,8 +774,8 @@ const appCatalog: AppData[] = [
       {
         name: "iPhone · iPad",
         status: "TestFlight",
-        detail: "2.6.6 (202610030015) · iOS·iPadOS 18+",
-        availabilityNote: "2.6.6 외부 베타 심사 승인 완료 · 기존 공개 TestFlight 링크에서 참여할 수 있습니다.",
+        detail: "iOS·iPadOS 18+",
+        availabilityNote: "참여는 Apple TestFlight에서 진행합니다. 초대 링크와 최신 빌드의 심사 상태는 이 페이지의 TestFlight 안내에서 확인하세요.",
       },
       {
         name: "Android",
@@ -977,8 +944,8 @@ const appCatalog: AppData[] = [
       {
         name: "iPhone · iPad",
         status: "TestFlight",
-        detail: "0.3.3 (202610030015) · iOS·iPadOS 17+",
-        availabilityNote: "0.3.3 외부 베타 심사가 승인되었습니다 · 기존 Public Beta 그룹과 공개 링크를 통해 참여할 수 있습니다.",
+        detail: "iOS·iPadOS 17+",
+        availabilityNote: "참여는 Apple TestFlight에서 진행합니다. 초대 링크와 최신 빌드의 심사 상태는 이 페이지의 TestFlight 안내에서 확인하세요.",
       },
       {
         name: "Android",
@@ -1033,49 +1000,6 @@ const appCatalog: AppData[] = [
       "DenimDex는 ChatGPT 비밀번호와 로그인 쿠키를 읽거나 별도 서버에 저장하지 않습니다. 로그인은 ChatGPT 공식 화면에서 사용자가 직접 진행합니다.",
       "한국·일본 가격과 차익은 사진 및 일반 시장 지식에 기반한 참고 추정치이며 실시간 거래 데이터나 실제 판매 수익을 보장하지 않습니다.",
       "개인 NAS 기반 아카이브 동기화는 준비 중이며 현재 버전에서는 사용하지 않습니다.",
-    ],
-  },
-  {
-    slug: "alfred-navermap",
-    name: "네이버 지도 길찾기",
-    english: "Alfred NaverMap",
-    eyebrow: "TYPE TWO PLACES, FIND YOUR ROUTE",
-    tagline: "출발지와 도착지 한 줄로, 자동차 길찾기.",
-    summary: "출발지와 도착지를 지도에 하나씩 찍는 일이 번거로웠다면. Alfred에서 ‘길찾기 출발지, 도착지’ 한 줄만 입력하면 네이버 지도 자동차 경로가 바로 열립니다.",
-    theme: "blue",
-    icon: "/apps/alfred-navermap/icon.svg",
-    heroImage: "/apps/alfred-navermap/hero-20260918.webp",
-    spotlightImage: "/apps/alfred-navermap/flow.svg",
-    artwork: "directions",
-    platforms: [
-      {
-        name: "macOS · Alfred Powerpack",
-        status: "공개",
-        detail: "0.1.0 · 빌드 202609092111 · macOS 13+ · Apple Silicon",
-        url: releaseDownloadPath("Alfred-NaverMap"),
-        downloadLabel: "Alfred 워크플로우 받기",
-        availabilityNote: "Developer ID 서명 · Apple 공증 · 공개 다운로드 파일 확인",
-      },
-    ],
-    features: [
-      { title: "쉼표 하나로 두 장소를", body: "‘길찾기 고양시 덕양구, 부안여고’처럼 출발지와 도착지를 한 줄에 입력합니다.", icon: "/shared/feature-art/feature-01.webp" },
-      { title: "자동차 경로로 바로", body: "네이버 지도가 자동차 탭으로 열립니다. 대중교통·도보·자전거는 지도에서 필요할 때 바꿀 수 있습니다.", icon: "/apps/hanclip/features/feature-04.webp" },
-      { title: "학교 약칭도 알아서", body: "여고·남고·여중은 전체 학교명으로 풀어 검색합니다. 같은 이름의 장소가 있다면 지역명을 함께 적어 주세요.", icon: "/apps/intosharp/features/feature-02.webp" },
-      { title: "별도 API 키 없이", body: "Mac의 기본 장소 검색 기능을 사용합니다. API 키나 브라우저 자동화 권한을 설정할 필요가 없습니다.", icon: "/apps/aibi/features/feature-01.webp" },
-    ],
-    guide: [
-      { title: "워크플로우 가져오기", body: "다운로드한 .alfredworkflow 파일을 열어 Alfred에 가져옵니다. Alfred Powerpack이 필요합니다." },
-      { title: "출발지와 도착지 입력", body: "Alfred에서 ‘길찾기 고양시 덕양구, 부안여고’를 입력하고 Enter를 누릅니다." },
-      { title: "장소와 경로 확인", body: "네이버 지도에 표시된 두 장소를 확인합니다. 지역명만 쓰면 지역의 대표 지점이 선택되므로 정확한 위치는 상세 주소나 건물명으로 입력하세요." },
-    ],
-    progress: [
-      { state: "done", title: "0.1.0 공개", body: "자동차 기본 길찾기와 학교 약칭 검색을 제공하는 Apple Silicon용 워크플로우를 서명·공증하여 공개했습니다." },
-    ],
-    github: ["https://github.com/armsone/Alfred-NaverMap"],
-    privacy: [
-      "출발지와 도착지 검색어는 장소 검색을 위해 Apple 지도 서비스에 전송됩니다.",
-      "선택된 장소명과 좌표는 길찾기를 위해 네이버 지도에 전달됩니다.",
-      "워크플로우는 별도 개발자 서버나 분석 추적기를 사용하지 않습니다. 브라우저의 검색 기록에는 해당 서비스의 정책이 적용됩니다.",
     ],
   },
   {
@@ -1137,52 +1061,6 @@ const appCatalog: AppData[] = [
     ],
   },
   {
-    slug: "autoshorts",
-    name: "자동쇼츠",
-    english: "AutoShorts",
-    eyebrow: "WATCH ONCE, KEEP MOVING",
-    tagline: "Chrome·웨일에서, 쇼츠는 끝나면 자동으로.",
-    summary: "쇼츠 하나 끝날 때마다 손으로 넘기는 일이 귀찮다면. 자동쇼츠는 YouTube Shorts가 끝나면 다음 영상으로 자동 이동하고, 반복 재생도 알아채며, 확장 버튼 하나로 언제든 켜고 끄는 Chrome·네이버 웨일용 애드온(확장 프로그램)입니다.",
-    theme: "coral",
-    icon: "/apps/autoshorts/icon.png",
-    heroImage: "/apps/autoshorts/autoshorts-hero.png",
-    spotlightImage: "/apps/autoshorts/autoshorts-hero.png",
-    artwork: "autoshorts",
-    platforms: [
-      {
-        name: "Chrome · 네이버 웨일",
-        status: "공개",
-        detail: "0.1.4 · 완전 소스 패키지 · Manifest V3 · 압축해제 확장 설치",
-        url: releaseDownloadPath("AutoShorts"),
-        downloadLabel: "자동쇼츠 ZIP 다운로드",
-        availabilityNote: "실행 파일·모든 아이콘 원본·설치 안내·테스트 소스를 포함한 완전한 복원 패키지",
-      },
-    ],
-    features: [
-      { title: "끝까지 보면 다음 쇼츠로", body: "현재 Shorts의 재생이 끝나는 순간 다음 동영상 버튼을 사용해 자연스럽게 아래 영상으로 이동합니다.", icon: "/apps/autoshorts/features/feature-01.webp" },
-      { title: "반복 재생도 놓치지 않게", body: "YouTube가 같은 영상을 자동 반복하도록 설정해도 종료 직전과 반복 시작점을 함께 감지합니다.", icon: "/apps/autoshorts/features/feature-02.webp" },
-      { title: "YouTube 안에서 이동해도 계속", body: "홈이나 일반 영상에서 Shorts로 들어가는 화면 전환을 감지해 페이지를 새로 열지 않아도 준비합니다.", icon: "/apps/autoshorts/features/feature-03.webp" },
-      { title: "원할 때 한 번에 멈춤", body: "도구 모음의 자동쇼츠 아이콘을 눌러 자동 넘김을 바로 켜거나 끌 수 있고 선택은 브라우저 안에 기억됩니다.", icon: "/apps/autoshorts/features/feature-04.webp" },
-    ],
-    guide: [
-      { title: "ZIP 내려받기", body: "공식 GitHub Release에서 AutoShorts-0.1.4-source.zip을 내려받아 원하는 폴더에 압축을 풉니다." },
-      { title: "확장 관리 열기", body: "Chrome은 chrome://extensions, 네이버 웨일은 whale://extensions를 주소창에 입력하고 개발자 모드를 켭니다." },
-      { title: "폴더 불러오기", body: "압축해제된 확장 프로그램 불러오기를 누르고 압축을 푼 AutoShorts 폴더를 선택합니다." },
-      { title: "Shorts 보기", body: "YouTube Shorts를 열면 자동 넘김이 켜진 상태로 시작합니다. 잠시 멈추려면 도구 모음의 자동쇼츠 아이콘을 누릅니다." },
-    ],
-    progress: [
-      { state: "done", title: "0.1.4 완전 소스 공개", body: "실행 파일과 모든 아이콘 원본, SVG 원본, 설치 안내, 패키지 정보와 자동화 동작 테스트 소스를 하나의 복원 패키지에 담았습니다." },
-      { state: "done", title: "반복·연속 이동 검증", body: "반복 영상 종료, 같은 video 요소 재사용, YouTube 내부 Shorts 진입, 중복 이동 방지와 설정 저장 자동 테스트를 통과했습니다." },
-      { state: "done", title: "네이버 웨일 동작 확인", body: "실제 네이버 웨일에 압축해제 확장으로 설치해 자동 넘김이 작동하는 것을 확인했습니다." },
-    ],
-    github: ["https://github.com/armsone/AutoShorts"],
-    privacy: [
-      "자동 넘김 켜기·끄기 설정만 현재 브라우저의 로컬 저장소에 보관합니다.",
-      "방문 기록, YouTube 시청 기록, 계정 정보와 영상 정보를 수집하거나 개발자 서버로 전송하지 않습니다.",
-      "YouTube Shorts 페이지 안에서 재생 상태와 다음 동영상 버튼만 확인하며 일반 YouTube 영상에서는 자동 이동하지 않습니다.",
-    ],
-  },
-  {
     slug: "ppabang",
     name: "빠방넷",
     english: "ppabang.net",
@@ -1241,7 +1119,7 @@ const appCatalog: AppData[] = [
     english: "Barobogi",
     eyebrow: "기기별 화면·웹 번역",
     tagline: "보던 자리에서, 바로 번역.",
-    summary: "바로보기는 기기별 번역 도구 모음입니다. Mac에서는 번역과 입력 언어·오타 교정, Mac 자원 관리를 하나로 모은 한툴로 제공되며, 화면 어디든 지정한 영역과 Apple Mail, 브라우저(Chrome·Whale·Safari)까지 한곳에서 번역합니다. Windows는 Chrome·Whale용 독립 확장으로 웹페이지 이미지 속 글자를 번역하고(일반 텍스트는 각 브라우저 기본 번역과 함께 사용), 화면 전체·Mail 번역은 포함하지 않습니다. iPhone·iPad는 TestFlight 공개 베타로 단축어·공유 사진·클립보드·인앱 웹보기 번역을 쓸 수 있습니다. 새 디자인과 네 가지 아이콘팩을 담은 0.8.12는 Apple 공개 베타 심사를 통과해 같은 공개 링크에서 참여할 수 있습니다.",
+    summary: "바로보기는 기기별 번역 도구 모음입니다. Mac에서는 번역과 입력 언어·오타 교정, Mac 자원 관리를 하나로 모은 한툴로 제공되며, 화면 어디든 지정한 영역과 Apple Mail, 브라우저(Chrome·Whale·Safari)까지 한곳에서 번역합니다. Windows는 Chrome·Whale용 독립 확장으로 웹페이지 이미지 속 글자를 번역하고(일반 텍스트는 각 브라우저 기본 번역과 함께 사용), 화면 전체·Mail 번역은 포함하지 않습니다. iPhone·iPad는 TestFlight 공개 베타로 단축어·공유 사진·클립보드·인앱 웹보기 번역을 쓸 수 있습니다. 화면 디자인과 아이콘팩을 선택할 수 있으며, TestFlight에서 설치 가능한 빌드를 확인하세요.",
     theme: "blue",
     icon: "/apps/barobogi/icon.png",
     heroImage: "/apps/barobogi/barobogi-campaign.png",
@@ -1263,10 +1141,10 @@ const appCatalog: AppData[] = [
       {
         name: "iPhone · iPad",
         status: "TestFlight",
-        detail: "0.8.12(43) · 빌드 202610121947 · iOS·iPadOS 18+",
+        detail: "iOS·iPadOS 18+",
         url: "https://testflight.apple.com/join/98v2mG4q",
         downloadLabel: "iPhone·iPad 공개 베타 참여",
-        availabilityNote: "누구나 참여할 수 있는 공개 베타입니다(최대 10,000명). 새 디자인과 네 가지 아이콘팩을 담은 0.8.12는 Apple 외부 심사를 통과(IN_BETA_TESTING)해 같은 공개 링크에서 제공됩니다. iOS·iPadOS 18+ 기기에서 TestFlight 앱으로 참여하세요.",
+        availabilityNote: "참여는 Apple TestFlight에서 진행합니다. 초대 링크와 최신 빌드의 심사 상태는 이 페이지의 TestFlight 안내에서 확인하세요.",
       },
       {
         name: "Android",
@@ -1294,20 +1172,20 @@ const appCatalog: AppData[] = [
       },
     ],
     features: [
-      { title: "Mac 번역은 한툴 통합판으로 제공", body: "Mac에서의 화면·Mail·브라우저(Chrome·Whale·Safari) 번역은 입력 도우미(언어 자동 선택·오타 교정·트랙패드 보호) 및 Mac 자원 관리와 함께 통합 앱 한툴에서 제공됩니다. 자세한 기능과 다운로드는 Mac용 한툴 제품 페이지를 이용해 주세요.", platformGroup: "mac" },
-      { title: "독립 확장으로 이미지 속 글자 번역", body: "Windows의 Chrome·네이버 웨일(Whale)에서 쓰는 테스트용 0.3.0 독립 확장입니다. 별도 번역 창 없이 툴바 아이콘을 누르면 번역 보기로 바뀌고, 팝업의 원문 버튼으로 돌아옵니다. 웹페이지 이미지 속 글자를 PC 안에서 인식·번역해 원본 이미지 위 같은 자리에 겹쳐 그립니다.", platformGroup: "windows" },
-      { title: "언어 자동 인식, 한 번에 네 가지", body: "기본값 '자동'은 한 이미지에 섞인 한국어·영어·일본어·중국어(간체)를 영역별로 함께 인식하고, 일본어는 가로·세로·혼재를 자동 지원합니다. 가나 없는 한자만 있는 짧은 글자나 작고 흐린 글자는 구분이 어려울 수 있어 팝업에서 원문 언어를 수동으로 고를 수도 있습니다.", platformGroup: "windows" },
-      { title: "일반 텍스트는 브라우저 기본 번역과 함께", body: "이 확장은 이미지 속 글자 번역에 집중합니다. 페이지의 일반 텍스트는 Chrome·Whale 각 브라우저의 기본 번역 기능을 함께 쓰는 것을 권장합니다.", platformGroup: "windows" },
-      { title: "번역 모델 약 640MB, 처음 한 번만", body: "공통 로컬 번역 모델(M2M100 418M)을 처음 한 번만 내려받습니다. 받은 용량과 퍼센트를 보여 주며 팝업을 닫아도 계속 받습니다. Chrome·Whale은 각자 저장하며 서로 공유하지 않습니다.", platformGroup: "windows" },
-      { title: "화면 전체·Mail 번역은 포함하지 않음", body: "이 Windows 확장은 브라우저 안의 웹페이지 번역에 한정됩니다. Mac 앱의 화면 전체 캡처 번역과 Mail 번역은 포함하지 않고, Windows 실기기에서의 동작·속도·정확도는 아직 확인하지 않았습니다.", platformGroup: "windows" },
-      { title: "스크린샷 단축어로 화면 번역", body: "화면 번역 단축어를 실행하면 4초 뒤 자동으로 스크린샷을 찍어 그 사진을 선택한 상태로 번역을 시작합니다.", platformGroup: "ios" },
-      { title: "공유한 사진 한 장 번역", body: "다른 앱에서 사진 한 장을 공유하면 바로보기가 받아 즉시 번역합니다.", platformGroup: "ios" },
-      { title: "클립보드 자동 인식", body: "앱이 화면 앞으로 돌아올 때 클립보드에 있는 이미지·텍스트·URL을 시스템 권한 확인 절차에 따라 자동으로 읽어 번역을 시작합니다.", platformGroup: "ios" },
-      { title: "인앱 웹보기 번역", body: "URL 이동·스크롤·새 페이지 전환으로 바뀌는 화면에서 보이는 텍스트와 이미지 속 글자를 기기 안에서 인식해 원문 위에 그대로 덧씌웁니다.", platformGroup: "ios" },
-      { title: "인앱 웹 번역 버튼과 제공자 선택", body: "0.8.12에서는 하단 번역 버튼에 연결된 팝업에서 Apple·Google·DeepL을 고르면 바로 번역합니다. 웹을 나가거나 화면을 잠그면 Apple 기본으로 돌아갑니다. Google·DeepL은 제공사별 동의 후 인식한 글자만 전송하며 이미지는 기기 안에 남습니다.", platformGroup: "ios" },
-      { title: "네 가지 아이콘팩과 화면 모드", body: "0.8.12에서는 사진·카메라·웹·붙여넣기를 같은 파란색 디자인으로 사용합니다. 심플·솔리드·입체·리얼리스틱 아이콘팩과 라이트·다크·기기 설정 모드를 고르면 열린 화면에도 바로 적용됩니다.", platformGroup: "ios" },
-      { title: "사진·붙여넣기도 제공사 선택", body: "0.8.12에서는 결과 하단의 Apple·Google·DeepL 로고로 번역 방식을 바로 고릅니다. 원문·번역 전환과 사진 다시 불러오기를 같은 위치에서 사용하며 전송 설명과 동의 철회는 설정에 모았습니다.", platformGroup: "ios" },
-      { title: "Apple Intelligence 다듬기", body: "iOS 26 이상의 호환 기기에서는 기본 번역 결과를 기기 안의 Apple Intelligence가 다시 다듬습니다. 미지원 기기이거나 다듬기를 거부한 경우 기본 번역 결과를 이유와 함께 그대로 보여줍니다.", platformGroup: "ios" },
+      { title: "Mac 번역은 한툴 통합판으로 제공", body: "Mac에서의 화면·Mail·브라우저(Chrome·Whale·Safari) 번역은 입력 도우미(언어 자동 선택·오타 교정·트랙패드 보호) 및 Mac 자원 관리와 함께 통합 앱 한툴에서 제공됩니다. 자세한 기능과 다운로드는 Mac용 한툴 제품 페이지를 이용해 주세요.", platformGroup: "mac", icon: "/apps/hantool/guide-art/translate.webp" },
+      { title: "독립 확장으로 이미지 속 글자 번역", body: "Windows의 Chrome·네이버 웨일(Whale)에서 쓰는 테스트용 0.3.0 독립 확장입니다. 별도 번역 창 없이 툴바 아이콘을 누르면 번역 보기로 바뀌고, 팝업의 원문 버튼으로 돌아옵니다. 웹페이지 이미지 속 글자를 PC 안에서 인식·번역해 원본 이미지 위 같은 자리에 겹쳐 그립니다.", platformGroup: "windows", icon: "/apps/hantool/guide-art/translate.webp" },
+      { title: "언어 자동 인식, 한 번에 네 가지", body: "기본값 '자동'은 한 이미지에 섞인 한국어·영어·일본어·중국어(간체)를 영역별로 함께 인식하고, 일본어는 가로·세로·혼재를 자동 지원합니다. 가나 없는 한자만 있는 짧은 글자나 작고 흐린 글자는 구분이 어려울 수 있어 팝업에서 원문 언어를 수동으로 고를 수도 있습니다.", platformGroup: "windows", icon: "/apps/barobogi/icon.png" },
+      { title: "일반 텍스트는 브라우저 기본 번역과 함께", body: "이 확장은 이미지 속 글자 번역에 집중합니다. 페이지의 일반 텍스트는 Chrome·Whale 각 브라우저의 기본 번역 기능을 함께 쓰는 것을 권장합니다.", platformGroup: "windows", icon: "/apps/hantool/guide-art/browser.webp" },
+      { title: "번역 모델 약 640MB, 처음 한 번만", body: "공통 로컬 번역 모델(M2M100 418M)을 처음 한 번만 내려받습니다. 받은 용량과 퍼센트를 보여 주며 팝업을 닫아도 계속 받습니다. Chrome·Whale은 각자 저장하며 서로 공유하지 않습니다.", platformGroup: "windows", icon: "/apps/starmanager/features/feature-05.webp" },
+      { title: "화면 전체·Mail 번역은 포함하지 않음", body: "이 Windows 확장은 브라우저 안의 웹페이지 번역에 한정됩니다. Mac 앱의 화면 전체 캡처 번역과 Mail 번역은 포함하지 않고, Windows 실기기에서의 동작·속도·정확도는 아직 확인하지 않았습니다.", platformGroup: "windows", icon: "/apps/hantool/guide-art/browser.webp" },
+      { title: "스크린샷 단축어로 화면 번역", body: "화면 번역 단축어를 실행하면 4초 뒤 자동으로 스크린샷을 찍어 그 사진을 선택한 상태로 번역을 시작합니다.", platformGroup: "ios", icon: "/apps/hantool/guide-art/capture.webp" },
+      { title: "공유한 사진 한 장 번역", body: "다른 앱에서 사진 한 장을 공유하면 바로보기가 받아 즉시 번역합니다.", platformGroup: "ios", icon: "/apps/aibi/features/feature-04.webp" },
+      { title: "클립보드 자동 인식", body: "앱이 화면 앞으로 돌아올 때 클립보드에 있는 이미지·텍스트·URL을 시스템 권한 확인 절차에 따라 자동으로 읽어 번역을 시작합니다.", platformGroup: "ios", icon: "/apps/hantool/guide-art/clipboard.webp" },
+      { title: "인앱 웹보기 번역", body: "URL 이동·스크롤·새 페이지 전환으로 바뀌는 화면에서 보이는 텍스트와 이미지 속 글자를 기기 안에서 인식해 원문 위에 그대로 덧씌웁니다.", platformGroup: "ios", icon: "/apps/hantool/guide-art/browser.webp" },
+      { title: "인앱 웹 번역 버튼과 제공자 선택", body: "0.8.12에서는 하단 번역 버튼에 연결된 팝업에서 Apple·Google·DeepL을 고르면 바로 번역합니다. 웹을 나가거나 화면을 잠그면 Apple 기본으로 돌아갑니다. Google·DeepL은 제공사별 동의 후 인식한 글자만 전송하며 이미지는 기기 안에 남습니다.", platformGroup: "ios", icon: "/apps/hantool/guide-art/translate.webp" },
+      { title: "네 가지 아이콘팩과 화면 모드", body: "0.8.12에서는 사진·카메라·웹·붙여넣기를 같은 파란색 디자인으로 사용합니다. 심플·솔리드·입체·리얼리스틱 아이콘팩과 라이트·다크·기기 설정 모드를 고르면 열린 화면에도 바로 적용됩니다.", platformGroup: "ios", icon: "/apps/starmanager/features/feature-08.webp" },
+      { title: "사진·붙여넣기도 제공사 선택", body: "0.8.12에서는 결과 하단의 Apple·Google·DeepL 로고로 번역 방식을 바로 고릅니다. 원문·번역 전환과 사진 다시 불러오기를 같은 위치에서 사용하며 전송 설명과 동의 철회는 설정에 모았습니다.", platformGroup: "ios", icon: "/apps/aibi/features/feature-04.webp" },
+      { title: "Apple Intelligence 다듬기", body: "iOS 26 이상의 호환 기기에서는 기본 번역 결과를 기기 안의 Apple Intelligence가 다시 다듬습니다. 미지원 기기이거나 다듬기를 거부한 경우 기본 번역 결과를 이유와 함께 그대로 보여줍니다.", platformGroup: "ios", icon: "/apps/aibi/features/feature-03.webp" },
     ],
     guide: [
       { title: "Mac 환경은 한툴 이용 안내", body: "macOS 15.4 이상 Mac에서는 화면·Mail·브라우저 번역을 입력 관리·자원 정리와 함께 통합한 한툴을 이용해 주세요. Mac용 바로보기의 기능은 한툴 제품 페이지에서 확인하고 다운로드할 수 있습니다.", platformGroup: "mac" },
@@ -1342,10 +1220,10 @@ const appCatalog: AppData[] = [
     english: "HanTool · Hanstree Tools",
     eyebrow: "HANSTREE FLAGSHIP MAC WORKSPACE",
     tagline: "웹 자료를 찾아 번역하고, 화면과 목소리로 기록하는 Mac 작업실.",
-    summary: "화면과 웹·메일 번역(바로보기), 앱별 입력 언어와 오타 교정·트랙패드 보호(인풋메이트), 개발 잔여물과 메모리 정리(BTN), 단일 앱 작업 창의 통합 브라우저와 다운로드, 여러 AI 비서 사이드 패널과 플래너 업무 위임, 그리고 필요할 때만 켜는 서버 현황 모니터(macOS 15.4 이상 Apple Silicon)를 하나의 작업 공간으로 모은 한스트리 플래그십 Mac 앱입니다. 작업 창을 열면 브라우저가 기본으로 표시되며, 원하는 기능만 골라 켜고 Mac의 작업 흐름을 끊김 없이 가볍게 유지합니다.",
+    summary: "Apple Silicon Mac에서 한브라로 자료를 찾고 화면·메일을 번역하며, 캡처·녹화와 오프라인 받아쓰기로 기록합니다. AI 비서와 플래너, 토렌트·영상 다운로드, 클립보드, 라운지, Mac·USB 관리까지 기능별 사용 장면을 살펴보세요.",
     theme: "blue",
     icon: "/apps/hantool/icon.png",
-    heroImage: "/apps/hantool/screens/tools.png",
+    heroImage: "/apps/hantool/guide-art/studio.webp",
     screenshots: [
       { src: "/apps/hantool/screens/tools.png", alt: "한툴 작업 창과 주요 도구 화면 · 실제 화면 촬영", layout: "landscape", platformGroup: "mac" },
       { src: "/apps/hantool/screens/guide.png", alt: "한툴 빠른 시작 및 기능별 사용 안내 화면 · 실제 화면 촬영", layout: "landscape", platformGroup: "mac" },
@@ -1377,7 +1255,7 @@ const appCatalog: AppData[] = [
       { title: "웹페이지 화면 확대·축소", body: "단축키 ⌘+(⌘= 또는 ⌘⇧=)로 웹페이지를 확대하고, ⌘-로 축소하며, ⌘0으로 100% 원래 크기로 초기화합니다. 한툴 고유의 네이티브 앱 UI는 그대로 유지한 채 웹 콘텐츠 화면만 자연스럽게 확대·축소됩니다.", icon: "/apps/hantool/icon.png" },
       { title: "단일 앱 창과 통합 작업대 내비게이션", body: "메뉴 막대 아이콘이나 '한툴 열기'를 통해 하나의 작업 창을 열면 브라우저가 기본으로 표시되며, 왼쪽 메뉴는 브라우저·다운로드·플래너·비서·도구·서버 현황 순서로 정리했습니다. 번역·입력 도우미·Mac 관리는 도구에서 찾고, 설정과 사용 안내는 아래쪽에서 엽니다. 다운로드의 진행 중 작업과 완료기록, 플래너의 프로젝트 목록도 각 화면 안에서 확인합니다. 같은 앱 창과 통합 업데이트로 동작하여 원하는 시점에 작업대를 열어 집중할 수 있습니다.", icon: "/apps/hantool/icon.png" },
       { title: "서버 현황 모니터(선택 기능)", body: "서버 상태를 가볍게 점검할 수 있는 모니터 기능을 통합 제공합니다. 기본값은 꺼짐(OFF) 상태이며, 메뉴 막대에 별도 아이콘으로 띄우는 옵션도 기본 꺼짐으로 선택할 수 있습니다. 놀이터의 HTTPS 주소를 입력하고 필요한 경우 한툴 안에서 로그인하면 현황을 조회합니다. SSH 키나 별도 개발 도구 설치는 필요하지 않으며, 고정된 NAS 주소를 포함하지 않습니다. 이 Mac의 지원 항목도 조회할 수 있고, Gemini·Grok의 일부 사용량은 한툴 내부의 제공사 화면에서 확인합니다. 기존에 익숙한 직관적인 게이지 미터와 팝업 디자인을 그대로 계승해 편리하게 확인할 수 있습니다.", icon: "/apps/hantool/icon.png" },
-      { title: "테마와 아이콘을 따로 선택", body: "한툴 작업 창의 테마는 자동(라이트 모드에서는 라이트, 다크 모드에서는 자비스), 라이트, 프라이데이(friday), 자비스(jarvis), 울트론(ultron) 5가지 중에서 자유롭게 고를 수 있습니다. 아이콘 스타일도 테마와 독립적으로 심플, 입체, 리얼 3가지 스타일 중 원하는 스타일로 지정해 저장할 수 있습니다.", icon: "/apps/hantool/icon.png" },
+      { title: "테마와 아이콘을 따로 선택", body: "자동·라이트·나이트 중 한 가지 테마를 고릅니다. 자동은 현지 시각 오전 6시부터 오후 6시 전까지 라이트, 그 밖에는 나이트입니다. 아이콘은 테마와 별도로 심플·입체·리얼 중에서 선택합니다.", icon: "/apps/hantool/icon.png" },
       { title: "앱 안에서 보는 사용 방법", body: "외부 웹페이지를 찾지 않아도 한툴 작업 창의 홈과 사용 방법 화면에서 핵심 작업 순서와 안내를 바로 확인할 수 있습니다. 각 기능별 바로가기 버튼으로 필요한 화면으로 즉시 이동하며, 올바른 단축키와 접미사 입력 방식, 화면 번역 창 보기와 Mac 정리 최종 확인 흐름을 명확하게 파악할 수 있습니다.", icon: "/apps/hantool/icon.png" },
       { title: "입력·Mac 관리 모듈과 세부 기능을 골라서", body: "인풋메이트(입력)와 Mac 관리(BTN) 모듈은 각각 독립적으로 켜고 끌 수 있고, 각 모듈 안의 세부 기능도 필요한 것만 골라 쓸 수 있습니다. 기존 독립 앱이 실행 중이면 해당 통합 모듈은 중복 동작을 피해 일시 멈추도록 제공됩니다.", icon: "/apps/btn/features/feature-01.webp" },
       { title: "화면 번역, 보던 자리에 그대로", body: "번역할 화면 영역을 지정하면 그 자리를 캡처해 텍스트를 인식하고, 번역문을 원문 줄이 있던 바로 그 위치에 겹쳐 보여줍니다. 전환 스위치나 Space·Enter로 원문·번역을 오가며, 자동·주기 캡처 없이 번역 버튼을 누를 때만 다시 캡처합니다. 캡처하는 동안 작업 창은 잠시 숨겨졌다가 끝나면 돌아옵니다.", icon: "/apps/barobogi/icon.png" },
@@ -1413,7 +1291,7 @@ const appCatalog: AppData[] = [
     guide: [
       { title: "즐겨찾기와 일상을 라운지에 나누기", body: "한브라 상단 비서 → 설정 → 놀이터 연결을 한 번 설정해 두면 하나·라운지·모아보기·계정 동기화·서버 현황을 함께 쓸 수 있고, 필요하면 동기화만 끌 수도 있습니다. 연결된 상태에서 즐겨찾기 묶음이나 보고 있는 사이트를 라운지에 공유하세요. 공유한 항목은 7일 동안 보이며 다시 올릴 수 있습니다. ‘지금 한마디’는 회원마다 세 개까지 쓸 수 있고, Return으로 보내고 Shift+Return으로 줄을 바꿉니다." },
       { title: "앱 설치와 시스템 권한 허용", body: "공식 DMG를 열고 한툴(HanTool)을 응용 프로그램 폴더로 옮긴 뒤 실행합니다. 화면 번역(화면 기록), 인풋메이트(손쉬운 사용) 등 필요한 모듈의 시스템 권한을 확인하고 허용합니다." },
-      { title: "한툴 작업 창 열기와 사용 방법 확인", body: "메뉴 막대 아이콘에서 '한툴 열기'를 선택해 작업 창을 열면 브라우저가 기본으로 표시되며, 왼쪽 내비게이션 사이드바의 6대 핵심 목적지(브라우저·다운로드·플래너·비서·도구·서버 현황)와 하단 설정·사용안내에서 원하는 기능으로 이동합니다. 홈에서 모듈별 준비 상태를 확인한 뒤 '사용 방법'에서 작업 순서와 안내를 살펴봅니다. '앱 설정'에서는 5가지 테마(자동·라이트·프라이데이·자비스·울트론)와 3가지 아이콘 스타일(심플·입체·리얼)을 취향에 맞게 설정할 수 있습니다." },
+      { title: "한툴 작업 창 열기와 사용 방법 확인", body: "메뉴 막대의 한툴 열기로 작업 창을 열고, 왼쪽 사이드바에서 원하는 도구를 선택합니다. 작업 창 아래에서 설정과 사용 안내를 엽니다." },
       { title: "원하는 모듈과 세부 기능 켜기", body: "왼쪽 '도구' 화면에서 번역(화면·메일), 입력 도우미(앱별 언어 전환, 한글 오타 교정, 개인 사전, 트랙패드 잠금), Mac 자원 관리(BTN)를 한곳에서 살펴보고 필요한 기능만 골라 켭니다. 서버 현황 모니터는 기본 꺼짐 상태이며 원할 때만 활성화할 수 있습니다. 자주 쓰는 변환어는 왼쪽 '도구 → 개인 사전'에서 직접 추가·수정·삭제할 수 있습니다. 위쪽 등록단어, 가운데 편집, 아래쪽 학습단어로 구분되며 새로입력·저장·삭제 버튼이 한 줄로 제공됩니다. 학습단어는 내용을 바꾸지 않고 저장해도 등록단어로 전환되고, 새 원문 중복은 거부되며 선택된 동일 원문의 수정은 안전하게 반영됩니다." },
       { title: "기능별 단축키와 입력 변환 활용", body: "화면 번역 창 열기 단축키(⌃⌥⇧⌘T)나 선택 번역을 활용하고, 단어 뒤 작은따옴표 두 번('')이나 문장 뒤 백슬래시 두 번(\\\\)으로 빠른 온디바이스 변환을 진행합니다(macOS 26+ 준비된 모델 필요). 트랙패드 잠금 중에는 긴급 단축키(⌃⌥⌘⎋)로 잠금을 즉시 풀 수 있습니다." },
       { title: "통합 브라우저와 단축키 활용(macOS 15.4+)", body: "macOS 15.4 이상 Apple Silicon에서는 브라우저 단축키로 어디서나 빠르게 브라우저를 엽니다. 기본으로 지정된 Command(⌘) 두 번 연타(더블 탭) 또는 기존 단축키 ⇧⌃⌥⌘B를 누르거나 메뉴 막대의 '브라우저 열기'를 선택합니다. 단축키 동작은 한툴 '앱 설정'에서 Command 더블 탭, Shift(⇧) 더블 탭, 끔 중에서 자유롭게 변경할 수 있습니다. 터미널에서는 open -a \"/Applications/HanTool.app\" \"https://www.youtube.com\" 으로 주소를 바로 열 수 있고, 이 예시는 설정에서 복사할 수 있습니다." },
@@ -1433,15 +1311,15 @@ const appCatalog: AppData[] = [
     github: ["https://github.com/armsone/HanTool"],
     privacyUpdatedAt: "2026-12-06",
     privacy: [
-      "시장 시세를 표시할 때 Frankfurter에서 일별 참고환율을, TradingView에서 코스피 지연 시세를, Gold API에서 금 현물 가격을 받습니다. 이들 제공처에는 하나 계정 정보나 즐겨찾기 목록을 보내지 않습니다.",
+      "라운지에서 선택한 시세에 따라 환율·지수·금·원재료·가상자산의 외부 시세 자료를 조회합니다. 가상자산 카드에는 업비트의 원화 시세가 쓰입니다. 카드의 출처·단위·기준 시각을 확인할 수 있습니다.",
       "즐겨찾기 묶음과 추천 사이트는 공유한 항목만 작성자 이름과 함께 라운지 회원에게 보입니다. 7일 뒤 라운지에서 내려가도 내 즐겨찾기 원본은 유지됩니다. ‘지금 한마디’도 로그인한 회원에게 보이며, 작성자만 자기 글을 수정할 수 있습니다. 한마디 삭제 기능은 제공하지 않습니다.",
-      "개인 사전, 앱별 입력 언어 설정, BTN 진단·보호 설정과 기록은 이 Mac 안에만 로컬로 보관되며 외부 서버로 전송하지 않습니다.",
+      "개인 사전·앱별 입력 언어·즐겨찾기·검색과 화면 배치 등은 이 Mac에 저장되며 하나 계정 동기화를 사용할 때 계정과 맞춰집니다. 로그인 세션·키체인 값·방문 기록·열린 탭·로컬 폴더 경로·기기 권한은 동기화에서 제외됩니다.",
       "화면 캡처와 문자 인식은 기기 안에서 처리하며, 필요한 시스템 권한은 해당 동작을 실행할 때 macOS가 요청합니다. 번역 처리에 쓰인 캡처 이미지, 인식 텍스트, 메일 내용, 번역 결과는 자동으로 저장하지 않으며, 번역 기능에서는 브라우저에서 사용자가 직접 저장한 PNG만 선택한 폴더에 저장됩니다.",
       "기본 번역은 Mac 안에서 온디바이스로 처리합니다. 브라우저에서 구글·딥플을 선택할 때만 서비스별 전송 동의 후 해당 텍스트를 공식 서비스로 전달하며, 스크린샷·이미지·HTML과 주소는 보내지 않고 동의는 설정에서 언제든 철회할 수 있습니다. macOS 26 이상 Apple Intelligence 호환 기기에서는 온디바이스 다듬기를 지원합니다(Safari 확장은 다듬기 없이 기본 번역만 사용).",
-      "인풋메이트 한영 판별과 수동 변환은 기기 안에서만 처리하며, 입력한 키 내용이나 타이핑 원문을 외부로 전송하지 않으며 전체 타이핑 기록도 저장하지 않습니다. 다만 변환에 성공한 단어 쌍과 직접 저장한 단어 쌍은 개인 사전에 이 Mac에만 저장됩니다. 비밀번호 등 보안 입력창은 변환 대상에서 제외됩니다.",
+      "인풋메이트 한영 판별과 수동 변환은 기기 안에서만 처리하며, 입력한 키 내용이나 타이핑 원문을 외부로 전송하지 않으며 전체 타이핑 기록도 저장하지 않습니다. 다만 변환에 성공한 단어 쌍과 직접 저장한 단어 쌍은 개인 사전에 저장되며, 계정 동기화를 켜면 개인 사전도 동기화 대상입니다. 비밀번호 등 보안 입력창은 변환 대상에서 제외됩니다.",
       "브라우저 단축키 감지를 위한 Command·Shift 연속 입력(더블 탭)은 로컬 키 이벤트를 확인해 조합 무효화 여부를 판별하지만, 입력된 문자 키 내용이나 타이핑 기록을 일절 저장하지 않으며 외부로 전송하지도 않습니다.",
       "BTN의 시스템 진단과 정리 판단은 Mac 안에서 규칙으로 수행하며, 사용자 파일 업로드나 원격 분석을 하지 않습니다. DerivedData와 XCTest 산출물은 macOS 휴지통으로 이동하며, 시뮬레이터 삭제 등 되돌릴 수 없는 조치는 실행 전 별도로 알립니다.",
-      "통합 브라우저(macOS 15.4 이상 Apple Silicon)는 사용자가 연 웹사이트와 직접 통신하며 HTTP·HTTPS 주소만 엽니다. 즐겨찾기와 다운로드 내역은 이 Mac에만 저장하고 한툴 서버로 전송하지 않습니다. 다운로드한 파일은 사용자가 선택한 이 Mac의 위치에 저장됩니다.",
+      "통합 브라우저(macOS 15.4 이상 Apple Silicon)는 사용자가 연 웹사이트와 직접 통신하며 HTTP·HTTPS 주소만 엽니다. 즐겨찾기는 로컬에 저장되며 계정 동기화를 사용하면 해당 계정과 맞춥니다. 다운로드 내역은 이 Mac에서 관리합니다. 다운로드한 파일은 사용자가 선택한 이 Mac의 위치에 저장됩니다.",
       "로그인 유지에 필요한 쿠키는 이 Mac의 키체인에 보관될 수 있습니다. 로그인 유지는 기본으로 켜지며 사이트별로 끌 수 있습니다. 저장에 동의한 비밀번호도 이 Mac의 키체인에 보관되며 저장된 계정은 앱에서 수정하거나 삭제할 수 있습니다.",
       "비서 사이드 패널의 로그인 쿠키와 세션은 로컬 WebView 데이터로 기기에 보관되며, 각 서비스의 자체 정책을 따릅니다. 사용자가 제출한 질문과 첨부한 웹페이지 본문 텍스트는 선택한 해당 AI 제공사로 전송되며, 모든 AI가 기기 안에서 로컬로 처리된다고 보장하지는 않습니다.",
       "플래너에게 업무를 맡기면 필요한 대화·현재 페이지·업무 내용은 설정한 플래너 AI 제공사에 전달됩니다. 완료 결과는 처음 대화한 비서 서비스·프로필·대화로 자동 전달됩니다. 프로젝트·연결 정보·대기 중 알림은 이 Mac에 로컬로 보관되며, 보고서 파일은 사용자가 정한 이 Mac의 저장 폴더에 저장됩니다.",
@@ -1468,7 +1346,7 @@ export type ProductFamily = {
 export const productFamilies: ProductFamily[] = [
   { id: "media", name: "미디어·저장공간", english: "MEDIA & STORAGE", summary: "파일과 사진·영상을 보고, 만들고, 곁에 두는 앱", slugs: ["nasfinder", "super-thumbnail", "hanclip", "stand"] },
   { id: "ai", name: "AI·창작", english: "AI & CREATION", summary: "AI 도구와 함께 배우고, 확인하고, 만드는 제품", slugs: ["starmanager", "denimdex", "hana", "hanstree-workroom"] },
-  { id: "mac", name: "Mac 생산성·유틸리티", english: "MAC PRODUCTIVITY & UTILITIES", summary: "작업 흐름을 지키는 작은 도구와 확장", slugs: ["hantool", "cleanusb", "alfred-navermap", "autoshorts", "barobogi"] },
+  { id: "mac", name: "Mac 생산성·유틸리티", english: "MAC PRODUCTIVITY & UTILITIES", summary: "작업 흐름을 지키는 작은 도구와 확장", slugs: ["hantool", "barobogi"] },
   { id: "life", name: "생활·가족·커뮤니티", english: "LIFE, FAMILY & COMMUNITY", summary: "일상과 가족, 모임에서 쓰는 웹과 앱", slugs: ["button", "intosharp", "ppabang"] },
   { id: "engine", name: "엔진·인프라", english: "ENGINES & INFRASTRUCTURE", summary: "다른 제품을 받치는 코어와 서버, 업무 도구", slugs: ["hanai", "aibi", "minecraft-server"] },
 ];
@@ -1481,6 +1359,12 @@ export const apps: AppData[] = appCatalog
   .sort((a, b) => a.rank - b.rank)
   .map(({ app }) => app);
 
+export const integratedHanToolFeatures: ReadonlyMap<string, string> = new Map([
+  ["cleanusb", "care"],
+  ["autoshorts", "browser"],
+  ["alfred-navermap", "browser"],
+]);
+
 const legacySlugAliases: Record<string, string> = {
   htt: "hantool",
   htd: "hantool",
@@ -1492,7 +1376,7 @@ const legacySlugAliases: Record<string, string> = {
 };
 
 export function findApp(slug: string) {
-  return apps.find((app) => app.slug === (legacySlugAliases[slug] ?? slug));
+  return apps.find((app) => app.slug === (integratedHanToolFeatures.has(slug) ? "hantool" : legacySlugAliases[slug] ?? slug));
 }
 
 export function findAppByName(name: string | undefined) {

@@ -55,7 +55,7 @@ export function TestFlightTracker({ builds }: { builds: TestFlightBuild[] }) {
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("TestFlight lookup failed")))
       .then((payload: { builds?: TestFlightBuild[] }) => {
         if (!Array.isArray(payload.builds)) return;
-        // slug 기준으로 병합해, 일부만 도착한 응답이 검증된 정적 빌드를 지우지 않게 합니다.
+        // slug 기준으로 병합해, 일부만 도착한 응답이 다른 앱의 연결 정보를 유지합니다.
         const liveBySlug = new Map(payload.builds.filter((build) => build?.slug).map((build) => [build.slug, build] as const));
         setCurrentBuilds(builds.map((build) => {
           const live = liveBySlug.get(build.slug);
@@ -91,7 +91,7 @@ export function TestFlightTracker({ builds }: { builds: TestFlightBuild[] }) {
               {build.inviteAvailable !== false && build.inviteUrl
                 ? <><a className="flight-link" href={build.inviteUrl}>{build.publicBetaState === "waitingForReview" ? "기존 공개 링크 열기" : "TestFlight 참여"} <span aria-hidden="true">↗</span></a><ClientDownloadQrCode className="testflight-card-qr" href={build.inviteUrl} label={`${build.appName} TestFlight 공개 링크`} /></>
                 : build.publicBetaState === "waitingForReview" && <span className="flight-link flight-link-pending">Apple 외부 베타 심사 중</span>}
-            </> : <div className="flight-empty"><strong>업로드 기록 대기</strong><p>TestFlight 업로드 시각이 확인되면 90일 만료 시계가 시작됩니다.</p><div className="flight-track"><span /></div></div>}
+            </> : <div className="flight-empty"><strong>최신 빌드 확인 중</strong><p>Apple에서 업로드·만료 일정을 확인하면 표시합니다.</p><div className="flight-track"><span /></div></div>}
           </article>
         );
       })}

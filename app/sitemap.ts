@@ -42,6 +42,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: origin, changeFrequency: "weekly", priority: 1 },
     { url: `${origin}/space/hanstree`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${origin}/space/hanstree/instagram`, changeFrequency: "weekly", priority: 0.6 },
+    { url: `${origin}/apps/hantool/manual`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${origin}/apps/hantool/pamphlet`, changeFrequency: "monthly", priority: 0.7 },
     ...blogPages,
     ...productPages,
     { url: `${origin}/apps/nasfinder/data-deletion`, changeFrequency: "monthly", priority: 0.4 },

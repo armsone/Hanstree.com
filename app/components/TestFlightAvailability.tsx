@@ -34,18 +34,27 @@ export function resolveTestFlight(
   const active = strict ? live ?? fallback : fallback;
   const state: TestFlightBuild["publicBetaState"] = active?.publicBetaState ?? "needsExternalBuild";
 
+  if (state === "unverified") {
+    const inviteUrl = active?.inviteUrl ?? null;
+    return {
+      isInstallable: false, inviteUrl, publicBetaState: state,
+      heroStatus: "TestFlight 공개 베타",
+      heroDescription: "초대 링크에서 참여 조건을 확인하세요. 최신 빌드의 심사 상태를 확인 중입니다.",
+      heroAction: "TestFlight 초대 링크 열기", downloadLabel: "TestFlight 초대 링크 열기",
+      specLabel: "최신 빌드 상태 확인 중", pendingBadge: "상태 확인 중", pendingCopy: "최신 빌드 상태 확인 중",
+    };
+  }
   const waitingForReview = state === "waitingForReview";
   const rejected = state === "rejected";
   const needsReviewAccount = state === "needsReviewAccount";
   const internalOnly = state === "internalOnly";
 
-  // 만료·초대 비활성·수정 요청·내부 전용은 설치 가능으로 표시하지 않습니다.
-  // 최신 빌드가 심사 대기여도 열려 있는 기존 승인 초대 링크는 계속 유지합니다.
-  const expired = strict && !rejected && !internalOnly && Boolean(active?.expiresAt && new Date(active.expiresAt).getTime() <= Date.now());
-  const rawInviteUrl = active?.inviteAvailable !== false && !expired ? active?.inviteUrl ?? null : null;
-  const isInstallable = Boolean(rawInviteUrl) && (!strict || (!rejected && !internalOnly));
-  const inviteUrl = isInstallable ? rawInviteUrl : null;
-  const linkClosed = strict && !expired && state === "approved" && !inviteUrl;
+  // 링크 상태, 공개 그룹의 설치 가능 빌드, 최신 심사 결과는 각각 별개입니다.
+  const validApproved = active?.approvedBuild && (!active.approvedBuild.expiresAt || Date.parse(active.approvedBuild.expiresAt) > Date.now());
+  const expired = !validApproved && Boolean(active?.expiresAt && Date.parse(active.expiresAt) <= Date.now());
+  const inviteUrl = !internalOnly && active?.inviteAvailable !== false ? active?.inviteUrl ?? null : null;
+  const isInstallable = Boolean(inviteUrl && validApproved);
+  const linkClosed = active?.inviteAvailable === false;
 
   const heroStatus = internalOnly
     ? "내부 전용 테스트"
@@ -74,7 +83,7 @@ export function resolveTestFlight(
         : rejected
       ? "Apple 심사에서 수정 요청이 있어 새 빌드가 필요합니다."
       : waitingForReview && inviteUrl
-        ? "기존 공개 링크는 열려 있고, 최신 빌드는 Apple 심사를 기다리고 있습니다."
+        ? "최신 빌드는 Apple 심사 대기 중입니다. 기존 초대 페이지에서 참여 조건을 확인하세요."
         : waitingForReview
           ? appSlug === "barobogi"
             ? "공개 참여는 Apple 심사 중입니다."
@@ -82,10 +91,10 @@ export function resolveTestFlight(
           : needsReviewAccount
             ? "외부용 빌드는 준비됐고 심사용 계정을 등록하고 있습니다."
             : inviteUrl
-              ? "신청서 없이 바로 테스트에 참여할 수 있습니다."
+              ? "Apple 초대 페이지에서 참여 조건과 사용할 수 있는 빌드를 확인하세요."
               : "외부 테스트용 새 빌드를 준비하고 있습니다.";
 
-  const heroAction = waitingForReview ? "기존 공개 링크 열기" : "TestFlight에서 참여";
+  const heroAction = isInstallable ? "TestFlight에서 참여" : "TestFlight 초대 링크 열기";
 
   const pendingBadge = internalOnly
     ? "내부 전용"
@@ -117,10 +126,11 @@ export function resolveTestFlight(
             ? "Apple 심사용 계정 준비 중"
             : "외부 테스트용 빌드 준비 중";
 
-  const downloadLabel = waitingForReview ? "기존 TestFlight 공개 링크" : "TestFlight 바로 참여";
+  const downloadLabel = isInstallable ? "TestFlight에서 참여" : "TestFlight 초대 링크 열기";
 
   const testFlightStateLabel: Record<TestFlightBuild["publicBetaState"], string> = {
-    approved: "공개 베타 참여 가능",
+    unverified: "최신 빌드 상태 확인 중",
+    approved: isInstallable ? "공개 베타 참여 가능" : "최신 빌드 심사 승인",
     waitingForReview: "Apple 심사 대기",
     rejected: "새 빌드 준비 필요",
     needsExternalBuild: "외부용 빌드 준비",
@@ -158,22 +168,17 @@ export function TestFlightInviteCard({ build, icon }: { build: TestFlightBuild; 
   const live = useLiveTestFlight(build.slug, isLiveStatusApp(build.slug));
   const resolved = resolveTestFlight(build.slug, build, live);
   const inviteUrl = verifiedTestFlightInviteUrl(resolved.inviteUrl);
-  const state = resolved.publicBetaState;
-  const waitingForReview = state === "waitingForReview";
-  const rejected = state === "rejected";
-  const liveApp = isLiveStatusApp(build.slug);
-
   return (
     <article className={`testflight-invite-card${inviteUrl ? " testflight-invite-card-ready" : ""}`}>
       <div className="testflight-invite-head">
         {icon}
         <div><p>PUBLIC BETA</p><h3>{build.appName}</h3></div>
       </div>
-      <p className="testflight-invite-copy">{rejected ? "Apple 심사에서 수정 요청이 있어 새 빌드가 필요합니다." : waitingForReview && inviteUrl ? "기존 공개 링크는 열려 있고, 최신 빌드는 Apple 심사를 기다리고 있습니다." : inviteUrl ? "신청서 없이 TestFlight에서 바로 참여할 수 있습니다." : liveApp ? resolved.heroDescription : waitingForReview ? "Apple 공개 테스트 심사에 제출되어 승인을 기다리고 있습니다." : state === "needsReviewAccount" ? "외부용 빌드는 준비됐고 Apple 심사용 계정을 등록하고 있습니다." : "외부 테스트용 새 빌드를 준비하고 있습니다."}</p>
+      <p className="testflight-invite-copy">{resolved.heroDescription}</p>
       {inviteUrl ? (
-        <><a className="testflight-invite-action" href={inviteUrl}>{waitingForReview ? "기존 공개 링크 열기" : "외부 테스터로 참여"} <span aria-hidden="true">↗</span></a><ClientDownloadQrCode className="testflight-invite-qr" href={inviteUrl} label={`${build.appName} TestFlight 공개 링크`} /></>
+        <><a className="testflight-invite-action" href={inviteUrl}>{resolved.heroAction} <span aria-hidden="true">↗</span></a><ClientDownloadQrCode className="testflight-invite-qr" href={inviteUrl} label={`${build.appName} TestFlight 공개 링크`} /></>
       ) : (
-        <span className="testflight-invite-pending"><i aria-hidden="true" />{liveApp ? resolved.pendingBadge : rejected ? "새 빌드 준비 필요" : waitingForReview ? "Apple 심사 중" : state === "needsReviewAccount" ? "심사 계정 준비" : "외부용 빌드 준비"}</span>
+        <span className="testflight-invite-pending"><i aria-hidden="true" />{resolved.pendingBadge}</span>
       )}
     </article>
   );
@@ -285,9 +290,9 @@ export function TestFlightSpecStatus({
   const resolved = resolveTestFlight(appSlug, fallback, live);
   // 정적 빌드가 없는 실시간 앱은 조회 전까지 "확인 중"으로 두고, 승인 빌드가 확인되면 바꿉니다.
   const buildFallback = fallback?.build ?? (isLiveStatusApp(appSlug) ? "확인 중" : "");
-  // 나스파인더: 최신 업로드(심사 대기)와 지금 참여할 수 있는 승인 빌드를 따로 보여 줍니다.
+  // 최신 업로드(심사 대기)와 지금 참여할 수 있는 승인 빌드를 따로 보여 줍니다.
   const approved = live?.approvedBuild;
-  if (appSlug === "nasfinder" && resolved.publicBetaState === "waitingForReview" && resolved.inviteUrl && approved?.marketingVersion && live?.marketingVersion) {
+  if (resolved.publicBetaState === "waitingForReview" && resolved.inviteUrl && approved?.marketingVersion && live?.marketingVersion) {
     return (
       <>
         <a href={resolved.inviteUrl}>공개 베타 참여 가능</a>

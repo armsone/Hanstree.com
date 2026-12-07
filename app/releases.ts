@@ -2,7 +2,6 @@
 // /api/release-download는 이 목록에 있는 항목만 최신 정식 릴리스로 연결하며,
 // key는 사이트 집계(site_counters)의 다운로드 키와 동일하게 사용합니다.
 export const DOWNLOAD_KEYS = [
-  "CleanUSB-MacOS",
   "NasFinder-Android",
   "Hana-Android",
   "NasFinder-Mac",
@@ -15,8 +14,6 @@ export const DOWNLOAD_KEYS = [
   "DenimDex-Android",
   "OurButton-Android",
   "Stargram-Android",
-  "AutoShorts",
-  "Alfred-NaverMap",
   "Alfred-Playground",
   "SMTranslator-MacOS",
   "AIBI",
@@ -68,18 +65,6 @@ export const RELEASE_DOWNLOADS: Record<DownloadKey, ReleaseDownload> = {
     tagPattern: /^alfred-playground-v/,
     assetPattern: /^Noliter-Alfred-\d+\.\d+\.\d+\.alfredworkflow$/i,
     fallbackUrl: "https://github.com/armsone/Hanstree.com/releases/download/alfred-playground-v0.1.9/Noliter-Alfred-0.1.9.alfredworkflow",
-  },
-  "CleanUSB-MacOS": {
-    label: "CleanUSB Mac",
-    repo: "CleanUSB-MacOS",
-    assetPattern: /^CleanUSB-\d+\.\d+\.\d+\.dmg$/i,
-    fallbackUrl: "https://github.com/armsone/CleanUSB-MacOS/releases/download/v0.1.0/CleanUSB-0.1.0.dmg",
-  },
-  "Alfred-NaverMap": {
-    label: "네이버 지도 길찾기",
-    repo: "Alfred-NaverMap",
-    assetPattern: /^Naver-Directions-\d+\.\d+\.\d+\.alfredworkflow$/i,
-    fallbackUrl: "https://github.com/armsone/Alfred-NaverMap/releases/download/v0.1.0/Naver-Directions-0.1.0.alfredworkflow",
   },
   "NasFinder-Android": {
     label: "NasFinder Android",
@@ -146,12 +131,6 @@ export const RELEASE_DOWNLOADS: Record<DownloadKey, ReleaseDownload> = {
     repo: "Stargram-Android",
     assetPattern: /\.apk$/i,
     fallbackUrl: "https://github.com/armsone/Stargram-Android/releases/download/android-v2.6.5/Stargram-Android-2.6.5.apk",
-  },
-  AutoShorts: {
-    label: "AutoShorts",
-    repo: "AutoShorts",
-    assetPattern: /^AutoShorts-\d+\.\d+\.\d+(?:-source)?\.zip$/i,
-    fallbackUrl: "https://github.com/armsone/AutoShorts/releases/download/v0.1.4/AutoShorts-0.1.4-source.zip",
   },
   "Barobogi-Android": {
     label: "바로보기 Android",

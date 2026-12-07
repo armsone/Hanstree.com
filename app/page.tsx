@@ -53,7 +53,6 @@ export const dynamic = "force-dynamic";
 const homeKoreanNames: Record<string, string> = {
   hantool: "한툴",
   "hanstree-workroom": "Hanstree-AI",
-  cleanusb: "클린USB",
   nasfinder: "나스파인더",
   "super-thumbnail": "수퍼썸네일",
   hanclip: "한클립",
@@ -64,16 +63,14 @@ const homeKoreanNames: Record<string, string> = {
   starmanager: "스타그램",
   "minecraft-server": "나스오에스",
   denimdex: "데님덱스",
-  "alfred-navermap": "네이버 지도 길찾기",
   aibi: "아이비",
-  autoshorts: "자동쇼츠",
   ppabang: "빠방넷",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
   const brand = await getSiteBrand();
   const isNasFinder = brand.name === "NASFINDER";
-  const shareImage = isNasFinder ? brand.icon : "/og-catalog-20260918.png";
+  const shareImage = isNasFinder ? brand.icon : "/apps/hantool/guide-art/studio.webp";
   const title = isNasFinder
     ? brand.title
     : "Hanstree — 한툴 HanTool Mac 플래그십과 일상의 도구들";
@@ -95,9 +92,9 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           url: shareImage,
-          width: isNasFinder ? 1024 : 1727,
-          height: isNasFinder ? 1024 : 910,
-          alt: isNasFinder ? `${brand.koreanName}의 앱과 도구` : `${brand.koreanName}의 앱과 도구`,
+          width: isNasFinder ? 1024 : 1440,
+          height: isNasFinder ? 1024 : 810,
+          alt: isNasFinder ? `${brand.koreanName}의 앱과 도구` : "책상 위 자료와 Mac 화면을 함께 살펴보는 한툴 소개 이미지",
         },
       ],
     },
@@ -144,7 +141,7 @@ export default async function Home() {
   );
 
 
-  const cleanusbApp = findApp("cleanusb");
+  const mediaApp = findApp("nasfinder");
   const latestPosts = await getLatestBlogPosts();
 
   return (
@@ -158,12 +155,12 @@ export default async function Home() {
           <div className="hero-intro-copy">
             <p className="eyebrow">{brand.name} · INDEPENDENT MAKER</p>
             {showHanToolCover ? (
-              <h2>일상의 작은 불편,<br /><span>마음에 드는 도구 하나로.</span></h2>
+              <h2>한스트리의 제품들<br /><span>어떤 일을 하고 싶으세요?</span></h2>
             ) : (
-              <h1>일상의 작은 불편,<br /><span>마음에 드는 도구 하나로.</span></h1>
+              <h1>한스트리의 제품들<br /><span>어떤 일을 하고 싶으세요?</span></h1>
             )}
             <p className="hero-lead">
-              NAS 속 사진을 폰에서 바로 열고, 가족을 버튼 하나로 부르고, 밤새 잠소리를 기록하고. 일상의 작은 불편에서 시작해 직접 쓰며 다듬은 한스트리의 앱과 도구를, 지금 바로 받아 써 보세요.
+              Mac에서 읽고 기록하는 한툴, NAS의 사진을 휴대전화로 여는 나스파인더, 영상을 다듬는 한클립. 지금 쓰는 기기와 하려는 일에 맞춰 제품을 살펴보세요.
             </p>
             <div className="hero-editorial-actions">
               <a className="editorial-btn editorial-btn-primary" href="#apps">
@@ -205,23 +202,23 @@ export default async function Home() {
             </Link>
 
             <div className="editorial-feature-sub-grid">
-              {cleanusbApp && (
-                <Link className="editorial-feature-sub" href={`/apps/${cleanusbApp.slug}`} aria-label={`${cleanusbApp.name} 제품 자세히 보기`}>
+              {mediaApp && (
+                <Link className="editorial-feature-sub" href={`/apps/${mediaApp.slug}`} aria-label={`${mediaApp.name} 제품 자세히 보기`}>
                   <div className="editorial-feature-sub-thumb">
                     <Image
-                      src={appCardImage(cleanusbApp)}
-                      alt={`${cleanusbApp.name} 대표 이미지`}
+                      src={appCardImage(mediaApp)}
+                      alt={`${mediaApp.name} 대표 이미지`}
                       width={640}
                       height={427}
                       sizes="(max-width: 600px) 44vw, 20vw"
                       unoptimized
                     />
-                    <AppIcon app={cleanusbApp} />
+                    <AppIcon app={mediaApp} />
                   </div>
                   <div className="editorial-feature-sub-text">
-                    <span className="editorial-sub-tag">MAC UTILITY</span>
-                    <strong>{homeKoreanNames[cleanusbApp.slug] ?? cleanusbApp.name}</strong>
-                    <small>{cleanusbApp.tagline}</small>
+                    <span className="editorial-sub-tag">MEDIA & STORAGE</span>
+                    <strong>{homeKoreanNames[mediaApp.slug] ?? mediaApp.name}</strong>
+                    <small>{mediaApp.tagline}</small>
                   </div>
                 </Link>
               )}
@@ -401,7 +398,7 @@ export default async function Home() {
           <div className="hero-product-wall-heading">
             <div>
               <p>THE FULL CATALOGUE</p>
-              <h2>모든 제품과 공간을, 한 화면에서 고르세요.</h2>
+              <h2>제품과 창작 공간 바로가기</h2>
             </div>
             <p className="works-wall-sub">아이콘을 누르면 각 제품의 소개와 받는 방법으로 바로 이동합니다.</p>
           </div>
@@ -442,7 +439,7 @@ export default async function Home() {
         <div className="section-heading reveal">
           <div>
             <p className="eyebrow">THE APPS & TOOLS</p>
-            <h2>오늘의 불편 하나에, 앱 하나.</h2>
+            <h2>용도별 제품 카탈로그</h2>
           </div>
           <p>
             직접 쓰려고 만들었기에 더 꼼꼼히 챙겼습니다.
