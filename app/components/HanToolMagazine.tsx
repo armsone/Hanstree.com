@@ -28,7 +28,7 @@ function ProductLead({ app, home = false }: { app: AppData; home?: boolean }) {
           <h1>{home ? <>읽던 자료에서<br />다음 할 일까지.</> : <>번역부터 화면 녹화,<br />AI 작업 관리까지.</>}</h1>
           <p>{home ? "외국어 자료를 읽고, 필요한 화면을 찍어 설명하고, 다음 작업을 AI 비서에 맡기세요. 한스트리가 만든 Mac 작업 도구입니다." : "한툴은 브라우저와 AI 플래너, 화면 기록 도구를 한곳에 담은 Mac 앱입니다. 읽던 페이지를 요약하고, 설명 영상을 만들고, 다음 할 일을 팀에 맡길 수 있습니다."}</p>
           <div className={styles.actions}><ReleaseLink platform={mac} className={styles.primary} /><a className={styles.secondary} href={home ? product : "#features"}>{home ? "제품 살펴보기" : "기능 찾아보기"}</a></div>
-          <div className={styles.textLinks}><a href={book}>그림 사용 설명서</a><a href={leaflet}>발표용 팸플릿</a><a href={slides}>발표 템플릿 · PPTX</a></div>
+          <div className={styles.textLinks}><a href={book}>그림 사용 설명서</a><a href={leaflet}>발표용 팸플릿</a><a href={slides}>발표 템플릿 · PPTX</a>{home && <a href="#works-index">다른 제품 보기</a>}</div>
           <small>Apple Silicon · macOS 15.4 이상 <ReleaseVersion platform={mac} appSlug={app.slug} /></small>
         </div>
         <figure className={styles.heroPhoto}><Image unoptimized priority src={art+"studio.webp"} alt="책상 위 종이 자료와 Mac 화면을 함께 살펴보는 작업 장면" width={1440} height={810} /><figcaption>자료를 읽고 설명하는 작업을 표현한 연출 이미지</figcaption></figure>
@@ -55,22 +55,22 @@ export function HanToolCover({ app }: { app: AppData }) {
 }
 
 const workflows = [
-  { id: "read", name: "자료 조사", title: "해외 자료를 원문 곁에서 읽습니다", intro: "아침마다 확인할 뉴스는 라운지에 모으고, 원문은 한브라에서 엽니다. 외국어 메일은 표와 그림의 배치를 유지한 채 읽을 수 있습니다.", tools: [
+  { id: "read", name: "자료 조사", summary: "뉴스·웹페이지를 모아 보고 외국어 메일·문서를 번역합니다", title: "해외 자료를 원문 곁에서 읽습니다", intro: "아침마다 확인할 뉴스는 라운지에 모으고, 원문은 한브라에서 엽니다. 외국어 메일은 표와 그림의 배치를 유지한 채 읽을 수 있습니다.", tools: [
     { id: "lounge", anchor: "chapter-01", note: "뉴스·시세·웹페이지 일부를 모아 나만의 시작 화면을 만듭니다.", tips: [3, 7, 9] },
     { id: "browser", anchor: "chapter-03", note: "자료 탭을 전환하고, 즐겨찾기 묶음을 공유하거나 긴 페이지를 PNG로 남깁니다.", tips: [1, 8, 9] },
     { id: "translate", anchor: "chapter-04", note: "화면 속 문장과 Apple Mail의 제목·본문을 번역합니다.", tips: [1, 2, 4] }
   ] },
-  { id: "make", name: "콘텐츠와 AI", title: "설명 영상을 만들고 후속 작업을 맡깁니다", intro: "한브라에서 찾은 영상은 화질과 자막을 골라 저장합니다. 직접 시연할 때는 화면을 녹화하고, 후속 과제는 AI 플래너의 프로젝트에서 관리합니다.", tools: [
+  { id: "make", name: "콘텐츠와 AI", summary: "화면을 녹화하고 웹 영상을 저장하며 AI 비서에게 일을 맡깁니다", title: "설명 영상을 만들고 후속 작업을 맡깁니다", intro: "한브라에서 찾은 영상은 화질과 자막을 골라 저장합니다. 직접 시연할 때는 화면을 녹화하고, 후속 과제는 AI 플래너의 프로젝트에서 관리합니다.", tools: [
     { id: "capture", anchor: "capture-studio", note: "화면에 화살표를 그리거나 클릭을 확대한 녹화를 MP4로 내보냅니다.", tips: [1, 2, 3] },
     { id: "download", anchor: "chapter-07", note: "웹 영상과 자막을 저장하고, 라이브 방송 녹화와 토렌트 이어받기를 관리합니다.", tips: [8, 3, 4] },
     { id: "planner", anchor: "chapter-05", note: "읽고 있는 페이지를 요약하고 비서에게 맡긴 일의 결과를 보고서에서 확인합니다.", tips: [3, 2, 5] }
   ] },
-  { id: "input", name: "음성과 문서 입력", title: "말로 초안을 쓰고, 쓰던 표현을 다시 꺼냅니다", intro: "떠오른 생각을 받아쓰고 복사해 둔 인용문을 붙입니다. 메일과 편집기를 오갈 때는 앱마다 정한 언어로 입력을 시작합니다.", tools: [
+  { id: "input", name: "음성과 문서 입력", summary: "말로 초안을 쓰고, 복사 기록을 꺼내며, 오타·입력 언어를 다듬습니다", title: "말로 초안을 쓰고, 쓰던 표현을 다시 꺼냅니다", intro: "떠오른 생각을 받아쓰고 복사해 둔 인용문을 붙입니다. 메일과 편집기를 오갈 때는 앱마다 정한 언어로 입력을 시작합니다.", tools: [
     { id: "dictation", anchor: "dictation-tools", note: "음성을 Mac 안에서 텍스트로 바꾸고 사용할 음성 모델을 선택합니다.", tips: [1, 2] },
     { id: "clipboard", anchor: "clipboard-tools", note: "전에 복사한 항목을 찾아 다시 붙여 넣고 필요한 기록을 보관합니다.", tips: [1, 2] },
     { id: "keyboard", anchor: "chapter-06", note: "한영 오타를 고치고 문장을 번역합니다. 타이핑 중에는 트랙패드를 잠글 수 있습니다.", tips: [3, 6, 7] }
   ] },
-  { id: "control", name: "Mac과 서버 관리", title: "작업을 마치면 저장 공간과 서버를 점검합니다", intro: "개발 캐시와 개인 파일을 살펴 정리 대상을 고르고, 연결한 서버의 사용량을 확인합니다. 한툴에서 쓸 도구와 권한도 직접 선택합니다.", tools: [
+  { id: "control", name: "Mac과 서버 관리", summary: "저장 공간·개발 캐시를 정리하고 서버 사용량과 권한을 확인합니다", title: "작업을 마치면 저장 공간과 서버를 점검합니다", intro: "개발 캐시와 개인 파일을 살펴 정리 대상을 고르고, 연결한 서버의 사용량을 확인합니다. 한툴에서 쓸 도구와 권한도 직접 선택합니다.", tools: [
     { id: "care", anchor: "mac-care", note: "저장 공간을 점검하고 개발 캐시를 휴지통으로 옮기거나 USB 드라이브를 관리합니다.", tips: [2, 5, 6] },
     { id: "server", anchor: "server-monitor", note: "서버 현황 모니터를 켜고 등록한 서버의 사용량을 확인합니다.", tips: [1, 2] },
     { id: "settings", anchor: "chapter-02", note: "번역·입력·관리 기능을 골라 켜고 기능별 시스템 권한을 설정합니다.", tips: [1, 3, 6] }
@@ -82,7 +82,7 @@ function CapabilityMap({ home = false }: { home?: boolean }) {
     <h2>한툴의 기능 한눈에 보기</h2>
     <div className={styles.map}>{workflows.map(w => <a key={w.id} href={(home ? product : "")+"#"+w.id}>
       <Image unoptimized src={art+w.tools[0].id+".webp"} alt="" width={96} height={96}/>
-      <strong>{w.name}</strong><span>{w.tools.map(tool => sections.find(group => group.id === tool.id)!.label).join(" · ")}</span>
+      <strong>{w.name}</strong><span>{w.summary}</span><small>{w.tools.map(tool => sections.find(group => group.id === tool.id)!.label).join(" · ")}</small>
     </a>)}</div>
   </div></nav>;
 }

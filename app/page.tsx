@@ -164,13 +164,13 @@ export default async function Home() {
             </p>
             <div className="hero-editorial-actions">
               <a className="editorial-btn editorial-btn-primary" href="#apps">
-                제품 카탈로그 보기 <span aria-hidden="true">↓</span>
+                용도별 제품 보기 <span aria-hidden="true">↓</span>
               </a>
               <a className="editorial-btn editorial-btn-secondary" href="#contact">
                 만든 사람 이야기 <span aria-hidden="true">→</span>
               </a>
               <a className="editorial-btn editorial-btn-ghost" href="#works-index">
-                전체 제품 한눈에 <span aria-hidden="true">↓</span>
+                아이콘 바로가기 <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -532,7 +532,7 @@ export default async function Home() {
       <section className="testflight-section" id="testflight">
         <div className="shell">
           <div className="section-heading reveal">
-            <div><p className="eyebrow">EARLY ACCESS</p><h2 className="section-brand-title"><img src="/brands/testflight.jpg" alt="TestFlight" /><span>새로운 앱을 가장 먼저</span></h2></div>
+            <div><p className="eyebrow">EARLY ACCESS</p><h2 className="section-brand-title"><img src="/brands/testflight.jpg" alt="TestFlight" /><span>iPhone·iPad TestFlight 현황</span></h2></div>
             <p>정식 공개 전 다음 버전을 iPhone·iPad에서 먼저 써 볼 수 있습니다. 지금 체험할 수 있는 앱과 남은 기간을 함께 보여드립니다.</p>
           </div>
           <TestFlightTracker builds={testFlightBuilds} />
@@ -542,7 +542,7 @@ export default async function Home() {
       <section className="testflight-invite-section" id="downloads">
         <div className="shell">
           <div className="section-heading reveal">
-            <div><p className="eyebrow">PUBLIC BETA LINKS</p><h2 className="section-brand-title"><img src="/brands/testflight.jpg" alt="TestFlight" /><span>외부 테스터 참여</span></h2></div>
+            <div><p className="eyebrow">PUBLIC BETA LINKS</p><h2 className="section-brand-title"><img src="/brands/testflight.jpg" alt="TestFlight" /><span>iPhone·iPad 공개 베타 참여</span></h2></div>
             <p>앱별 공개 TestFlight 링크를 한곳에 모았습니다. 준비된 앱은 신청서 없이 바로 참여할 수 있습니다.</p>
           </div>
           <TestFlightInviteLinks />
@@ -552,7 +552,7 @@ export default async function Home() {
       <section className="android-release-section" id="android-releases">
         <div className="shell">
           <div className="section-heading reveal">
-            <div><p className="eyebrow">READY FOR ANDROID</p><h2 className="section-brand-title"><span className="android-title-icon"><img src="/brands/android.svg" alt="Android" /></span><span>Android에서 바로 시작</span></h2></div>
+            <div><p className="eyebrow">READY FOR ANDROID</p><h2 className="section-brand-title"><span className="android-title-icon"><img src="/brands/android.svg" alt="Android" /></span><span>Android APK 직접 설치</span></h2></div>
             <p>스토어를 거치지 않고, 원하는 제품의 아이콘을 골라 공식 최신판을 바로 받으세요. 출처와 APK 정보는 홈페이지가 확인한 경우에만 표시합니다.</p>
           </div>
           <div className="install-update-note reveal" style={{ marginBottom: 36 }}>
