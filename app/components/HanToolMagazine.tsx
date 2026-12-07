@@ -51,7 +51,7 @@ function UseCase({ home = false }: { home?: boolean }) {
 }
 
 export function HanToolCover({ app }: { app: AppData }) {
-  return <div className={styles.exhibit}><ProductLead app={app} home /><CapabilityMap home /><UseCase home /></div>;
+  return <div className={styles.exhibit}><ProductLead app={app} home /><CapabilityMap home /><CommandBarStory /><UseCase home /></div>;
 }
 
 const workflows = [
@@ -87,8 +87,20 @@ function CapabilityMap({ home = false }: { home?: boolean }) {
   </div></nav>;
 }
 
+function CommandBarStory() {
+  return <section id="command-bar" className={styles.studioProof}><div className={styles.shell}>
+    <div><p className={styles.kicker}>한브라 명령창 · 한툴 1.59.94 기준</p>
+      <h2>이름 하나로 사이트, 앱, 폴더, 연락처까지</h2>
+      <p>‘계산기’는 앱을 실행하고 ‘다운로드’는 Finder 폴더를 엽니다. 즐겨찾기는 주소를 보고 고르고, 사람 이름을 입력하면 전화·문자·연락처 카드 중 필요한 동작을 선택합니다.</p>
+      <a href={book+"#browser-tip-19"}>명령창 사용법 다섯 가지 보기</a></div>
+    <figure><Image unoptimized src={art+"command-contacts.png"} width={840} height={642} alt="명령창에서 가상인물을 입력했을 때 검색 추천 위에 보이는 연락처 검색 켜기 버튼" />
+      <figcaption>한툴 설치본에서 가상 이름으로 확인한 화면. 연락처는 Mac에서 접근을 허용한 뒤 찾을 수 있습니다.</figcaption></figure>
+  </div></section>;
+}
+
 function Workflows() {
   return <><CapabilityMap />
+  <CommandBarStory />
   {workflows.map(w => <section className={styles.spread} key={w.id} id={w.id}><div className={styles.shell}>
     <header className={styles.spreadHead}><p>{w.name}</p><h2>{w.title}</h2><p>{w.intro}</p></header>
     <div className={styles.capabilities}>{w.tools.map(tool => {

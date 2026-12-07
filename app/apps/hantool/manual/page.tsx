@@ -14,7 +14,7 @@ export default function HanToolManual() {
     <main className="manualContent">
     <header className="cover wrap">
       <div>
-      <small>Mac용 한툴 · 1.59.90</small>
+      <small>Mac용 한툴 · 기본 안내 1.59.90 · 명령창 1.59.94</small>
       <h1>한툴 사용 설명서</h1>
       <p>하고 싶은 일의 그림을 고르세요. 각 장에서 시작할 곳, 필요한 설정과 권한, 완료한 결과를 찾는 방법을 설명합니다.</p>
       <a href="#story">세 단계 사용 예부터 보기</a>
@@ -68,6 +68,7 @@ export default function HanToolManual() {
       <img alt="트랙패드 모서리의 활성화 영역을 직접 조절하는 편집기" src="/apps/hantool/guide-art/trackpad-region.webp" />
       <figcaption>한툴 1.59.90 입력 도우미의 실제 영역 편집기를 기본값으로 렌더링했습니다. 꼭짓점을 끌어 터치 영역을 조절합니다.</figcaption>
       </figure>}
+      {g.id === "browser" && <figure className="actual"><img src={art+"command-contacts.png"} alt="가상 이름을 입력한 뒤 연락처 검색 켜기를 선택하는 한툴 명령창"/><figcaption>1.59.94 명령창 · 연락처 검색을 처음 사용할 때 Mac의 접근 허용을 요청합니다.</figcaption></figure>}
       <dl className="ref">{g.topics.map((t,n) => <div key={t.title} id={g.id+"-tip-"+(n+1)}><dt>{t.title}</dt><dd>{t.body}</dd></div>)}</dl>
       <a className="up" href={"/apps/hantool#"+g.id}>{g.label} 기능 소개로 돌아가기</a>
     </div></section>)}
