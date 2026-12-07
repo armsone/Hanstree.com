@@ -4,6 +4,7 @@ import { SiteHeader, SiteFooter } from "./SiteChrome";
 import { ReleaseLink, ReleaseVersion } from "./ReleasePlatform";
 import type { AppData } from "../data";
 import sections from "../hantool-guide.json";
+import { HanToolTopicFinder } from "./HanToolTopicFinder";
 import styles from "./HanToolMagazine.module.css";
 
 const product = "/apps/hantool";
@@ -24,8 +25,8 @@ function ProductLead({ app, home = false }: { app: AppData; home?: boolean }) {
       <div className={styles.leadGrid}>
         <div className={styles.leadCopy}>
           <div className={styles.identity}><Image unoptimized src="/apps/hantool/icon.png" width={42} height={42} alt="" /><span>한툴 <b>HanTool</b></span></div>
-          <h1>{home ? <>읽던 자료에서<br />다음 할 일까지.</> : <>한툴로 일하는<br />열두 가지 방법.</>}</h1>
-          <p>{home ? "외국어 자료를 읽고, 필요한 화면을 찍어 설명하고, 다음 작업을 AI 비서에 맡기세요. 한스트리가 만든 Mac 작업 도구입니다." : "한브라에서 자료를 찾는 순간부터 번역, 기록, 작업 전달, Mac 정리까지. 하고 싶은 일을 골라 실제 사용 순서와 결과를 살펴보세요."}</p>
+          <h1>{home ? <>읽던 자료에서<br />다음 할 일까지.</> : <>번역부터 화면 녹화,<br />AI 작업 관리까지.</>}</h1>
+          <p>{home ? "외국어 자료를 읽고, 필요한 화면을 찍어 설명하고, 다음 작업을 AI 비서에 맡기세요. 한스트리가 만든 Mac 작업 도구입니다." : "한툴은 브라우저와 AI 플래너, 화면 기록 도구를 한곳에 담은 Mac 앱입니다. 읽던 페이지를 요약하고, 설명 영상을 만들고, 다음 할 일을 팀에 맡길 수 있습니다."}</p>
           <div className={styles.actions}><ReleaseLink platform={mac} className={styles.primary} /><a className={styles.secondary} href={home ? product : "#features"}>{home ? "제품 살펴보기" : "기능 찾아보기"}</a></div>
           <div className={styles.textLinks}><a href={book}>그림 사용 설명서</a><a href={leaflet}>발표용 팸플릿</a><a href={slides}>발표 템플릿 · PPTX</a></div>
           <small>Apple Silicon · macOS 15.4 이상 <ReleaseVersion platform={mac} appSlug={app.slug} /></small>
@@ -50,49 +51,60 @@ function UseCase({ home = false }: { home?: boolean }) {
 }
 
 export function HanToolCover({ app }: { app: AppData }) {
-  return <div className={styles.exhibit}><ProductLead app={app} home /><UseCase home /></div>;
+  return <div className={styles.exhibit}><ProductLead app={app} home /><CapabilityMap home /><UseCase home /></div>;
 }
 
-const desks = [
-  { id: "read", title: "자료를 찾고 이해하기", ids: ["browser","lounge","translate"] },
-  { id: "make", title: "맡기고, 받고, 설명하기", ids: ["planner","download","capture"] },
-  { id: "input", title: "목소리와 손으로 기록하기", ids: ["dictation","clipboard","keyboard"] },
-  { id: "control", title: "작업 환경 돌보기", ids: ["care","server","settings"] },
+const workflows = [
+  { id: "read", name: "자료 조사", title: "해외 자료를 원문 곁에서 읽습니다", intro: "아침마다 확인할 뉴스는 라운지에 모으고, 원문은 한브라에서 엽니다. 외국어 메일은 표와 그림의 배치를 유지한 채 읽을 수 있습니다.", tools: [
+    { id: "lounge", anchor: "chapter-01", note: "뉴스·시세·웹페이지 일부를 모아 나만의 시작 화면을 만듭니다.", tips: [3, 7, 9] },
+    { id: "browser", anchor: "chapter-03", note: "자료 탭을 전환하고, 즐겨찾기 묶음을 공유하거나 긴 페이지를 PNG로 남깁니다.", tips: [1, 8, 9] },
+    { id: "translate", anchor: "chapter-04", note: "화면 속 문장과 Apple Mail의 제목·본문을 번역합니다.", tips: [1, 2, 4] }
+  ] },
+  { id: "make", name: "콘텐츠와 AI", title: "설명 영상을 만들고 후속 작업을 맡깁니다", intro: "한브라에서 찾은 영상은 화질과 자막을 골라 저장합니다. 직접 시연할 때는 화면을 녹화하고, 후속 과제는 AI 플래너의 프로젝트에서 관리합니다.", tools: [
+    { id: "capture", anchor: "capture-studio", note: "화면에 화살표를 그리거나 클릭을 확대한 녹화를 MP4로 내보냅니다.", tips: [1, 2, 3] },
+    { id: "download", anchor: "chapter-07", note: "웹 영상과 자막을 저장하고, 라이브 방송 녹화와 토렌트 이어받기를 관리합니다.", tips: [8, 3, 4] },
+    { id: "planner", anchor: "chapter-05", note: "읽고 있는 페이지를 요약하고 비서에게 맡긴 일의 결과를 보고서에서 확인합니다.", tips: [3, 2, 5] }
+  ] },
+  { id: "input", name: "음성과 문서 입력", title: "말로 초안을 쓰고, 쓰던 표현을 다시 꺼냅니다", intro: "떠오른 생각을 받아쓰고 복사해 둔 인용문을 붙입니다. 메일과 편집기를 오갈 때는 앱마다 정한 언어로 입력을 시작합니다.", tools: [
+    { id: "dictation", anchor: "dictation-tools", note: "음성을 Mac 안에서 텍스트로 바꾸고 사용할 음성 모델을 선택합니다.", tips: [1, 2] },
+    { id: "clipboard", anchor: "clipboard-tools", note: "전에 복사한 항목을 찾아 다시 붙여 넣고 필요한 기록을 보관합니다.", tips: [1, 2] },
+    { id: "keyboard", anchor: "chapter-06", note: "한영 오타를 고치고 문장을 번역합니다. 타이핑 중에는 트랙패드를 잠글 수 있습니다.", tips: [3, 6, 7] }
+  ] },
+  { id: "control", name: "Mac과 서버 관리", title: "작업을 마치면 저장 공간과 서버를 점검합니다", intro: "개발 캐시와 개인 파일을 살펴 정리 대상을 고르고, 연결한 서버의 사용량을 확인합니다. 한툴에서 쓸 도구와 권한도 직접 선택합니다.", tools: [
+    { id: "care", anchor: "mac-care", note: "저장 공간을 점검하고 개발 캐시를 휴지통으로 옮기거나 USB 드라이브를 관리합니다.", tips: [2, 5, 6] },
+    { id: "server", anchor: "server-monitor", note: "서버 현황 모니터를 켜고 등록한 서버의 사용량을 확인합니다.", tips: [1, 2] },
+    { id: "settings", anchor: "chapter-02", note: "번역·입력·관리 기능을 골라 켜고 기능별 시스템 권한을 설정합니다.", tips: [1, 3, 6] }
+  ] }
 ];
-const landmarks = ["chapter-03","chapter-01","chapter-04","chapter-05","chapter-07","capture-studio","dictation-tools","clipboard-tools","chapter-06","mac-care","server-monitor","chapter-02"];
-function Feature({ item, index }: { item: typeof sections[number]; index: number }) {
-  return <article id={item.id} className={styles.feature}>
-    <span id={landmarks[index]} />
-    <div className={styles.featureIntro}>
-      <Image unoptimized src={art+item.id+".webp"} alt={item.alt} width={440} height={440} />
-      <div><p className={styles.kicker}>{item.label}</p><h3>{item.title}</h3><p>{item.summary}</p></div>
-    </div>
-    <p className={styles.example}>{item.example}</p>
-    <ol className={styles.steps}>{item.steps.map(step=><li key={step}>{step}</li>)}</ol>
-    {item.id === "keyboard" && <figure className={styles.inlineProof}>
-      <a href={art+"trackpad-region.webp"} aria-label="활성화 영역 편집기 크게 보기"><Image unoptimized src={art+"trackpad-region.webp"} width={760} height={475} alt="트랙패드에서 초록색 영역의 꼭짓점을 조절하는 실제 편집기" /></a>
-      <figcaption>1.59.90 기본 설정 화면 · 초록 영역을 터치하면 입력이 다시 활성화됩니다.</figcaption>
-    </figure>}
-    <details className={styles.more}><summary>세부 기능 {item.topics.length}개와 사용 방법</summary><dl>{item.topics.map(topic=><div key={topic.title}><dt>{topic.title}</dt><dd>{topic.body}</dd></div>)}</dl></details>
-    <a className={styles.chapterLink} href={book+"#"+item.id}>설명서에서 이 장 열기</a>
-  </article>;
+
+function CapabilityMap({ home = false }: { home?: boolean }) {
+  return <nav id="features" className={styles.overview} aria-label="한툴 기능 한눈에 보기"><div className={styles.shell}>
+    <h2>한툴의 기능 한눈에 보기</h2>
+    <div className={styles.map}>{workflows.map(w => <a key={w.id} href={(home ? product : "")+"#"+w.id}>
+      <Image unoptimized src={art+w.tools[0].id+".webp"} alt="" width={96} height={96}/>
+      <strong>{w.name}</strong><span>{w.tools.map(tool => sections.find(group => group.id === tool.id)!.label).join(" · ")}</span>
+    </a>)}</div>
+  </div></nav>;
+}
+
+function Workflows() {
+  return <><CapabilityMap />
+  {workflows.map(w => <section className={styles.spread} key={w.id} id={w.id}><div className={styles.shell}>
+    <header className={styles.spreadHead}><p>{w.name}</p><h2>{w.title}</h2><p>{w.intro}</p></header>
+    <div className={styles.capabilities}>{w.tools.map(tool => {
+      const group = sections.find(g => g.id === tool.id)!;
+      return <article key={tool.id} id={tool.id}><span id={tool.anchor}/><Image unoptimized src={art+tool.id+".webp"} alt={group.alt} width={168} height={168}/>
+        <div><h3>{group.label}</h3><p>{tool.note}</p><ul>{tool.tips.map(n => <li key={n}><a href={book+"#"+tool.id+"-tip-"+n}>{group.topics[n-1].title}</a></li>)}</ul></div>
+      </article>;
+    })}</div>
+    {w.id === "make" && <figure className={styles.demo}><Image unoptimized src={art+"recording-choice.webp"} width={920} height={308} alt="영역 드래그와 전체 디스플레이 녹화를 선택하는 창"/><figcaption><strong>화면 녹화</strong>필요한 영역을 드래그하거나 디스플레이 전체를 선택해 녹화를 시작합니다. 한툴의 녹화 선택 창을 예시 화면으로 재현했습니다.</figcaption></figure>}
+    {w.id === "input" && <figure className={styles.demo}><Image unoptimized src={art+"trackpad-region.webp"} width={760} height={475} alt="터치로 잠금을 해제할 영역을 조절하는 트랙패드 편집기"/><figcaption><strong>트랙패드 잠금 해제</strong>입력 중 손바닥이 닿아 커서가 움직이는 것을 막고, 지정한 영역을 터치해 다시 사용합니다. 그림은 한툴의 영역 편집 화면입니다.</figcaption></figure>}
+  </div></section>)}</>;
 }
 
 export function HanToolPage({ app }: { app: AppData }) {
   return <><SiteHeader currentPageName={app.name} /><main className={styles.exhibit}>
-    <ProductLead app={app} /><UseCase />
-    <section className={styles.studioProof}><div className={styles.shell}>
-      <div><p className={styles.kicker}>캡처·녹화 스튜디오</p><h2>한 장의 설명이<br />필요한 순간</h2><p>짧은 사용법을 보여줄 때는 영역을 드래그해 녹화합니다. 작업 전체를 담고 싶다면 디스플레이를 고릅니다. 촬영 후에는 클릭한 곳을 확대하고 주석을 더해 MP4로 내보냅니다.</p><a href="#capture">촬영부터 내보내기까지</a></div>
-      <figure><Image unoptimized src={art+"recording-choice.webp"} width={920} height={308} alt="한툴 녹화 선택 창에서 영역 드래그와 전체 디스플레이 녹화를 고르는 화면" /><figcaption>한툴 1.59.90의 녹화 선택 화면 · 예시 디스플레이로 렌더링</figcaption></figure>
-    </div></section>
-    <nav id="features" className={styles.directory} aria-label="기능별 바로가기"><div className={styles.shell}>
-      <h2>어떤 일을 하시나요?</h2><div className={styles.indexGrid}>{sections.map(item=><a key={item.id} href={"#"+item.id}><Image unoptimized width={60} height={60} src={art+item.id+".webp"} alt="" />{item.label}</a>)}</div>
-    </div></nav>
-    {desks.map(desk=><section key={desk.id} className={styles.desk} aria-labelledby={desk.id}><div className={styles.shell}>
-      <h2 id={desk.id}>{desk.title}</h2><div className={styles.featureGrid}>{desk.ids.map(id=>{
-        const index=sections.findIndex(item=>item.id===id);
-        return <Feature key={id} item={sections[index]} index={index}/>;
-      })}</div></div></section>)}
+    <ProductLead app={app} /><Workflows /><UseCase /><HanToolTopicFinder />
     <section id="chapter-08" className={styles.resources}><div className={styles.shell}><div className={styles.resourcesHead}><Image unoptimized src={art+"settings.webp"} width={88} height={88} alt="" /><div><h2>준비되면 Mac에서 시작하세요</h2><p>제품 안내는 한툴 1.59.90 기준입니다. 화면 기록·마이크·손쉬운 사용 등은 해당 기능을 쓸 때 설정합니다.</p></div></div>
       <div className={styles.resourceGrid}><div><h3>설치와 실습</h3><a href={book+"#settings"}>설치·권한 안내</a><a href={book}>기능별 설명서</a><a href={leaflet}>팸플릿 보기·인쇄</a><a href={slides}>편집 가능한 발표 템플릿 받기</a></div>
       <div id="chapter-09"><h3>지원 플랫폼</h3><p>Mac용 한툴은 Apple Silicon에서 사용할 수 있습니다. Windows용 한툴은 준비 중입니다.</p><Link href="/apps/barobogi">다른 기기의 바로보기</Link></div>
