@@ -9,7 +9,7 @@ import styles from "./HanToolMagazine.module.css";
 
 const product = "/apps/hantool";
 const art = product + "/guide-art/";
-const book = product + "/manual.html";
+const book = product + "/manual";
 const leaflet = product + "/pamphlet.html";
 const slides = product + "/presentation.pptx";
 const useCase = [

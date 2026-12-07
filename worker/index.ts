@@ -33,6 +33,10 @@ const releaseCache = new Map<string, { body: string; headers: [string, string][]
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/apps/hantool/manual.html") {
+      url.pathname = "/apps/hantool/manual";
+      return Response.redirect(url.toString(), 308);
+    }
     const media = (optimizedMedia as Record<string, { src: string; srcSet: string }>)[url.pathname];
     // Sites does not apply generated _redirects: keep original public image URLs working here.
     if ((request.method === "GET" || request.method === "HEAD") && media &&
