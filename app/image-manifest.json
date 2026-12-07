@@ -419,6 +419,12 @@
     "height": 440,
     "srcSet": "/optimized/e449f4e3bc50d578-128.webp 128w, /optimized/e449f4e3bc50d578-440.webp 440w"
   },
+  "/apps/hantool/guide-art/command-contacts.png": {
+    "src": "/optimized/493fa20a4d4fae07-840.webp",
+    "width": 840,
+    "height": 642,
+    "srcSet": "/optimized/493fa20a4d4fae07-128.webp 128w, /optimized/493fa20a4d4fae07-640.webp 640w, /optimized/493fa20a4d4fae07-840.webp 840w"
+  },
   "/apps/hantool/guide-art/dictation.webp": {
     "src": "/optimized/751943398758c7ae-440.webp",
     "width": 440,
