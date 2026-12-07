@@ -15,7 +15,7 @@ function getMacPlatform(app: AppData): Platform {
     app.platforms[0] ?? {
       name: "Mac",
       status: "공개",
-      detail: "1.27.0 · macOS 15.4+ · Apple Silicon(arm64) 전용, Intel 미지원",
+      detail: "macOS 15.4+ · Apple Silicon(arm64) 전용, Intel 미지원",
       downloadLabel: "한툴 Mac용 받기",
     }
   );
@@ -65,14 +65,12 @@ export function HanToolCover({ app }: { app: AppData }) {
 
             {/* ONE H1 for Cover */}
             <h1 className={styles.coverTitle}>
-              <span className={styles.coverTitleSub}>한 창에서, 일의 흐름을 잇다.</span>
+              <span className={styles.coverTitleSub}>읽고, 옮기고, 기록하는 Mac 작업실</span>
               <span className={styles.coverTitleMain}>한툴 HanTool</span>
             </h1>
 
             <p className={styles.coverLede}>
-              브라우저 탐색부터 화면·메일 제자리 번역, AI 비서 협업, 플래너 작업 위임, 그리고
-              선택형 서버 모니터링까지. 창과 앱을 오가며 흐름이 끊기던 일상을 하나의 완결된
-              작업 창으로 잇는 한스트리의 Mac 플래그십입니다.
+              외국어 메일을 원래 모양대로 읽고, 보고 있는 화면에 화살표를 그려 설명하세요. 한툴에서 웹을 탐색하고, 자료를 내려받고, AI 비서와 다음 일을 정리할 수 있습니다.
             </p>
 
             {/* Action CTAs */}
@@ -81,8 +79,10 @@ export function HanToolCover({ app }: { app: AppData }) {
                 platform={mac}
                 className={styles.primaryCta}
               />
+              <a className={styles.secondaryCta} href="/apps/hantool/manual.html">전체 사용 설명서</a>
+              <a className={styles.secondaryCta} href="/apps/hantool/pamphlet.html">한눈에 보는 팸플릿</a>
               <Link href="/apps/hantool" className={styles.secondaryCta}>
-                매거진 자세히 읽어보기 <span aria-hidden="true">→</span>
+                한툴 기능 살펴보기 <span aria-hidden="true">→</span>
               </Link>
             </div>
 
@@ -169,9 +169,7 @@ export async function HanToolPage({ app }: { app: AppData }) {
             </h1>
 
             <p className={styles.magazineSubheadline}>
-              브라우저에서 시작해 화면·메일 번역, AI 비서 사이드 패널, 플래너 작업 위임, 다운로드,
-              그리고 Mac 관리와 선택형 서버 현황까지. 여러 창으로 흩어지던 작업 흐름을 하나의 창으로
-              단정하게 모았습니다.
+              한브라에서 자료를 찾고, 외국어 문장을 번역하고, 필요한 부분을 캡처해 전달하세요. 키보드 대신 말로 메모하거나, 비서와 나눈 대화를 플래너의 작업으로 이어갈 수도 있습니다.
             </p>
 
             {/* Prominent Primary CTA (Visible within first mobile screen) */}
@@ -181,6 +179,8 @@ export async function HanToolPage({ app }: { app: AppData }) {
                   platform={mac}
                   className={styles.primaryCta}
                 />
+              <a className={styles.secondaryCta} href="/apps/hantool/manual.html">전체 사용 설명서</a>
+              <a className={styles.secondaryCta} href="/apps/hantool/pamphlet.html">한눈에 보는 팸플릿</a>
                 <a href="#chapter-08" className={styles.secondaryCta}>
                   처음 시작하기 <span aria-hidden="true">↓</span>
                 </a>
@@ -276,7 +276,7 @@ export async function HanToolPage({ app }: { app: AppData }) {
               <li className={styles.indexRow}>
                 <span className={styles.indexRowNumber}>02</span>
                 <Link href="#chapter-02" className={styles.indexRowTitle}>
-                  6대 핵심 내비게이션과 나에게 맞는 작업 창
+                  필요한 도구를 찾는 법
                 </Link>
                 <span className={styles.indexRowJump}>p.02 ↗</span>
               </li>
@@ -402,9 +402,9 @@ export async function HanToolPage({ app }: { app: AppData }) {
           <div className={styles.editorialShell}>
             <header className={styles.chapterHeader}>
               <span className={styles.chapterNumber}>CHAPTER 02</span>
-              <h2 className={styles.chapterTitle}>6대 핵심 내비게이션과 나에게 맞는 작업 창</h2>
+              <h2 className={styles.chapterTitle}>필요한 도구를 찾는 법</h2>
               <p className={styles.chapterSubtitle}>
-                브라우저 · 다운로드 · 플래너 · 비서 · 도구 · 서버 현황. 직관적인 6대 목적지와 5가지 테마,
+                브라우저 · 다운로드 · 플래너 · 비서 · 도구 · 서버 현황. 작업할 곳을 고른 뒤 5가지 테마와
                 3가지 아이콘 스타일을 사용자 취향대로 조합합니다.
               </p>
             </header>
@@ -412,8 +412,7 @@ export async function HanToolPage({ app }: { app: AppData }) {
             <div className={styles.spreadGrid}>
               <div className={styles.proseColumn}>
                 <p>
-                  한툴 작업 창의 왼쪽 사이드바는 일의 흐름에 맞춰 엄격하게 6개의 핵심 목적지로
-                  정리되었습니다.
+                  왼쪽 사이드바에서 작업을 고릅니다. 키보드 입력, 캡처, 받아쓰기처럼 다른 앱 위에서 쓰는 기능은 메뉴 막대에서도 열 수 있습니다.
                 </p>
                 <ul style={{ paddingLeft: "20px", margin: "8px 0", lineHeight: "1.8" }}>
                   <li><strong>브라우저</strong>: 작업의 시작점. 탭 관리, 검색 별칭, 북마크, 광고 차단.</li>
@@ -792,7 +791,7 @@ export async function HanToolPage({ app }: { app: AppData }) {
               <div>
                 <h3 style={{ margin: "0 0 12px", fontSize: "1.1rem" }}>실제 검증된 단축키 레퍼런스</h3>
                 <p style={{ margin: "0 0 16px", fontSize: "0.88rem", color: "var(--ink-secondary, #4a4d45)" }}>
-                  한툴에 등록된 모든 단축키는 Apple HIG 표준을 준수하며 충돌 시 설정에서 변경할 수 있습니다.
+                  단축키가 macOS 또는 다른 앱과 겹치면 앱 설정의 단축키 안내에서 변경 가능한 항목을 확인하세요.
                 </p>
 
                 <div className={styles.shortcutTableWrap}>

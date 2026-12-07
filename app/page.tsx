@@ -79,7 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
     : "Hanstree — 한툴 HanTool Mac 플래그십과 일상의 도구들";
   const description = isNasFinder
     ? "나스파인더의 기능과 지원 플랫폼, 최신 설치 정보를 한곳에서 확인하세요."
-    : "브라우저에서 시작해 화면·메일 제자리 번역, AI 비서, 플래너, Mac 자원 관리까지 한 창에서 잇는 한툴(macOS 15.4+ Apple Silicon 출시, Windows 새 디자인 기획 중). 한스트리가 직접 만들고 다듬는 앱과 도구를 한곳에서 만나보세요.";
+    : "Mac에서 웹 자료를 읽고 번역하고 캡처하는 한툴. 전체 사용 설명서와 한눈에 보는 팸플릿에서 기능과 사용 순서를 확인하세요. 한스트리가 직접 만들고 다듬는 앱과 도구를 한곳에서 만나보세요.";
 
   return {
     title,
