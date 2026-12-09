@@ -3,13 +3,13 @@
     <channel>
         <title>S.tand</title>
         <item>
-            <title>2.5.9</title>
-            <pubDate>Thu, 08 Oct 2026 18:11:11 +0900</pubDate>
+            <title>2.6.4</title>
+            <pubDate>Wed, 09 Dec 2026 09:48:00 +0900</pubDate>
             <link>https://nasfinder.com/apps/stand</link>
-            <sparkle:version>202610081804</sparkle:version>
-            <sparkle:shortVersionString>2.5.9</sparkle:shortVersionString>
+            <sparkle:version>202611291626</sparkle:version>
+            <sparkle:shortVersionString>2.6.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/armsone/S.tand/releases/download/macos-v2.5.9/S.tand-macOS-2.5.9.dmg" length="13906664" type="application/octet-stream" sparkle:edSignature="BjReRtYB8Sejht9TFooAFNYsouSeNcs7Uo0aIeA7L/aFZzqtz5b3+97cE1MQ1UxsVJ68K8YnqPgMb+lqln5eCQ=="/>
+            <enclosure url="https://github.com/armsone/S.tand/releases/download/macos-v2.6.4/S.tand-macOS-2.6.4.dmg" length="13959352" type="application/octet-stream" sparkle:edSignature="KNImf2ogCyUZzQteakBtSjQ0W2OcT5JAYxMwyZUp7XNzuyVq4mPGQL5WSDZi6rKkkOxgGBJVRwrAvcc3DCVnAQ=="/>
         </item>
     </channel>
 </rss>
