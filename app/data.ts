@@ -766,7 +766,7 @@ const appCatalog: AppData[] = [
     english: "Stargram",
     eyebrow: "YOUR STORY, READY TO SHARE",
     tagline: "오늘의 이야기를, 내 목소리로 완성합니다.",
-    summary: "사진이 없는 날에는 이야기만 입력하세요. Android 2.7.0에서는 Gemini·ChatGPT·Claude가 게시글과 삽화를 만들어 작성창에 함께 넣어 줍니다. 스타그램은 사진만, 사진과 글, 글만으로 시작해도 Gemini·ChatGPT·Claude 또는 기기 AI가 내 말투에 맞는 초안을 완성해 주고, 미디어를 보며 한 화면에서 다듬어 Instagram 등 원하는 앱으로 바로 이어가는 iPhone·iPad·Android 앱입니다.",
+    summary: "사진이 없는 날에는 이야기만 입력하세요. Android에서는 ChatGPT나 Gemini에 웹툰을 요청하고, 완성된 이미지를 게시글과 함께 작성창에서 다듬을 수 있습니다. 스타그램은 사진만, 사진과 글, 글만으로 시작해도 Gemini·ChatGPT·Claude 또는 기기 AI가 내 말투에 맞는 초안을 완성해 주고, 미디어를 보며 한 화면에서 다듬어 Instagram 등 원하는 앱으로 바로 이어가는 iPhone·iPad·Android 앱입니다.",
     theme: "violet",
     icon: "/apps/starmanager/icon.png",
     artwork: "phones",

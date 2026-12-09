@@ -111,6 +111,17 @@ async function current(key: DownloadKey): Promise<ReleaseInfo> {
     if (info) return info;
   }
   const releases = await github<Release[]>(`${base}?per_page=100`);
+  // Sort releases by descending published_at timestamp, null last
+  releases.sort((a, b) => {
+    // If both are null, maintain original order
+    if (a.published_at === null && b.published_at === null) return 0;
+    // If only a is null, b comes first (nulls last)
+    if (a.published_at === null) return 1;
+    // If only b is null, a comes first
+    if (b.published_at === null) return -1;
+    // Both are non-null, sort by descending timestamp
+    return new Date(b.published_at).getTime() - new Date(a.published_at).getTime();
+  });
   for (const release of releases) {
     const info = await fromRelease(key, release);
     if (info) return info;
