@@ -120,6 +120,6 @@ export function HanToolPage({ app }: { app: AppData }) {
     <section id="chapter-08" className={styles.resources}><div className={styles.shell}><div className={styles.resourcesHead}><Image unoptimized src={art+"settings.webp"} width={88} height={88} alt="" /><div><h2>준비되면 Mac에서 시작하세요</h2><p>제품 안내는 한툴 1.59.90 기준입니다. 화면 기록·마이크·손쉬운 사용 등은 해당 기능을 쓸 때 설정합니다.</p></div></div>
       <div className={styles.resourceGrid}><div><h3>설치와 실습</h3><a href={book+"#settings"}>설치·권한 안내</a><a href={book}>기능별 설명서</a><a href={leaflet}>팸플릿 보기·인쇄</a><a href={slides}>편집 가능한 발표 템플릿 받기</a></div>
       <div id="chapter-09"><h3>지원 플랫폼</h3><p>Mac용 한툴은 Apple Silicon에서 사용할 수 있습니다. Windows용 한툴은 준비 중입니다.</p><Link href="/apps/barobogi">다른 기기의 바로보기</Link></div>
-      <div id="chapter-10"><h3>개인정보와 지원</h3><p>오프라인 받아쓰기는 기기 안에서 처리합니다. 웹 번역·AI 질문·계정 동기화는 선택한 서비스와 통신합니다.</p><Link href={product+"/privacy"}>개인정보처리방침</Link><Link href={product+"/support"}>사용 문의</Link><a href="https://github.com/armsone/HanTool">공식 저장소</a></div></div></div></section>
+      <div id="chapter-10"><h3>개인정보와 지원</h3><p>오프라인 받아쓰기는 기기 안에서 처리합니다. 웹 번역·AI 질문은 선택한 서비스와, 계정 동기화는 하나 계정과 통신합니다. 한브라에 저장한 로그인 정보는 이 Mac에서 암호화한 뒤 올립니다.</p><Link href={product+"/privacy"}>개인정보처리방침</Link><Link href={product+"/support"}>사용 문의</Link><a href="https://github.com/armsone/HanTool">공식 저장소</a></div></div></div></section>
   </main><SiteFooter /></>;
 }
