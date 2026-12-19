@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { SiteInsights } from "../components/SiteInsights";
+import { ShortLinksAdmin } from "./ShortLinksAdmin";
 
 export function AdminDashboardClient() {
   const [configured, setConfigured] = useState<boolean | null>(null);
@@ -161,6 +162,7 @@ export function AdminDashboardClient() {
               <span style={{ fontWeight: 600, color: "var(--accent, #a74628)" }}>바로가기 →</span>
             </Link>
           </div>
+          <ShortLinksAdmin />
           <SiteInsights embedded showSources />
         </div>
       )}

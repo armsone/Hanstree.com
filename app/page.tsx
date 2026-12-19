@@ -137,7 +137,7 @@ export default async function Home() {
   const showHanToolCover = isHanstree && Boolean(hantoolApp);
   const workCount = apps.reduce(
     (total, app) => total + app.platforms.reduce((sum, platform) => sum + countPlatformTargets(platform.name), 0),
-    2, // Hanstree Studio · 먹탐자 Instagram
+    3, // Hanstree Studio · 먹탐자 Instagram · 주소 줄이기
   );
 
 
@@ -423,6 +423,34 @@ export default async function Home() {
               </div>
               <span className="hero-product-copy"><strong>먹탐자</strong><small>Instagram · @armsone</small></span>
             </Link>
+            <a className="hero-product hero-product-short" href="/short" role="listitem" aria-label="주소 줄이기 자세히 보기">
+              <div className="hero-product-thumb-wrap">
+                <svg className="app-icon" width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="38" height="38" rx="10" fill="url(#short-url-bg)" />
+                  <defs>
+                    <linearGradient id="short-url-bg" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#D96B43" />
+                      <stop offset="1" stopColor="#A74628" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M16.4 21.6a4.2 4.2 0 0 1 0-5.94l3.18-3.18a4.2 4.2 0 0 1 5.94 5.94l-1.45 1.45"
+                    stroke="#FFF8F4"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M21.6 16.4a4.2 4.2 0 0 1 0 5.94l-3.18 3.18a4.2 4.2 0 0 1-5.94-5.94l1.45-1.45"
+                    stroke="#FFF8F4"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <span className="hero-product-copy"><strong>주소 줄이기</strong><small>Short URL</small></span>
+            </a>
           </div>
         </div>
       </section>

@@ -34,6 +34,7 @@ const INTERSTITIAL_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
 let schemaReadyPromise: Promise<void> | null = null;
+let statsSchemaReadyPromise: Promise<void> | null = null;
 
 function ensureSchema(db: D1Database): Promise<void> {
   if (!schemaReadyPromise) {
@@ -78,6 +79,41 @@ function ensureSchema(db: D1Database): Promise<void> {
     });
   }
   return schemaReadyPromise;
+}
+
+function ensureStatsSchema(db: D1Database): Promise<void> {
+  if (!statsSchemaReadyPromise) {
+    statsSchemaReadyPromise = db
+      .prepare(
+        `CREATE TABLE IF NOT EXISTS short_link_stats (
+           code TEXT PRIMARY KEY,
+           views INTEGER NOT NULL DEFAULT 0,
+           last_viewed_at INTEGER
+         )`
+      )
+      .run()
+      .then(() => undefined)
+      .catch((err) => {
+        statsSchemaReadyPromise = null;
+        throw err;
+      });
+  }
+  return statsSchemaReadyPromise;
+}
+
+async function recordShortLinkView(db: D1Database, code: string, nowMs: number): Promise<void> {
+  await ensureStatsSchema(db);
+  await db
+    .prepare(
+      `INSERT INTO short_link_stats (code, views, last_viewed_at)
+       SELECT ?1, 1, ?2
+       WHERE EXISTS (SELECT 1 FROM short_links WHERE short_links.code = ?1)
+       ON CONFLICT(code) DO UPDATE SET
+         views = short_link_stats.views + 1,
+         last_viewed_at = ?2`
+    )
+    .bind(code, nowMs)
+    .run();
 }
 
 function escapeHtml(value: string): string {
@@ -992,6 +1028,14 @@ async function handleResolveShortLink(
   const recheck = validateDestinationUrl(row.target_url, url.hostname);
   if (!recheck.ok) {
     return htmlResponse(renderNotFoundPage(), 404, INTERSTITIAL_CSP);
+  }
+
+  if (request.method === "GET") {
+    try {
+      await recordShortLinkView(env.DB, code, Date.now());
+    } catch {
+      // View statistics are best-effort and must never break link resolution.
+    }
   }
 
   return htmlResponse(renderInterstitialPage(recheck.hostname, recheck.url), 200, INTERSTITIAL_CSP);
