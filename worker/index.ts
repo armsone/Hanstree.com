@@ -3,6 +3,7 @@ import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } fr
 import handler from "vinext/server/app-router-entry";
 import optimizedMedia from "../app/image-manifest.json";
 import { handleWhattoEatAPI, type WhattoEatEnv } from "./whattoeat-api";
+import { handleTvshow, isTvshowRequest } from "./tvshow-proxy";
 import { handleShortLinks, type ShortLinksEnv } from "./short-links";
 
 interface Env extends WhattoEatEnv, ShortLinksEnv {
@@ -34,20 +35,7 @@ const releaseCache = new Map<string, { body: string; headers: [string, string][]
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    if (
-      (url.hostname === "nasfinder.com" || url.hostname === "www.nasfinder.com")
-      && (url.pathname === "/tvshow" || url.pathname === "/tvshow/")
-      && (request.method === "GET" || request.method === "HEAD")
-    ) {
-      return new Response(null, {
-        status: 302,
-        headers: {
-          Location: "https://hanstree.synology.me:5004/webman/3rdparty/NasFinderTV/index.html",
-          "Cache-Control": "no-store",
-          "Referrer-Policy": "no-referrer",
-        },
-      });
-    }
+    if (isTvshowRequest(url)) return handleTvshow(request);
     if (url.pathname === "/apps/hantool/manual.html") {
       url.pathname = "/apps/hantool/manual";
       return Response.redirect(url.toString(), 308);
