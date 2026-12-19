@@ -1,5 +1,5 @@
 /**
- * /tvshow 제한 역프록시. 방문자 주소창에는 nasfinder.com/tvshow 만 보이고,
+ * /tvshow 제한 역프록시. 방문자 주소창에는 nasfinder.com/tvshow, hanstree.com/tvshow 만 보이고,
  * 실제 NAS 주소는 응답 어디에도 노출하지 않는다.
  * - 고정 업스트림 한 곳, 정확한 파일 허용목록만 통과(경로 탈출·DSM 관리경로 불가)
  * - 쿠키는 nftv_dev / nftv_out / nftv_lk 만 양방향 허용(Path=/tvshow/ 재지정)
@@ -8,7 +8,7 @@
 
 const UPSTREAM = "https://hanstree.synology.me:5004/webman/3rdparty/NasFinderTV/";
 const UPSTREAM_ORIGIN = new URL(UPSTREAM).origin;
-const PUBLIC_HOSTS = new Set(["nasfinder.com", "www.nasfinder.com"]);
+const PUBLIC_HOSTS = new Set(["nasfinder.com", "www.nasfinder.com", "hanstree.com", "www.hanstree.com"]);
 const BASE_PATH = "/tvshow/";
 const COOKIES = new Set(["nftv_dev", "nftv_out", "nftv_lk"]);
 
