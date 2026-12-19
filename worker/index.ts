@@ -3,8 +3,9 @@ import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } fr
 import handler from "vinext/server/app-router-entry";
 import optimizedMedia from "../app/image-manifest.json";
 import { handleWhattoEatAPI, type WhattoEatEnv } from "./whattoeat-api";
+import { handleShortLinks, type ShortLinksEnv } from "./short-links";
 
-interface Env extends WhattoEatEnv {
+interface Env extends WhattoEatEnv, ShortLinksEnv {
   ASSETS: Fetcher;
   DB: D1Database;
   IMAGES: {
@@ -57,6 +58,9 @@ const worker = {
 
     const whattoeatResponse = await handleWhattoEatAPI(request, env);
     if (whattoeatResponse) return whattoeatResponse;
+
+    const shortLinksResponse = await handleShortLinks(request, env);
+    if (shortLinksResponse) return shortLinksResponse;
 
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
