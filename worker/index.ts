@@ -34,6 +34,20 @@ const releaseCache = new Map<string, { body: string; headers: [string, string][]
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (
+      (url.hostname === "nasfinder.com" || url.hostname === "www.nasfinder.com")
+      && (url.pathname === "/tvshow" || url.pathname === "/tvshow/")
+      && (request.method === "GET" || request.method === "HEAD")
+    ) {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: "https://hanstree.synology.me:5004/webman/3rdparty/NasFinderTV/index.html",
+          "Cache-Control": "no-store",
+          "Referrer-Policy": "no-referrer",
+        },
+      });
+    }
     if (url.pathname === "/apps/hantool/manual.html") {
       url.pathname = "/apps/hantool/manual";
       return Response.redirect(url.toString(), 308);
