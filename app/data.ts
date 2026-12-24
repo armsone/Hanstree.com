@@ -1157,7 +1157,7 @@ const appCatalog: AppData[] = [
       {
         name: "Windows · Chrome",
         status: "공개",
-        detail: "테스트용 0.3.0 · Chrome 116 이상 · Manifest V3 확장 · 이미지 속 글자(한국어·영어·일본어·중국어 간체 자동 인식, 일본어 가로·세로·혼재 자동 지원) 번역",
+        detail: "테스트용 0.5.0 · Chrome 116 이상 · Manifest V3 확장 · 이미지 속 글자(한국어·영어·일본어·중국어 간체 자동 인식, 일본어 가로·세로·혼재 자동 지원) 번역",
         url: releaseDownloadPath("Barobogi-Windows-Chrome"),
         downloadLabel: "Windows Chrome 테스트용 ZIP 받기",
         availabilityNote: "ZIP은 지금 바로 받을 수 있는 테스트용 배포입니다. 압축해제된 확장 프로그램(개발자 모드)으로만 설치하며, Chrome 웹 스토어 배포는 아직 없고 Windows 실기기에서의 설치·실행·번역 속도·정확도는 아직 확인하지 않았습니다.",
@@ -1165,7 +1165,7 @@ const appCatalog: AppData[] = [
       {
         name: "Windows · Whale",
         status: "공개",
-        detail: "테스트용 0.3.0 · 네이버 웨일(Whale) · Manifest V3 확장 · 이미지 속 글자(한국어·영어·일본어·중국어 간체 자동 인식, 일본어 가로·세로·혼재 자동 지원) 번역",
+        detail: "테스트용 0.5.0 · 네이버 웨일(Whale) · Manifest V3 확장 · 이미지 속 글자(한국어·영어·일본어·중국어 간체 자동 인식, 일본어 가로·세로·혼재 자동 지원) 번역",
         url: releaseDownloadPath("Barobogi-Windows-Whale"),
         downloadLabel: "Windows Whale 테스트용 ZIP 받기",
         availabilityNote: "ZIP은 지금 바로 받을 수 있는 테스트용 배포입니다. 압축해제된 확장앱(개발자 모드)으로만 설치하며, Whale 스토어 배포는 아직 없고 Windows 실기기에서의 설치·실행·번역 속도·정확도는 아직 확인하지 않았습니다.",
@@ -1173,7 +1173,7 @@ const appCatalog: AppData[] = [
     ],
     features: [
       { title: "Mac 번역은 한툴 통합판으로 제공", body: "Mac에서의 화면·Mail·브라우저(Chrome·Whale·Safari) 번역은 입력 도우미(언어 자동 선택·오타 교정·트랙패드 보호) 및 Mac 자원 관리와 함께 통합 앱 한툴에서 제공됩니다. 자세한 기능과 다운로드는 Mac용 한툴 제품 페이지를 이용해 주세요.", platformGroup: "mac", icon: "/apps/hantool/guide-art/translate.webp" },
-      { title: "독립 확장으로 이미지 속 글자 번역", body: "Windows의 Chrome·네이버 웨일(Whale)에서 쓰는 테스트용 0.3.0 독립 확장입니다. 별도 번역 창 없이 툴바 아이콘을 누르면 번역 보기로 바뀌고, 팝업의 원문 버튼으로 돌아옵니다. 웹페이지 이미지 속 글자를 PC 안에서 인식·번역해 원본 이미지 위 같은 자리에 겹쳐 그립니다.", platformGroup: "windows", icon: "/apps/hantool/guide-art/translate.webp" },
+      { title: "독립 확장으로 이미지 속 글자 번역", body: "Windows의 Chrome·네이버 웨일(Whale)에서 쓰는 테스트용 0.5.0 독립 확장입니다. 별도 번역 창 없이 툴바 아이콘을 누르면 번역 보기로 바뀌고, 팝업의 원문 버튼으로 돌아옵니다. 웹페이지 이미지 속 글자를 PC 안에서 인식·번역해 원본 이미지 위 같은 자리에 겹쳐 그립니다.", platformGroup: "windows", icon: "/apps/hantool/guide-art/translate.webp" },
       { title: "언어 자동 인식, 한 번에 네 가지", body: "기본값 '자동'은 한 이미지에 섞인 한국어·영어·일본어·중국어(간체)를 영역별로 함께 인식하고, 일본어는 가로·세로·혼재를 자동 지원합니다. 가나 없는 한자만 있는 짧은 글자나 작고 흐린 글자는 구분이 어려울 수 있어 팝업에서 원문 언어를 수동으로 고를 수도 있습니다.", platformGroup: "windows", icon: "/apps/barobogi/icon.png" },
       { title: "일반 텍스트는 브라우저 기본 번역과 함께", body: "이 확장은 이미지 속 글자 번역에 집중합니다. 페이지의 일반 텍스트는 Chrome·Whale 각 브라우저의 기본 번역 기능을 함께 쓰는 것을 권장합니다.", platformGroup: "windows", icon: "/apps/hantool/guide-art/browser.webp" },
       { title: "번역 모델 약 640MB, 처음 한 번만", body: "공통 로컬 번역 모델(M2M100 418M)을 처음 한 번만 내려받습니다. 받은 용량과 퍼센트를 보여 주며 팝업을 닫아도 계속 받습니다. Chrome·Whale은 각자 저장하며 서로 공유하지 않습니다.", platformGroup: "windows", icon: "/apps/starmanager/features/feature-05.webp" },
@@ -1202,7 +1202,7 @@ const appCatalog: AppData[] = [
       { state: "done", title: "iPhone·iPad 0.8.12 공개 베타 참여 승인", body: "2026-10-12 21:54(KST) TestFlight 업로드, 처리 VALID 확인 후 기존 내부·Public Beta 그룹에 빌드43을 연결하고 한국어 변경 안내·자동 알림·Beta App Review 제출을 완료했습니다. 새 디자인, 아이콘팩·화면 모드, 전용 제공사 로고와 연결 팝업을 반영했습니다. 실제 아이폰 설치 0.8.12(43) 확인 완료. Apple이 외부 베타 참여를 승인(IN_BETA_TESTING)해 같은 공개 링크에서 0.8.12를 제공합니다. iPad 실기기 동작은 미확인입니다." },
       { state: "done", title: "iPhone·iPad 0.7.1 공개 베타 참여 승인", body: "빌드 30(0.7.1) · 2026-10-12 Apple이 공개 베타 참여를 승인(BETA_APPROVED)해 Public Beta 그룹의 공개 링크를 열었습니다. 모집 조건은 따로 없으며(앱 자체 요구 사항은 iOS·iPadOS 18+), 최대 10,000명까지 공개 링크로 참여할 수 있습니다. Internal Testing 그룹도 그대로 유지됩니다. iPhone 실제 설치 0.7.1(30)을 확인했고, iPad에서의 실제 동작은 아직 확인하지 않았습니다. 이후 0.8.12가 같은 공개 링크를 이어받았습니다." },
       { state: "done", title: "iPhone·iPad 0.7.1 TestFlight 제출", body: "빌드 202610112305 · 2026-10-11 23:23(KST) TestFlight 업로드 완료, Apple 베타 앱 심사 제출 당시 기록입니다. 이후 심사가 승인되어 위 '공개 베타 참여 승인' 기록으로 이어집니다." },
-      { state: "done", title: "Windows Chrome·Whale 테스트용 0.3.0 공개", body: "별도 번역 창을 없애고, Mac 확장처럼 아이콘을 누르면 번역 보기로 전환하도록 바꿨습니다. 처음에는 번역 준비하기 한 번으로 약 640MB를 받으며, 받은 용량과 퍼센트를 작은 화면에서 확인할 수 있습니다. 화면을 닫아도 계속 받고, 다시 열면 진행 상태를 이어서 보여 줍니다. 언어 자동 인식과 일본어 가로·세로·혼재 인식은 유지했습니다. ZIP은 지금 바로 받을 수 있지만 Chrome·Whale 스토어 배포 전이며, Windows에서 실제 설치·실행·속도·정확도는 아직 확인하지 않았습니다." },
+      { state: "done", title: "Windows Chrome·Whale 테스트용 0.5.0 공개", body: "번역 화면에서 외화 금액을 원화로 환산해 보여 줍니다. 별도 번역 창을 없애고, Mac 확장처럼 아이콘을 누르면 번역 보기로 전환하도록 바꿨습니다. 처음에는 번역 준비하기 한 번으로 약 640MB를 받으며, 받은 용량과 퍼센트를 작은 화면에서 확인할 수 있습니다. 화면을 닫아도 계속 받고, 다시 열면 진행 상태를 이어서 보여 줍니다. 언어 자동 인식과 일본어 가로·세로·혼재 인식은 유지했습니다. ZIP은 지금 바로 받을 수 있지만 Chrome·Whale 스토어 배포 전이며, Windows에서 실제 설치·실행·속도·정확도는 아직 확인하지 않았습니다." },
       { state: "done", title: "Windows Chrome·Whale 테스트용 0.2.0 공개", body: "기본 OCR을 '자동'으로 두면 한 이미지 안에 섞인 한국어·영어·일본어·중국어(간체)를 영역별로 함께 인식하고, 일본어는 가로쓰기·세로쓰기·혼재를 자동으로 함께 지원합니다. 번역 모델(M2M100 418M, 약 640MB)은 브라우저별로 처음 한 번만 내려받습니다. 이 0.2.0도 테스트용이며, Windows 실기기에서의 실제 설치·실행·번역 속도·정확도는 아직 확인하지 않았습니다." },
       { state: "done", title: "Windows Chrome·Whale 테스트용 0.1.0 공개", body: "작업 시작 시점의 Mac 앱 0.7.69 미커밋 BrowserExtension 소스(DOM/이미지 처리, 취소, 렌더러, sampleColors)를 참고해 이식한 Windows 독립 확장 두 개(Chrome용·Whale용)입니다. 공통 로컬 번역 모델(M2M100 418M, Transformers.js)로 이미지 속 글자를 번역합니다. Mac에서 소스·manifest·자원 수준으로 검증했을 뿐 Windows 실기기 설치·실행·번역 속도·품질은 아직 확인하지 않았습니다. Chrome 웹 스토어·Whale 스토어 배포 전이며 압축해제된 확장(개발자 모드)으로만 테스트할 수 있습니다." },
     ],

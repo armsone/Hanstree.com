@@ -1,4 +1,4 @@
-바로보기(Barobogi) 웹 번역 — Windows 테스트용 0.1.0
+바로보기(Barobogi) 웹 번역 — Windows 테스트용 0.5.0
 Chrome · 네이버 웨일(Whale) 확장(Manifest V3)
 
 ※ 이 안내는 배포 전 테스트 후보용입니다. Windows 실제 설치·실행·번역 속도·품질은
@@ -21,13 +21,13 @@ Chrome 요구 사항
 설치(두 브라우저 모두 "압축해제된 확장 프로그램" 개발자 모드 방식)
 
 [Chrome]
-1. Barobogi-Windows-Chrome-0.1.0.zip을 원하는 폴더에 압축 해제(manifest.json이
+1. Barobogi-Windows-Chrome-0.5.0.zip을 원하는 폴더에 압축 해제(manifest.json이
    들어 있는 폴더).
 2. 주소창에 chrome://extensions 입력 → 오른쪽 위 "개발자 모드" 켜기.
 3. "압축해제된 확장 프로그램을 로드합니다" → 압축 푼 폴더 선택.
 
 [Naver Whale]
-1. Barobogi-Windows-Whale-0.1.0.zip을 원하는 폴더에 압축 해제.
+1. Barobogi-Windows-Whale-0.5.0.zip을 원하는 폴더에 압축 해제.
 2. 주소창에 whale://extensions 입력 → "개발자 모드" 켜기.
 3. "압축해제된 확장앱을 로드"(이름이 조금 다를 수 있음) → 압축 푼 폴더 선택.
 
