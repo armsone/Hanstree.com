@@ -361,7 +361,7 @@ function BarobogiPlatformOverview({ app }: { app: NonNullable<ReturnType<typeof 
       group: "windows",
       label: "Windows",
       usage: "Chrome·Whale 브라우저 확장으로 웹페이지 이미지 속 글자를 번역합니다. 화면 전체·Mail 번역은 포함하지 않습니다.",
-      status: "테스트용 0.3.0 · Chrome·Whale 두 ZIP 제공",
+      status: "테스트용 0.5.0 · Chrome·Whale 두 ZIP 제공",
       links: [
         { href: "#download-windows-chrome", label: "Chrome용 ZIP으로 이동" },
         { href: "#download-windows-whale", label: "Whale용 ZIP으로 이동" },
