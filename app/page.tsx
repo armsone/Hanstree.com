@@ -557,6 +557,133 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="tmb-home-section shell reveal" aria-label="개인 프로젝트 소개">
+        <Link className="tmb-home-banner" href="/tmb">
+          <div className="tmb-home-copy">
+            <p className="tmb-home-eyebrow">PERSONAL PROJECT · NOT FOR RELEASE</p>
+            <h2 className="tmb-home-title">TMB <span>(Tesla-MBMB)</span></h2>
+            <p className="tmb-home-desc">
+              일하다 휴대전화를 꺼내지 않고 맥 메뉴 막대에서 내 차를 보고 싶어 만든 비공식 개인 프로젝트입니다.
+              공개 배포는 하지 않지만, 만든 모습만 가볍게 소개합니다.
+            </p>
+            <span className="tmb-home-cta">
+              만든 이야기 구경하기 <span aria-hidden="true">→</span>
+            </span>
+          </div>
+          <div className="tmb-home-thumb-wrap" aria-hidden="true">
+            <img
+              className="tmb-home-thumb"
+              src="/apps/tmb/screens/dashboard.png"
+              alt=""
+              width={912}
+              height={1388}
+              loading="lazy"
+            />
+          </div>
+        </Link>
+        <style>{`
+          .tmb-home-section {
+            margin-top: -56px;
+            margin-bottom: 96px;
+          }
+          .tmb-home-banner {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 28px 40px;
+            padding: 32px 38px;
+            border-radius: 28px;
+            background: var(--paper-card, #ffffff);
+            border: 1px solid var(--line, rgba(36, 38, 33, 0.12));
+            box-shadow: 0 12px 36px rgba(36, 38, 33, 0.05);
+            transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s ease;
+          }
+          .tmb-home-banner:hover {
+            transform: translateY(-3px);
+            border-color: var(--line-strong, rgba(36, 38, 33, 0.22));
+            box-shadow: 0 20px 48px rgba(36, 38, 33, 0.09);
+          }
+          .tmb-home-banner:focus-visible {
+            outline: 2px solid var(--accent, #a74628);
+            outline-offset: 3px;
+          }
+          .tmb-home-eyebrow {
+            margin: 0 0 10px;
+            font: 700 0.68rem/1 var(--font-geist-mono), monospace;
+            letter-spacing: 0.13em;
+            color: var(--accent, #a74628);
+            text-transform: uppercase;
+          }
+          .tmb-home-title {
+            margin: 0;
+            font-size: clamp(1.7rem, 3vw, 2.35rem);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            font-weight: 740;
+            color: var(--ink, #242621);
+          }
+          .tmb-home-title span {
+            font-size: 0.62em;
+            font-weight: 600;
+            color: var(--muted, #6e6d65);
+            letter-spacing: -0.02em;
+          }
+          .tmb-home-desc {
+            margin: 12px 0 0;
+            max-width: 580px;
+            font-size: 0.94rem;
+            line-height: 1.68;
+            color: var(--ink-secondary, #4a4d45);
+          }
+          .tmb-home-cta {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--accent, #a74628);
+          }
+          .tmb-home-thumb-wrap {
+            width: 148px;
+            padding: 10px;
+            border-radius: 20px;
+            background: var(--paper-subtle, #eeeae1);
+            border: 1px solid var(--line, rgba(36, 38, 33, 0.12));
+            display: flex;
+            justify-content: center;
+          }
+          .tmb-home-thumb {
+            width: 100%;
+            height: auto;
+            max-height: 196px;
+            object-fit: contain;
+            border-radius: 12px;
+            filter: drop-shadow(0 8px 18px rgba(36, 38, 33, 0.12));
+          }
+          @media (max-width: 720px) {
+            .tmb-home-section {
+              margin-top: -32px;
+              margin-bottom: 72px;
+            }
+            .tmb-home-banner {
+              grid-template-columns: 1fr;
+              padding: 24px;
+              gap: 20px;
+            }
+            .tmb-home-thumb-wrap {
+              width: 124px;
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .tmb-home-banner {
+              transition: none;
+            }
+          }
+        `}</style>
+      </section>
+
       <section className="testflight-section" id="testflight">
         <div className="shell">
           <div className="section-heading reveal">
