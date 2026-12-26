@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { apps } from "./data";
+import { introProjects } from "./projects/catalog";
 import { getSiteBrand } from "./site-brand";
 import { getD1 } from "../db";
 import { ensureSeedPost } from "./blog/seed";
@@ -30,6 +31,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     blogPosts = [{ slug: "webdav-macos-folders" }];
   }
 
+  const projectPages = introProjects.map((project) => ({
+    url: `${origin}/projects/${project.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   const blogPages: MetadataRoute.Sitemap = [
     { url: `${origin}/blog`, changeFrequency: "daily", priority: 0.8 },
     ...blogPosts.map((post) => ({
@@ -48,6 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${origin}/apps/hantool/pamphlet`, changeFrequency: "monthly", priority: 0.7 },
     ...blogPages,
     ...productPages,
+    ...projectPages,
+    { url: `${origin}/guides/webdav-macos-folders`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${origin}/apps/nasfinder/data-deletion`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${origin}/apps/nasfinder/google-oauth`, changeFrequency: "monthly", priority: 0.4 },
   ];

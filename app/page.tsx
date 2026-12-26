@@ -14,6 +14,7 @@ import { testFlightBuilds } from "./testflight";
 import { getSiteBrand } from "./site-brand";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { HanToolCover } from "./components/HanToolMagazine";
+import { projects } from "./projects/catalog";
 import { getD1 } from "../db";
 import { ensureSeedPost } from "./blog/seed";
 
@@ -137,7 +138,7 @@ export default async function Home() {
   const showHanToolCover = isHanstree && Boolean(hantoolApp);
   const workCount = apps.reduce(
     (total, app) => total + app.platforms.reduce((sum, platform) => sum + countPlatformTargets(platform.name), 0),
-    3, // Hanstree Studio · 먹탐자 Instagram · 주소 줄이기
+    9, // 기존 3개 + 프로젝트 6개
   );
 
 
@@ -475,6 +476,20 @@ export default async function Home() {
               </div>
               <span className="hero-product-copy"><strong>TMB</strong><small>Tesla-MBMB</small></span>
             </Link>
+            {projects.map((project) => (
+              <Link
+                className={`hero-product hero-product-${project.slug}`}
+                href={project.href}
+                key={project.slug}
+                role="listitem"
+                aria-label={`${project.name} 자세히 보기`}
+              >
+                <div className="hero-product-thumb-wrap">
+                  <project.icon className="app-icon" width={38} height={38} aria-hidden="true" />
+                </div>
+                <span className="hero-product-copy"><strong>{project.name}</strong><small>{project.label}</small></span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
