@@ -57,7 +57,7 @@ export function HanToolCover({ app }: { app: AppData }) {
 const workflows = [
   { id: "read", name: "자료 조사", summary: "뉴스·웹페이지를 모아 보고 외국어 메일·문서를 번역합니다", title: "해외 자료를 원문 곁에서 읽습니다", intro: "아침마다 확인할 뉴스는 라운지에 모으고, 원문은 한브라에서 엽니다. 외국어 메일은 표와 그림의 배치를 유지한 채 읽을 수 있습니다.", tools: [
     { id: "lounge", anchor: "chapter-01", note: "뉴스·시세·웹페이지 일부를 모아 나만의 시작 화면을 만듭니다.", tips: [3, 7, 9] },
-    { id: "browser", anchor: "chapter-03", note: "자료 탭을 전환하고, 즐겨찾기 묶음을 공유하거나 긴 페이지를 PNG로 남깁니다.", tips: [1, 8, 9] },
+    { id: "browser", anchor: "chapter-03", note: "자료 탭을 전환하고, 즐겨찾기 묶음을 공유하거나 긴 페이지를 PNG로 남깁니다.", extra: "글 선택이나 우클릭이 막힌 페이지에서는 ‘우클릭 해제’를 자동 해제·강제 해제·사용 안 함 중에서 고릅니다. 모든 사이트와 개별 사이트 설정을 나눠 정하고 주소줄에 고정할 수도 있습니다. 일부 웹페이지에서는 해제되지 않을 수 있습니다.", tips: [1, 8, 9] },
     { id: "translate", anchor: "chapter-04", note: "화면 속 문장과 Apple Mail의 제목·본문을 번역합니다.", tips: [1, 2, 4] }
   ] },
   { id: "make", name: "콘텐츠와 AI", summary: "화면을 녹화하고 웹 영상을 저장하며 AI 비서에게 일을 맡깁니다", title: "설명 영상을 만들고 후속 작업을 맡깁니다", intro: "한브라에서 찾은 영상은 화질과 자막을 골라 저장합니다. 직접 시연할 때는 화면을 녹화하고, 후속 과제는 AI 플래너의 프로젝트에서 관리합니다.", tools: [
@@ -106,7 +106,7 @@ function Workflows() {
     <div className={styles.capabilities}>{w.tools.map(tool => {
       const group = sections.find(g => g.id === tool.id)!;
       return <article key={tool.id} id={tool.id}><span id={tool.anchor}/><Image unoptimized src={art+tool.id+".webp"} alt={group.alt} width={168} height={168}/>
-        <div><h3>{group.label}</h3><p>{tool.note}</p><ul>{tool.tips.map(n => <li key={n}><a href={book+"#"+tool.id+"-tip-"+n}>{group.topics[n-1].title}</a></li>)}</ul></div>
+        <div><h3>{group.label}</h3><p>{tool.note}</p>{"extra" in tool && <p>{tool.extra}</p>}<ul>{tool.tips.map(n => <li key={n}><a href={book+"#"+tool.id+"-tip-"+n}>{group.topics[n-1].title}</a></li>)}</ul></div>
       </article>;
     })}</div>
     {w.id === "make" && <figure className={styles.demo}><Image unoptimized src={art+"recording-choice.webp"} width={920} height={308} alt="영역 드래그와 전체 디스플레이 녹화를 선택하는 창"/><figcaption><strong>화면 녹화</strong>필요한 영역을 드래그하거나 디스플레이 전체를 선택해 녹화를 시작합니다. 한툴의 녹화 선택 창을 예시 화면으로 재현했습니다.</figcaption></figure>}
