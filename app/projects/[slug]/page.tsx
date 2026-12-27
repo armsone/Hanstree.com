@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
+import { releaseDownloadPath } from "../../releases";
 import { getIntroProject, type ProjectIcon } from "../catalog";
 
 type ProjectPageProps = {
@@ -44,6 +45,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="project-body">
           <p className="project-lead">{project.lead}</p>
           <p className="project-description">{project.description}</p>
+          {project.slug === "max-relay" && (
+            <div className="project-actions">
+              <a className="project-action-primary" href={releaseDownloadPath("Max-Relay")}>
+                플러그인 다운로드
+              </a>
+              <a
+                className="project-action-secondary"
+                href="https://github.com/armsone/Max-Relay#readme"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                설치 안내 보기
+              </a>
+            </div>
+          )}
         </div>
       </article>
       <SiteFooter currentPageName={project.name} />
@@ -130,6 +146,42 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           font-size: clamp(0.95rem, 1.5vw, 1.05rem);
           line-height: 1.8;
           color: var(--ink-secondary, #4a4d45);
+        }
+        .project-actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 12px;
+          margin-top: 28px;
+        }
+        .project-action-primary,
+        .project-action-secondary {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 44px;
+          padding: 0 20px;
+          border-radius: 999px;
+          font-size: 0.92rem;
+          font-weight: 650;
+          text-decoration: none;
+          transition: opacity 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+        }
+        .project-action-primary {
+          background: var(--accent, #a74628);
+          color: #fff;
+        }
+        .project-action-primary:hover {
+          opacity: 0.9;
+        }
+        .project-action-secondary {
+          background: var(--paper, #f5f2eb);
+          border: 1px solid var(--line, rgba(36, 38, 33, 0.12));
+          color: var(--ink, #242621);
+        }
+        .project-action-secondary:hover {
+          border-color: var(--accent, #a74628);
+          color: var(--accent, #a74628);
         }
         @media (max-width: 640px) {
           .project-hero {

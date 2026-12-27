@@ -24,6 +24,7 @@ export const DOWNLOAD_KEYS = [
   "Barobogi-Windows-Chrome",
   "Barobogi-Windows-Whale",
   "Barobogi-Android",
+  "Max-Relay",
 ] as const;
 
 export type DownloadKey = (typeof DOWNLOAD_KEYS)[number];
@@ -144,6 +145,13 @@ export const RELEASE_DOWNLOADS: Record<DownloadKey, ReleaseDownload> = {
     repo: "HanTool",
     assetPattern: /^(?:HanTool|HTT|SMTranslator|Barobogi)-\d+\.\d+\.\d+\.dmg$/i,
     fallbackUrl: "https://github.com/armsone/HanTool/releases/download/v1.75.30/HanTool-1.75.30.dmg",
+  },
+  "Max-Relay": {
+    label: "맥스 릴레이",
+    repo: "Max-Relay",
+    tagPattern: /^v\d/,
+    assetPattern: /^OpenCode-Max-Relay-\d+\.\d+\.\d+\.zip$/i,
+    fallbackUrl: "https://github.com/armsone/Max-Relay/releases/download/v1.1.0/OpenCode-Max-Relay-1.1.0.zip",
   },
 };
 
