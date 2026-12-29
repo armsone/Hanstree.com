@@ -48,6 +48,7 @@ const contentVisuals: Record<string, AdvantageVariant> = {
   "이미지 확인과 공유": "photo-stack",
   "즐겨찾기와 일상을 라운지에 나누기": "heart-share",
   "앱 설치와 시스템 권한 허용": "shield-safe",
+  "놀이터와 함께 또는 계정 없이 시작": "shield-safe",
   "한툴 작업 창 열기와 사용 방법 확인": "two-panels",
   "원하는 모듈과 세부 기능 켜기": "toggle-control",
   "기능별 단축키와 입력 변환 활용": "keyboard-lock",
