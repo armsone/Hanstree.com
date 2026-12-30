@@ -56,9 +56,9 @@ export function HanToolCover({ app }: { app: AppData }) {
 
 const workflows = [
   { id: "read", name: "자료 조사", summary: "뉴스·웹페이지를 모아 보고 외국어 메일·문서를 번역합니다", title: "해외 자료를 원문 곁에서 읽습니다", intro: "아침마다 확인할 뉴스는 라운지에 모으고, 원문은 한브라에서 엽니다. 외국어 메일은 표와 그림의 배치를 유지한 채 읽을 수 있습니다.", tools: [
-    { id: "lounge", anchor: "chapter-01", note: "뉴스·시세·웹페이지 일부를 모아 나만의 시작 화면을 만듭니다.", tips: [3, 7, 9] },
+    { id: "lounge", anchor: "chapter-01", note: "뉴스·시세·웹페이지 일부를 모아 나만의 시작 화면을 만듭니다. 라이브위젯은 사이트별 자동 번역 설정에 따라 글자만 번역합니다.", tips: [3, 7, 9] },
     { id: "browser", anchor: "chapter-03", note: "자료 탭을 전환하고, 즐겨찾기 묶음을 공유하거나 긴 페이지를 PNG로 남깁니다. 탭 줄의 새싹 버튼을 누르면 놀이터를 열거나 이미 열어 둔 놀이터 탭으로 돌아갑니다. 한툴 1.80.5 기준, 롤링 탭은 입력이 없을 때 선택한 화면을 순환해 보여줍니다.", extra: "글 선택이나 우클릭이 막힌 페이지에서는 ‘우클릭 해제’를 자동 해제·강제 해제·사용 안 함 중에서 고릅니다. 모든 사이트와 개별 사이트 설정을 나눠 정하고 주소줄에 고정할 수도 있습니다. 일부 웹페이지에서는 해제되지 않을 수 있습니다.", tips: [1, 8, 9] },
-    { id: "translate", anchor: "chapter-04", note: "화면 속 문장과 Apple Mail의 제목·본문을 번역합니다.", tips: [1, 2, 4] }
+    { id: "translate", anchor: "chapter-04", note: "화면 속 문장과 Apple Mail의 제목·본문을 번역합니다. 한툴 브라우저에서는 이미지를 우클릭해 한 장만 번역할 수 있습니다.", tips: [1, 2, 4, 8] }
   ] },
   { id: "make", name: "콘텐츠와 AI", summary: "화면을 녹화하고 웹 영상을 저장하며 AI 비서에게 일을 맡깁니다", title: "설명 영상을 만들고 후속 작업을 맡깁니다", intro: "한브라에서 찾은 영상은 화질과 자막을 골라 저장합니다. 직접 시연할 때는 화면을 녹화하고, 후속 과제는 AI 플래너의 프로젝트에서 관리합니다.", tools: [
     { id: "capture", anchor: "capture-studio", note: "화면에 화살표를 그리거나 클릭을 확대한 녹화를 MP4로 내보냅니다.", tips: [1, 2, 3] },
@@ -71,8 +71,8 @@ const workflows = [
     { id: "keyboard", anchor: "chapter-06", note: "한영 오타를 고치고 문장을 번역합니다. 타이핑 중에는 트랙패드를 잠글 수 있습니다. ‘제스쳐 → 단축키’에서 앱, 폴더, 사이트, 검색, 길찾기에 키를 지정하면 주소창 명령 오른쪽에 표시됩니다. ⌃⌥⌘M은 현재 창을 다음 모니터로 옮깁니다. ‘제스쳐 → 트랙패드’에서는 네 손가락으로 아래로 쓸 때의 동작을 닫기에서 다른 동작으로 바꾸거나 끌 수 있습니다. ⌘를 누른 채 내장 트랙패드 가장자리를 한 손가락으로 조작하면 왼쪽은 주 화면, 오른쪽은 확장 화면 밝기(확장 화면이 없으면 양쪽 모두 주 화면), 아래쪽은 음량을 조절합니다. 위쪽 1~4칸에는 음소거·앱·폴더·밝기 프리셋을 지정하며, 밝기 프리셋은 길게 대서 저장합니다. 가장자리 크기는 기본 상하 20%, 좌우 10%이며 조절할 수 있습니다.", tips: [3, 6, 7] }
   ] },
   { id: "control", name: "Mac과 서버 관리", summary: "저장 공간·개발 캐시를 정리하고 서버 사용량과 권한을 확인합니다", title: "작업을 마치면 저장 공간과 서버를 점검합니다", intro: "개발 캐시와 개인 파일을 살펴 정리 대상을 고르고, 연결한 서버의 사용량을 확인합니다. 한툴에서 쓸 도구와 권한도 직접 선택합니다.", tools: [
-    { id: "care", anchor: "mac-care", note: "저장 공간을 점검하고 개발 캐시를 휴지통으로 옮기거나 USB 드라이브를 관리합니다.", tips: [2, 5, 6] },
-    { id: "server", anchor: "server-monitor", note: "서버 현황 모니터를 켜고 등록한 서버의 사용량을 확인합니다.", tips: [1, 2] },
+    { id: "care", anchor: "mac-care", note: "저장 공간을 점검하고 개발 캐시를 휴지통으로 옮기거나 USB 드라이브를 관리합니다. 한툴 메뉴에서 다운로드 중 화면을 켜 두거나 Finder의 숨김 파일 표시를 바꿀 수 있습니다.", tips: [2, 5, 6, 10] },
+    { id: "server", anchor: "server-monitor", note: "Gemini 계정별 잔여 한도와 초기화 시각을 확인합니다. 맥스 릴레이는 진행 중인 요청 수, 오늘 처리 건수와 성공률, 최근 24시간 처리 그래프를 보여 줍니다.", tips: [1, 2] },
     { id: "settings", anchor: "chapter-02", note: "번역·입력·관리 기능을 골라 켜고 기능별 시스템 권한을 설정합니다.", tips: [1, 3, 6] }
   ] }
 ];
@@ -117,9 +117,9 @@ function Workflows() {
 export function HanToolPage({ app }: { app: AppData }) {
   return <><SiteHeader currentPageName={app.name} /><main className={styles.exhibit}>
     <ProductLead app={app} /><Workflows /><UseCase /><HanToolTopicFinder />
-    <section id="chapter-08" className={styles.resources}><div className={styles.shell}><div className={styles.resourcesHead}><Image unoptimized src={art+"settings.webp"} width={88} height={88} alt="" /><div><h2>준비되면 Mac에서 시작하세요</h2><p>제품 안내는 한툴 1.59.90 기준입니다. 화면 기록·마이크·손쉬운 사용 등은 해당 기능을 쓸 때 설정합니다.</p><p>새로 설치하면 놀이터에 로그인해 저장된 설정을 자동으로 복원하거나, 계정 없이 이 Mac에서 시작할 수 있습니다. 권한은 한 항목씩 안내하고, AI 비서용 AI 서비스 로그인(한 곳 이상)은 나중에 해도 됩니다. 기본 단축키는 Shift 두 번 한툴, Command 두 번 AI 비서이며 이미 맞춘 설정은 유지됩니다.</p></div></div>
+    <section id="chapter-08" className={styles.resources}><div className={styles.shell}><div className={styles.resourcesHead}><Image unoptimized src={art+"settings.webp"} width={88} height={88} alt="" /><div><h2>준비되면 Mac에서 시작하세요</h2><p>화면 기록·마이크·손쉬운 사용 등은 해당 기능을 쓸 때 설정합니다.</p><p>새로 설치하면 놀이터에 로그인해 저장된 설정을 자동으로 복원하거나, 계정 없이 이 Mac에서 시작할 수 있습니다. 권한은 한 항목씩 안내하고, AI 비서용 AI 서비스 로그인(한 곳 이상)은 나중에 해도 됩니다. 기본 단축키는 Shift 두 번 한툴, Command 두 번 AI 비서이며 이미 맞춘 설정은 유지됩니다.</p></div></div>
       <div className={styles.resourceGrid}><div><h3>설치와 실습</h3><a href={book+"#settings"}>설치·권한 안내</a><a href={book}>기능별 설명서</a><a href={leaflet}>팸플릿 보기·인쇄</a><a href={slides}>편집 가능한 발표 템플릿 받기</a></div>
-      <div id="chapter-09"><h3>지원 플랫폼</h3><p>Mac용 한툴은 Apple Silicon에서 사용할 수 있습니다. Windows용 한툴은 준비 중입니다.</p><Link href="/apps/barobogi">다른 기기의 바로보기</Link></div>
+      <div id="chapter-09"><h3>지원 플랫폼</h3><p>Mac용 한툴은 Apple Silicon에서 사용할 수 있습니다. Windows용 한툴은 준비 중입니다.</p><a href="https://github.com/armsone/HanTool/releases">버전별 변경 이력</a><Link href="/apps/barobogi">다른 기기의 바로보기</Link></div>
       <div id="chapter-10"><h3>개인정보와 지원</h3><p>오프라인 받아쓰기는 기기 안에서 처리합니다. 웹 번역·AI 질문은 선택한 서비스와, 계정 동기화는 하나 계정과 통신합니다. 한브라에 저장한 로그인 정보는 이 Mac에서 암호화한 뒤 올립니다.</p><Link href={product+"/privacy"}>개인정보처리방침</Link><Link href={product+"/support"}>사용 문의</Link><a href="https://github.com/armsone/HanTool">공식 저장소</a></div></div></div></section>
   </main><SiteFooter /></>;
 }
