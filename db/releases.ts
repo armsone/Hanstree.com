@@ -110,7 +110,20 @@ async function current(key: DownloadKey): Promise<ReleaseInfo> {
     const info = await fromRelease(key, latest);
     if (info) return info;
   }
-  const releases = await github<Release[]>(`${base}?per_page=100`);
+  let releases: Release[];
+  try {
+    releases = await github<Release[]>(`${base}?per_page=100`);
+  } catch (error) {
+    if (
+      key === "Hana-Android" &&
+      error instanceof Error &&
+      (error.message === "GitHub release lookup: 403" ||
+        error.message === "GitHub release lookup: 429")
+    ) {
+      return fromPublicMetadata(key);
+    }
+    throw error;
+  }
   // Sort releases by descending published_at timestamp, null last
   releases.sort((a, b) => {
     // If both are null, maintain original order
