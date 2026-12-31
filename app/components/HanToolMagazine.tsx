@@ -57,7 +57,7 @@ export function HanToolCover({ app }: { app: AppData }) {
 const workflows = [
   { id: "read", name: "자료 조사", summary: "뉴스·웹페이지를 모아 보고 외국어 메일·문서를 번역합니다", title: "해외 자료를 원문 곁에서 읽습니다", intro: "아침마다 확인할 뉴스는 라운지에 모으고, 원문은 한브라에서 엽니다. 외국어 메일은 표와 그림의 배치를 유지한 채 읽을 수 있습니다.", tools: [
     { id: "lounge", anchor: "chapter-01", note: "뉴스·시세·웹페이지 일부를 모아 나만의 시작 화면을 만듭니다. 라이브위젯은 사이트별 자동 번역 설정에 따라 글자만 번역합니다. 위젯 색상은 기본으로 라운지 테마에 맞추며, 위젯 메뉴의 ‘테마 맞추기’에서 위젯별로 끌 수 있습니다. 같은 가로줄에 위젯이 두 개일 때 하나에서 ½을 고르면 두 개 모두 ½로, 세 개일 때 ⅓을 고르면 세 개 모두 ⅓로 맞춰집니다.", tips: [3, 7, 9] },
-    { id: "browser", anchor: "chapter-03", note: "자료 탭을 전환하고, 즐겨찾기 묶음을 공유하거나 긴 페이지를 PNG로 남깁니다. 탭 줄의 새싹 버튼을 누르면 놀이터를 열거나 이미 열어 둔 놀이터 탭으로 돌아갑니다. 한툴 1.80.5 기준, 롤링 탭은 입력이 없을 때 선택한 화면을 순환해 보여줍니다.", extra: "글 선택이나 우클릭이 막힌 페이지에서는 ‘우클릭 해제’를 자동 해제·강제 해제·사용 안 함 중에서 고릅니다. 모든 사이트와 개별 사이트 설정을 나눠 정하고 주소줄에 고정할 수도 있습니다. 일부 웹페이지에서는 해제되지 않을 수 있습니다.", tips: [1, 8, 9] },
+    { id: "browser", anchor: "chapter-03", note: "자료 탭을 전환하고, 즐겨찾기 묶음을 공유하거나 긴 페이지를 PNG로 남깁니다. 탭 줄의 새싹 버튼을 누르면 놀이터를 열거나 이미 열어 둔 놀이터 탭으로 돌아갑니다. 한툴 1.80.5 기준, 롤링 탭은 입력이 없을 때 선택한 화면을 순환해 보여줍니다.", extra: "글 선택이나 우클릭이 막힌 페이지에서는 ‘우클릭 해제’를 자동 해제·강제 해제·사용 안 함 중에서 고릅니다. 모든 사이트와 개별 사이트 설정을 나눠 정하고 주소줄에 고정할 수도 있습니다. 일부 웹페이지에서는 해제되지 않을 수 있습니다. 설치한 웹 앱은 한툴의 로그인·기능을 쓰는 전용 창으로 열리며, ‘별도 계정’을 고르면 저장소를 분리합니다.", tips: [1, 8, 9, 26] },
     { id: "translate", anchor: "chapter-04", note: "화면 속 문장과 Apple Mail의 제목·본문을 번역합니다. 한툴 브라우저에서는 이미지를 우클릭해 한 장만 번역할 수 있습니다. 페이지를 우클릭해 ‘번역’을 고르면 자동 번역 설정은 그대로 두고 현재 페이지만 한 번 즉시 번역합니다. 웹 번역에 필요한 언어 팩이 없으면 한툴에서 macOS 다운로드를 승인한 뒤 번역을 다시 누르세요. 영어·일본어·중국어 간체·한국어 기본팩은 ‘빠진 기본팩 모두 받기’로 받고 ‘상태 다시 확인’으로 확인합니다.", tips: [1, 2, 4, 8] }
   ] },
   { id: "make", name: "콘텐츠와 AI", summary: "화면을 녹화하고 웹 영상을 저장하며 AI 비서에게 일을 맡깁니다", title: "설명 영상을 만들고 후속 작업을 맡깁니다", intro: "한브라에서 찾은 영상은 화질과 자막을 골라 저장합니다. 직접 시연할 때는 화면을 녹화하고, 후속 과제는 AI 플래너의 프로젝트에서 관리합니다.", tools: [
@@ -73,7 +73,7 @@ const workflows = [
   { id: "control", name: "Mac과 서버 관리", summary: "저장 공간·개발 캐시를 정리하고 서버 사용량과 권한을 확인합니다", title: "작업을 마치면 저장 공간과 서버를 점검합니다", intro: "개발 캐시와 개인 파일을 살펴 정리 대상을 고르고, 연결한 서버의 사용량을 확인합니다. 한툴에서 쓸 도구와 권한도 직접 선택합니다.", tools: [
     { id: "care", anchor: "mac-care", note: "저장 공간을 점검하고 개발 캐시를 휴지통으로 옮기거나 USB 드라이브를 관리합니다. 한툴 메뉴에서 다운로드 중 화면을 켜 두거나 Finder의 숨김 파일 표시를 바꿀 수 있습니다.", tips: [2, 5, 6, 10] },
     { id: "server", anchor: "server-monitor", note: "Gemini 계정별 잔여 한도와 초기화 시각을 확인합니다. 맥스 릴레이는 진행 중인 요청 수, 오늘 처리 건수와 성공률, 최근 24시간 처리 그래프를 보여 줍니다.", tips: [1, 2] },
-    { id: "settings", anchor: "chapter-02", note: "번역·입력·관리 기능을 골라 켜고 기능별 시스템 권한을 설정합니다.", tips: [1, 3, 6] }
+    { id: "settings", anchor: "chapter-02", note: "번역·입력·관리 기능을 골라 켜고 기능별 시스템 권한을 설정합니다.", extra: "스피커 동시 재생으로 여러 출력을 함께 듣고 음량과 지연을 맞춥니다. MacBook 내장 스피커는 실제 음량을 그대로 조절합니다.", tips: [1, 3, 6, 14] }
   ] }
 ];
 
@@ -120,6 +120,6 @@ export function HanToolPage({ app }: { app: AppData }) {
     <section id="chapter-08" className={styles.resources}><div className={styles.shell}><div className={styles.resourcesHead}><Image unoptimized src={art+"settings.webp"} width={88} height={88} alt="" /><div><h2>준비되면 Mac에서 시작하세요</h2><p>화면 기록·마이크·손쉬운 사용 등은 해당 기능을 쓸 때 설정합니다.</p><p>새로 설치하면 놀이터에 로그인해 저장된 설정을 자동으로 복원하거나, 계정 없이 이 Mac에서 시작할 수 있습니다. 권한은 한 항목씩 안내하고, AI 비서용 AI 서비스 로그인(한 곳 이상)은 나중에 해도 됩니다. 기본 단축키는 Shift 두 번 한툴, Command 두 번 AI 비서이며 이미 맞춘 설정은 유지됩니다.</p></div></div>
       <div className={styles.resourceGrid}><div><h3>설치와 실습</h3><a href={book+"#settings"}>설치·권한 안내</a><a href={book}>기능별 설명서</a><a href={leaflet}>팸플릿 보기·인쇄</a><a href={slides}>편집 가능한 발표 템플릿 받기</a></div>
       <div id="chapter-09"><h3>지원 플랫폼</h3><p>Mac용 한툴은 Apple Silicon에서 사용할 수 있습니다. Windows용 한툴은 준비 중입니다.</p><a href="https://github.com/armsone/HanTool/releases">버전별 변경 이력</a><Link href="/apps/barobogi">다른 기기의 바로보기</Link></div>
-      <div id="chapter-10"><h3>개인정보와 지원</h3><p>오프라인 받아쓰기는 기기 안에서 처리합니다. 웹 번역·AI 질문은 선택한 서비스와, 계정 동기화는 하나 계정과 통신합니다. 한브라에 저장한 로그인 정보는 이 Mac에서 암호화한 뒤 올립니다.</p><Link href={product+"/privacy"}>개인정보처리방침</Link><Link href={product+"/support"}>사용 문의</Link><a href="https://github.com/armsone/HanTool">공식 저장소</a></div></div></div></section>
+      <div id="chapter-10"><h3>개인정보와 지원</h3><p>오프라인 받아쓰기는 기기 안에서 처리합니다. 웹 번역·AI 질문은 선택한 서비스와, 계정 동기화는 하나 계정과 통신합니다. 스피커 정밀 믹싱을 직접 켠 경우에만 시스템 오디오 접근을 사용하며, 소리는 저장하거나 외부로 전송하지 않습니다. 한브라에 저장한 로그인 정보는 이 Mac에서 암호화한 뒤 올립니다.</p><Link href={product+"/privacy"}>개인정보처리방침</Link><Link href={product+"/support"}>사용 문의</Link><a href="https://github.com/armsone/HanTool">공식 저장소</a></div></div></div></section>
   </main><SiteFooter /></>;
 }
