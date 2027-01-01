@@ -128,7 +128,7 @@ async function current(key: DownloadKey): Promise<ReleaseInfo> {
     releases = await github<Release[]>(`${base}?per_page=100`);
   } catch (error) {
     if (
-      key === "Hana-Android" &&
+      (key === "Hana-Android" || key === "Max-Relay") &&
       error instanceof Error &&
       (error.message === "GitHub release lookup: 403" ||
         error.message === "GitHub release lookup: 429")
