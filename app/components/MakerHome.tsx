@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { findApp } from "../data";
+import { testFlightBuilds } from "../testflight";
 import { AppIcon } from "./AppVisuals";
 import { ContactReveal } from "./ContactReveal";
 import { MakerHashReveal } from "./MakerHashReveal";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 import Image from "./SiteImage";
+import { TestFlightSummary } from "./TestFlightSummary";
 import styles from "./MakerHome.module.css";
 
 const featuredWorks = [
@@ -90,6 +92,7 @@ export function MakerHome({
               priority
             />
           </div>
+          <TestFlightSummary builds={testFlightBuilds} />
           <div className={styles.facts}>
             <ul className={styles.stats}>
               <li><strong>{workCount}</strong><span>결과물</span></li>

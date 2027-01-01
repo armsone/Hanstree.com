@@ -6,6 +6,19 @@ type Asset = { name: string; state: string; size: number; browser_download_url: 
 type Release = { id: number; tag_name: string; html_url: string; published_at: string | null; draft: boolean; prerelease: boolean; assets: Asset[] };
 const TTL = 5 * 60_000;
 
+// 운영에서 이미 안내한 지정 버전 가운데 ID·태그·파일 전송까지 직접 확인한 공개 릴리스입니다.
+// GitHub API로 확인할 수 없고 저장된 확인 기록도 없을 때만, 정확히 같은 앱과 ID에 한해 사용합니다.
+const VERIFIED_RELEASES: Partial<Record<DownloadKey, { releaseId: number; tagName: string; assetName: string }>> = {
+  "HanClip-Android": { releaseId: 474523306, tagName: "android-v2.6.0", assetName: "HanClip-Android-2.6.0.apk" },
+  "S.tand-Android": { releaseId: 461669343, tagName: "android-v2.6.13", assetName: "S.tand-Android-2.6.13.apk" },
+  "Hana-Android": { releaseId: 503582107, tagName: "android-v0.9.0", assetName: "Hana-Android-0.9.0.apk" },
+  "OurButton-Android": { releaseId: 412375832, tagName: "android-v2.2.1", assetName: "OurButton-Android-2.2.1.apk" },
+  "Stargram-Android": { releaseId: 474515695, tagName: "android-v2.8.2", assetName: "Stargram-Android-2.8.2.apk" },
+  "DenimDex-Android": { releaseId: 431046818, tagName: "android-v0.3.8", assetName: "DenimDex-Android-0.3.8.apk" },
+  "SMTranslator-MacOS": { releaseId: 505850637, tagName: "v1.85.5", assetName: "HanTool-1.85.5.dmg" },
+  AIBI: { releaseId: 474523921, tagName: "v0.5.8", assetName: "AIBI-0.5.8.zip" },
+};
+
 async function github<T>(path: string): Promise<T> {
   const response = await fetch(`https://api.github.com${path}`, { headers: { Accept: "application/vnd.github+json", "User-Agent": "Hanstree-release-info", "X-GitHub-Api-Version": "2026-03-10" }, signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error(`GitHub release lookup: ${response.status}`);
@@ -142,6 +155,63 @@ async function current(key: DownloadKey): Promise<ReleaseInfo> {
   throw new Error(`No published release for ${key}`);
 }
 
+function verifiedRelease(key: DownloadKey): ReleaseInfo | null {
+  const entry = VERIFIED_RELEASES[key];
+  if (!entry) return null;
+  const base = `https://github.com/armsone/${RELEASE_DOWNLOADS[key].repo}/releases`;
+  const tag = encodeURIComponent(entry.tagName);
+  return { key, releaseId: entry.releaseId, tagName: entry.tagName, version: entry.tagName.match(/\d+\.\d+\.\d+/)?.[0] ?? null, publishedAt: null, checkedAt: null, source: "saved", preview: false, downloadUrl: `${base}/download/${tag}/${encodeURIComponent(entry.assetName)}`, releaseUrl: `${base}/tag/${tag}`, asset: { name: entry.assetName, size: null, sha256: null }, build: null, versionCode: null, minimumOS: null };
+}
+
+// 공개 메타데이터에는 릴리스 ID가 없습니다. 같은 앱의 같은 태그·같은 파일로 이미 확인한 ID만 이어받습니다.
+function keepVerifiedId(info: ReleaseInfo, previous: ReleaseInfo): ReleaseInfo {
+  if (info.releaseId !== null) return info;
+  const known = [previous, verifiedRelease(info.key)].find((item) => item?.releaseId && item.key === info.key &&
+    item.tagName === info.tagName && item.downloadUrl === info.downloadUrl &&
+    (!item.asset?.size || item.asset.size === info.asset?.size) &&
+    (!item.asset?.sha256 || item.asset.sha256.toLowerCase() === info.asset?.sha256?.toLowerCase()));
+  return known ? { ...info, releaseId: known.releaseId, publishedAt: info.publishedAt ?? known.publishedAt } : info;
+}
+
+// 확인한 릴리스를 "앱#ID" 행으로 따로 남겨, 최신 기록이 새 버전으로 바뀐 뒤에도 이전에 안내한 지정 링크를 확인할 수 있게 합니다.
+const pinnedKey = (key: DownloadKey, releaseId: number | string) => `${key}#${releaseId}`;
+
+async function rememberRelease(info: ReleaseInfo) {
+  if (!info.releaseId || !info.checkedAt) return;
+  try {
+    await getD1().prepare(`INSERT INTO release_snapshots (key, record_json, checked_at, retry_after) VALUES (?, ?, ?, '')
+      ON CONFLICT(key) DO UPDATE SET record_json = excluded.record_json, checked_at = excluded.checked_at`)
+      .bind(pinnedKey(info.key, info.releaseId), JSON.stringify(info), info.checkedAt).run();
+  } catch { /* 보관 실패가 현재 배포 정보 응답을 막지 않습니다. */ }
+}
+
+async function rememberedRelease(key: DownloadKey, selected: string): Promise<ReleaseInfo | null> {
+  let info: ReleaseInfo | null = null;
+  try {
+    const row = await getD1().prepare("SELECT record_json FROM release_snapshots WHERE key = ?").bind(pinnedKey(key, selected)).first<{ record_json: string }>();
+    if (row) info = JSON.parse(row.record_json) as ReleaseInfo;
+  } catch { /* 아래의 확인된 목록을 이어서 봅니다. */ }
+  info ??= verifiedRelease(key);
+  const config = RELEASE_DOWNLOADS[key];
+  if (!info || info.key !== key || String(info.releaseId) !== selected ||
+    (info.preview && !config.allowPreview && !config.pinnedPreviewTag) ||
+    (config.tagPattern && !config.tagPattern.test(info.tagName))) return null;
+  const allowed = config.releasePage
+    ? info.downloadUrl.startsWith(`https://github.com/armsone/${config.repo}/releases/tag/`)
+    : assetUrlAllowed(key, info.downloadUrl) && Boolean(info.asset && config.assetPattern.test(info.asset.name));
+  return allowed ? { ...info, source: "saved" } : null;
+}
+
+// 기록에만 의존해 내려보내는 경우, 그사이 비공개로 바뀌거나 다른 파일로 교체됐으면 연결하지 않습니다.
+async function assertStillPublic(info: ReleaseInfo) {
+  let head: Response;
+  try {
+    head = await fetch(info.downloadUrl, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(8000) });
+  } catch { return; /* 일시적인 연결 오류는 릴리스가 사라졌다는 뜻이 아닙니다. */ }
+  const length = head.headers.get("content-length");
+  if (head.status === 404 || head.status === 410 || (head.ok && length !== null && info.asset?.size && Number(length) !== info.asset.size)) throw new Error("Selected release no longer available");
+}
+
 export async function readRelease(key: DownloadKey): Promise<ReleaseInfo> {
   let saved: ReleaseInfo | null = null;
   const db = getD1();
@@ -158,7 +228,9 @@ export async function readRelease(key: DownloadKey): Promise<ReleaseInfo> {
     .bind(key, JSON.stringify(previous), previous.checkedAt ?? "", new Date(Date.now() + 60_000).toISOString(), now).first();
   if (!lease) return { ...previous, source: previous.checkedAt ? "saved" : "bootstrap" };
   try {
-    const info = await current(key);
+    const info = keepVerifiedId(await current(key), previous);
+    if (previous.releaseId !== info.releaseId) await rememberRelease(previous);
+    await rememberRelease(info);
     await db.prepare("UPDATE release_snapshots SET record_json = ?, checked_at = ?, retry_after = ? WHERE key = ?")
       .bind(JSON.stringify(info), info.checkedAt, new Date(Date.now() + TTL).toISOString(), key).run();
     return info;
@@ -176,8 +248,19 @@ export async function readSelectedRelease(key: DownloadKey, selected: string | n
   const info = await readRelease(key);
   if (!selected || String(info.releaseId) === selected) return info;
   if (!/^\d{1,16}$/.test(selected)) throw new Error("Invalid release selection");
-  const release = await github<Release>(`/repos/armsone/${encodeURIComponent(RELEASE_DOWNLOADS[key].repo)}/releases/${selected}`);
+  let release: Release;
+  try {
+    release = await github<Release>(`/repos/armsone/${encodeURIComponent(RELEASE_DOWNLOADS[key].repo)}/releases/${selected}`);
+  } catch (error) {
+    // 없는 릴리스라는 답은 그대로 따릅니다. 호출 제한·연결 오류일 때만 같은 앱·같은 ID로 확인해 둔 기록을 씁니다.
+    if (/: (404|410|451)$/.test(error instanceof Error ? error.message : "")) throw error;
+    const remembered = await rememberedRelease(key, selected);
+    if (!remembered) throw error;
+    await assertStillPublic(remembered);
+    return remembered;
+  }
   const pinned = await fromRelease(key, release);
   if (!pinned) throw new Error("Selected release no longer available");
+  await rememberRelease(pinned);
   return pinned;
 }

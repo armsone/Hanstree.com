@@ -23,7 +23,10 @@ export function loadTestFlight() {
   if (testFlightRequest && testFlightRequest.expiresAt > Date.now()) return testFlightRequest.value;
   const value = fetch("/api/testflight-builds")
     .then(async (response) => response.ok ? (await response.json() as { builds?: TestFlightBuild[] }).builds ?? null : null).catch(() => null);
-  testFlightRequest = { expiresAt: Date.now() + 5 * 60_000, value };
+  const request = { expiresAt: Date.now() + 5 * 60_000, value };
+  testFlightRequest = request;
+  // 실패한 응답은 5분 동안 붙잡지 않고 곧 다시 조회할 수 있게 합니다.
+  void value.then((builds) => { if (!builds?.some((build) => build?.uploadedAt)) request.expiresAt = Date.now() + 30_000; });
   return value;
 }
 // 지금 공개 링크로 설치할 수 있는 승인된 빌드입니다. 최신 업로드·심사 상태(live.build, publicBetaState)와는 따로 다룹니다.

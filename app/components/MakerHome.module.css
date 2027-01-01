@@ -18,7 +18,8 @@ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",
 .ghost{background:#fff;color:var(--wine)}
 
 .hero{background:#3A0B11;color:#fff}
-.stage{position:relative;display:flex;align-items:center;aspect-ratio:2.4/1;background:#18080B;overflow:hidden}
+/* 낮은 화면에서는 높이만 줄여 TestFlight 띠와 집계까지 첫 화면에 담습니다(머리글 64 + 띠 72 + 집계 116). */
+.stage{position:relative;display:flex;align-items:center;width:100%;aspect-ratio:2.4/1;max-height:max(400px,calc(100svh - 252px));background:#18080B;overflow:hidden}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#18080B 0%,rgba(34,7,12,.96) 38%,rgba(48,9,16,.82) 48%,rgba(48,9,16,0) 66%);pointer-events:none}
 .stage .heroPhoto{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:right center}
 .heroCopy{position:relative;z-index:1;width:48%;padding:24px 0 24px 5vw}
@@ -30,6 +31,17 @@ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",
 .hero .btn{background:#FFF3E6;border-color:#FFF3E6;color:var(--wine);transition:transform .15s ease,background-color .2s ease}
 .hero .ghost{background:rgba(255,255,255,.08);border-color:rgba(255,243,230,.38);color:#FFF3E6}
 .hero .btn:active{transform:scale(.97)}
+/* TestFlight 남은 기간: 띠 전체가 링크 하나이고, 칸 너비를 고정해 조회 전후로 자리가 흔들리지 않습니다. */
+.beta{position:relative;border-bottom:1px solid rgba(255,238,218,.2);background:#4A0D15}
+.betaInner{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px;max-width:1120px;min-height:71px;margin:0 auto;padding:12px 24px}
+.betaLink{font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap;color:#FFF3E6}
+.betaLink::before{content:"";position:absolute;inset:0}
+.betaLink::after{content:"→";margin-left:6px;color:var(--orange)}
+.home .betaLink:focus-visible{outline:none}
+.home .betaLink:focus-visible::before{outline:3px solid var(--orange);outline-offset:-3px}
+.betaList{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 0;margin:0;padding:0;list-style:none;text-align:center}
+.betaList span{display:block;font-size:13px;line-height:1.4;letter-spacing:-.02em;color:#E3D1CF}
+.betaList strong{display:block;font-size:16px;font-weight:700;line-height:1.4;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#FFE9CF}
 .facts{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:32px;max-width:1120px;margin:0 auto;padding:26px 24px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none;text-align:center}
 .stats li+li{border-left:1px solid rgba(255,238,218,.2)}
@@ -111,7 +123,12 @@ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",
 .home :global(.site-footer) :global(.copyright){border-top-color:rgba(255,238,218,.2)}
 
 @media (hover:hover){
+.beta:hover{background:#541019}
 .more:hover,.posts a:hover,.resources a:hover,.home :global(.header-download):hover,.home :global(.site-footer) a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+
+@media (max-width:1023px){
+.betaInner{grid-template-columns:minmax(0,1fr);gap:8px}
 }
 
 @media (max-width:920px){
@@ -121,14 +138,16 @@ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",
 }
 
 @media (max-width:820px){
-.stage{display:block;aspect-ratio:auto;background:linear-gradient(#18080B 72%,#3A0B11)}
+.stage{display:block;aspect-ratio:auto;max-height:none;background:linear-gradient(#18080B 72%,#3A0B11)}
 .stage::after{display:none}
 .heroCopy{z-index:2;width:100%;padding:28px 20px 0;text-align:left}
 .heroCopy h1{margin:10px 0 12px;font-size:clamp(27px,9vw,52px)}
 .lead{font-size:15px}
 .actions{flex-wrap:nowrap;gap:8px;margin-top:18px}
 .actions .btn{padding:10px 18px;font-size:14px}
-.stage .heroPhoto{position:relative;inset:auto;z-index:1;height:clamp(180px,30vh,320px);margin-top:-8px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 40%,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 40%,#000 80%,transparent 100%)}
+.stage .heroPhoto{position:relative;inset:auto;z-index:1;height:clamp(150px,24svh,300px);margin-top:-8px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 40%,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 40%,#000 80%,transparent 100%)}
+.betaInner{padding:10px 20px 12px}
+.betaList{grid-template-columns:repeat(4,minmax(0,1fr))}
 .facts{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 20px 18px}
 .stats strong{font-size:30px}
 .count{padding:10px 0 0;border-left:0;border-top:1px solid rgba(255,238,218,.2);text-align:center;font-size:12px;line-height:1.5}
