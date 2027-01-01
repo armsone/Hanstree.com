@@ -1,0 +1,157 @@
+/* hanstree.com 첫 화면 전용. 변수와 공용 클래스 재정의는 모두 .home 안에서만 적용됩니다. */
+.home{--wine:#5A1018;--orange:#F58220;--ink:#171314;--ink-secondary:#463F41;--muted:#625B5D;--line:#E7E3E4;--line-strong:#CFC8CA;--soft:#F4F3F3;--paper:#fff;--accent:#5A1018;
+font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:normal;color:var(--ink);background:#fff;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.home a,.home summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(245,130,32,.2)}
+.home :is(a,button,summary):focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.home [tabindex="-1"]:focus{outline:none}
+
+/* 상단 메뉴: 링크는 공용 그대로, 글자 로고와 다운로드만 시안에 맞춥니다. */
+.home :global(.site-header){background:#fff;backdrop-filter:none}
+.home :global(.header-inner){width:min(1120px,calc(100% - 48px));height:64px;gap:12px}
+.home :global(.header-brand-icon){display:none}
+.home :global(.header-wordmark){min-height:44px;font-size:21px;letter-spacing:-.03em;color:var(--wine)}
+.home :global(.header-wordmark) span{font-weight:800}
+.home :global(.site-nav){white-space:nowrap}
+.home :global(.header-download){display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;white-space:nowrap;color:var(--wine)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:1px solid var(--wine);border-radius:999px;background:var(--wine);color:#fff;font-size:15px;font-weight:700;white-space:nowrap}
+.ghost{background:#fff;color:var(--wine)}
+
+.hero{background:#3A0B11;color:#fff}
+.stage{position:relative;display:flex;align-items:center;aspect-ratio:2.4/1;background:#18080B;overflow:hidden}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#18080B 0%,rgba(34,7,12,.96) 38%,rgba(48,9,16,.82) 48%,rgba(48,9,16,0) 66%);pointer-events:none}
+.stage .heroPhoto{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:right center}
+.heroCopy{position:relative;z-index:1;width:48%;padding:24px 0 24px 5vw}
+.who{margin:0;font-size:13px;font-weight:600;color:#D9C9CB}
+.heroCopy h1{margin:12px 0 14px;font-size:clamp(30px,3.9vw,56px);font-weight:700;line-height:1.2;letter-spacing:-.045em;white-space:nowrap;color:#fff}
+.heroCopy h1 span{color:#F7C3A1}
+.lead{max-width:30em;margin:0;font-size:clamp(14px,1.25vw,17px);color:#DDD0D2;text-wrap:balance}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,2.2vw,32px)}
+.hero .btn{background:#FFF3E6;border-color:#FFF3E6;color:var(--wine);transition:transform .15s ease,background-color .2s ease}
+.hero .ghost{background:rgba(255,255,255,.08);border-color:rgba(255,243,230,.38);color:#FFF3E6}
+.hero .btn:active{transform:scale(.97)}
+.facts{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:32px;max-width:1120px;margin:0 auto;padding:26px 24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none;text-align:center}
+.stats li+li{border-left:1px solid rgba(255,238,218,.2)}
+.stats strong{display:block;font-size:40px;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#FFE9CF}
+.stats span{display:block;font-size:12px;color:#D9C2C2}
+.count{margin:0;padding-left:32px;border-left:1px solid rgba(255,238,218,.2);font-size:14px;color:#E3D1CF}
+
+/* 전역 scroll-padding-top(96px)에서 머리글 높이(64px)를 넘는 만큼 되돌립니다. */
+.section{padding:104px 24px;scroll-margin-top:-32px}
+.wrap{max-width:1120px;margin:0 auto}
+.section h2,.explore>h2{margin:0 0 40px;font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.3;letter-spacing:-.04em}
+.works{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.card{display:flex;flex-direction:column;padding:28px 24px 24px;background:#fff;border-radius:24px}
+.card :global(.app-icon){width:64px;height:64px;border-radius:15px;box-shadow:none}
+.card h3{margin:20px 0 0;font-size:26px;font-weight:700;line-height:1.3;letter-spacing:-.03em}
+.kind{margin:0;font-size:14px;font-weight:700;color:var(--wine)}
+.desc{margin:12px 0;font-size:15px;color:var(--muted)}
+.more{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;font-size:15px;font-weight:700;color:var(--wine)}
+.more::after{content:"→";margin-left:8px;color:var(--orange)}
+.shot{position:relative;width:100%;aspect-ratio:4/3;margin-top:auto;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.shot img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.portrait img{left:24%;top:16px;width:52%;height:auto;border-radius:18px 18px 0 0}
+.all{margin:32px 0 0;text-align:center}
+
+.aboutGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
+.aboutGrid img{width:100%;height:auto;border-radius:20px}
+.aboutGrid h2{margin-bottom:24px}
+.aboutGrid p{margin:16px 0 0;font-size:17px;color:var(--muted)}
+.aboutGrid .kicker{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--wine)}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
+.home :global(#apps),.home :global(#contact){scroll-margin-top:0}
+.contact h3{margin:0;font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.03em}
+.contact p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.contactActions{display:flex;flex-wrap:wrap;gap:10px}
+.contactActions :global(.button){min-height:48px;padding:10px 22px;border:1px solid var(--wine);background:#fff;box-shadow:none;color:var(--wine);font-size:15px;font-weight:700;overflow-wrap:anywhere}
+
+.blog{border-top:1px solid var(--line)}
+.posts a{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:20px 0;border-top:1px solid var(--line);font-size:19px;font-weight:700}
+.posts a::after{content:"→";flex:none;color:var(--orange)}
+.blog .more{margin-top:16px}
+
+/* 더 둘러보기: 기존 긴 목록을 ID째 접어 둔 영역 */
+.explore{padding:104px 0;border-top:1px solid var(--line)}
+.explore>h2,.fold>summary{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.fold>summary{position:relative;display:grid;gap:2px;align-content:center;min-height:84px;padding:16px 48px 16px 0;border-top:1px solid var(--line);list-style:none;cursor:pointer}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:400;line-height:1;color:var(--orange)}
+.fold[open]>summary::after{content:"−"}
+.fold:last-child>summary{border-bottom:1px solid var(--line)}
+.foldTitle{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.foldNote{font-size:14px;color:var(--muted)}
+
+/* 접힌 영역 안에서는 기존 구역 스타일을 쓰되 바탕·여백·큰 제목만 이 화면에 맞춥니다. */
+.home .foldBody{--ink:#171314;--ink-secondary:#463F41;--muted:#625B5D;--line:#E7E3E4;--line-strong:#CFC8CA;--paper:#F4F3F3;--accent:#5A1018;padding-block:16px;background:var(--soft);color:var(--ink);font-weight:500}
+.home .foldBody :global(.shell){width:min(1120px,calc(100% - 48px))}
+.home .foldBody :global(.reveal){animation:none}
+.home .foldBody :is(:global(.apps-section),:global(.testflight-section),:global(.testflight-invite-section),:global(.android-release-section),:global(.site-counter-section),:global(.principles)){padding-block:48px;scroll-margin-top:0;content-visibility:visible}
+.home .foldBody :is(:global(.testflight-invite-section),:global(.android-release-section)){border:0;background:transparent}
+.home .foldBody :global(.section-heading){margin-bottom:32px}
+.home .foldBody :is(:global(.section-heading),:global(.counter-heading),:global(.principles-lead)) h2{font-size:clamp(26px,3vw,38px);line-height:1.25;letter-spacing:-.04em}
+.home .foldBody :global(.family-nav){top:64px;margin:0 0 32px;background:var(--soft);backdrop-filter:none}
+.home .foldBody :global(.app-family){scroll-margin-top:44px}
+.home .foldBody :global(.counter-heading){margin-bottom:28px}
+.home .foldBody :global(.counter-grid) article{min-height:140px}
+.home .foldBody :global(.counter-grid) strong{margin:auto 0 12px;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-.05em}
+.home .foldBody :global(.tmb-home-section){margin-block:24px 32px}
+.wallSlot{padding-top:32px}
+.resources{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:16px 0 32px;border-top:1px solid var(--line);font-size:15px}
+.resources a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--wine)}
+
+/* 하단: 사이트맵 링크는 공용 그대로, 색만 와인으로 */
+.home :global(.site-footer){padding:48px 0 32px;border-top:0;background:var(--wine);color:#fff}
+.home :global(.footer-inner){width:min(1120px,calc(100% - 48px))}
+.home :global(.site-footer) :global(.wordmark){font-size:20px;color:#fff}
+.home :global(.site-footer) :is(:global(.footer-brand) p,:global(.footer-group-title),:global(.copyright)){color:#E3D1CF}
+.home :global(.site-footer) :global(.footer-brand-parent){color:#E3D1CF!important}
+.home :global(.site-footer) :is(:global(.footer-brand-parent) a,:global(.footer-group) a,:global(.footer-group) a:hover){color:#fff}
+.home :global(.site-footer) :global(.copyright){border-top-color:rgba(255,238,218,.2)}
+
+@media (hover:hover){
+.more:hover,.posts a:hover,.resources a:hover,.home :global(.header-download):hover,.home :global(.site-footer) a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+
+@media (max-width:920px){
+.cards{grid-template-columns:minmax(0,1fr);max-width:440px;margin:0 auto}
+.aboutGrid{grid-template-columns:minmax(0,1fr);gap:40px}
+.home :global(.site-nav){gap:18px}
+}
+
+@media (max-width:820px){
+.stage{display:block;aspect-ratio:auto;background:linear-gradient(#18080B 72%,#3A0B11)}
+.stage::after{display:none}
+.heroCopy{z-index:2;width:100%;padding:28px 20px 0;text-align:left}
+.heroCopy h1{margin:10px 0 12px;font-size:clamp(27px,9vw,52px)}
+.lead{font-size:15px}
+.actions{flex-wrap:nowrap;gap:8px;margin-top:18px}
+.actions .btn{padding:10px 18px;font-size:14px}
+.stage .heroPhoto{position:relative;inset:auto;z-index:1;height:clamp(180px,30vh,320px);margin-top:-8px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 40%,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 40%,#000 80%,transparent 100%)}
+.facts{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 20px 18px}
+.stats strong{font-size:30px}
+.count{padding:10px 0 0;border-left:0;border-top:1px solid rgba(255,238,218,.2);text-align:center;font-size:12px;line-height:1.5}
+.contact{flex-direction:column;align-items:flex-start;margin-top:48px}
+}
+
+@media (max-width:600px){
+.home :global(.header-inner),.home :global(.footer-inner),.explore>h2,.fold>summary,.home .foldBody :global(.shell){width:calc(100% - 40px)}
+.home :global(.header-download){margin-left:auto}
+.section{padding:64px 20px}
+.section h2,.explore>h2{margin-bottom:28px}
+.aboutGrid h2{margin-bottom:20px}
+.card{padding:24px 20px 20px;border-radius:20px}
+.posts a{font-size:17px}
+.explore{padding:64px 0}
+.foldTitle{font-size:17px}
+.foldNote{font-size:13px}
+.home .foldBody :is(:global(.apps-section),:global(.testflight-section),:global(.testflight-invite-section),:global(.android-release-section),:global(.site-counter-section),:global(.principles)){padding-block:32px}
+.home .foldBody :global(.family-nav){margin-inline:-20px;padding-inline:20px}
+.home .foldBody :global(.app-family){scroll-margin-top:36px}
+.home .foldBody :global(.counter-grid) article{min-height:112px}
+}
+
+@media (prefers-reduced-motion:reduce){
+.home *,.home *::before,.home *::after{animation:none!important;transition:none!important}
+}

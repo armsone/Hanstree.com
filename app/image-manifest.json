@@ -1055,6 +1055,12 @@
     "height": 676,
     "srcSet": "/optimized/36a6806d771c29d1-128.webp 128w, /optimized/36a6806d771c29d1-640.webp 640w, /optimized/36a6806d771c29d1-901.webp 901w"
   },
+  "/hanstree/maker-desk.webp": {
+    "src": "/optimized/0ffa0bc0c4b42e5e-1920.webp",
+    "width": 1942,
+    "height": 809,
+    "srcSet": "/optimized/0ffa0bc0c4b42e5e-128.webp 128w, /optimized/0ffa0bc0c4b42e5e-640.webp 640w, /optimized/0ffa0bc0c4b42e5e-1280.webp 1280w, /optimized/0ffa0bc0c4b42e5e-1920.webp 1920w"
+  },
   "/hanstree/meeting-art.jpg": {
     "src": "/optimized/a71d67c4d2d0ddcf-1448.webp",
     "width": 1448,

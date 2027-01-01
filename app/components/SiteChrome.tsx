@@ -4,6 +4,8 @@ import { getSiteBrand } from "../site-brand";
 import { SiteHeaderBrand } from "./SiteHeaderBrand";
 
 type ChromeProps = { currentPageName?: string };
+// maker는 hanstree.com 첫 화면 전용입니다. 글자 로고와 항상 보이는 다운로드 링크만 달라지고 메뉴는 같습니다.
+type HeaderProps = ChromeProps & { variant?: "maker" };
 
 // 스페이스 메뉴의 워크룸 링크는 카탈로그의 플랫폼 주소를 그대로 씁니다. 주소는 data.ts 한 곳에서만 바꿉니다.
 const workroomHref = findApp("hanstree-workroom")?.platforms[0]?.url ?? "/apps/hanstree-workroom";
@@ -26,14 +28,14 @@ async function chromeLinks(currentPageName?: string) {
   };
 }
 
-export async function SiteHeader({ currentPageName }: ChromeProps = {}) {
+export async function SiteHeader({ currentPageName, variant }: HeaderProps = {}) {
   const { brand, app, appsHref, supportHref, supportLabel, showHeaderSupport } = await chromeLinks(currentPageName);
   const supportTitle = app ? `${app.name} 지원과 문의` : undefined;
   const isHanstree = brand.name !== "NASFINDER";
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <SiteHeaderBrand name={brand.name} koreanName={brand.koreanName} icon={brand.icon} showNasFinderIcon={brand.name === "NASFINDER"} currentPageName={currentPageName} />
+        <SiteHeaderBrand name={variant === "maker" ? "Hanstree" : brand.name} koreanName={brand.koreanName} icon={brand.icon} showNasFinderIcon={brand.name === "NASFINDER"} currentPageName={currentPageName} />
         <nav className="site-nav" aria-label="주요 메뉴">
           {isHanstree && <Link href="/apps/hantool">한툴</Link>}
           <Link href="/#works">만든 것들</Link>
@@ -50,6 +52,7 @@ export async function SiteHeader({ currentPageName }: ChromeProps = {}) {
           <Link href="/#contact">이야기</Link>
           {showHeaderSupport && <Link href={supportHref} title={supportTitle}>{supportLabel}</Link>}
         </nav>
+        {variant === "maker" && <Link className="header-download" href="/#downloads">다운로드</Link>}
         {/* 작은 화면 전용 메뉴. 같은 링크를 details로 접어 두고 CSS로 화면 크기에 따라 하나만 보여줍니다. */}
         <details className="nav-mobile">
           <summary>메뉴</summary>
