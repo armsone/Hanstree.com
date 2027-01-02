@@ -60,7 +60,7 @@ const appCatalog: AppData[] = [
     ],
     features: [
       { title: "휴대폰에서 하나와 대화", body: "하나를 열어 계정으로 로그인하고 놀이터의 대화를 이용합니다. Android에서 날씨를 물으면 지금 보고 있는 대화에 날씨 카드가 나타납니다.", icon: "/apps/starmanager/features/feature-02.webp" },
-      { title: "따로 여는 넥서스", body: "Android 0.9.3은 입력창 위 ‘하나’·‘맥스’ 옆에 ‘넥서스’ 섹션을 따로 둡니다. 넥서스에 다녀와도 기존 대화와 쓰던 글은 그대로입니다. 넥서스에는 AI 6명(GPT·Claude·Gemini 두 계정·LG 엑사원·맥스)과 의장이 참여합니다. 답변을 준비하는 AI는 아이콘과 점 3개로 표시하고, 새 글은 줄별로 나타나며 아이콘 위치도 다듬었습니다. 하나와 코덱스는 넥서스 참여에서만 빠지고 지난 글은 그대로 남습니다. iPhone·iPad는 TestFlight에서 설치 가능한 버전을 확인하세요.", icon: "/shared/feature-art/feature-04.webp" },
+      { title: "하단 메뉴로 오가는 다섯 화면", body: "앱을 열면 하나에서 시작합니다. 하단의 넥서스·맥스·하나·서버 현황·뭐먹지 아이콘을 누르거나 화면을 좌우로 넘겨 이동하세요. 마지막 화면에서 한 번 더 넘기면 첫 화면으로 이어집니다. 맥스는 같은 기기에서 앱을 다시 열어도 대화를 이어갈 수 있습니다. 넥서스에 다녀와도 기존 대화와 쓰던 글은 그대로입니다. 넥서스에는 AI 6명(GPT·Claude·Gemini 두 계정·LG 엑사원·맥스)과 의장이 참여합니다. 답변을 준비하는 AI는 아이콘과 점 3개로 표시하고, 새 글은 줄별로 나타나며 아이콘 위치도 다듬었습니다. 하나와 코덱스는 넥서스 참여에서만 빠지고 지난 글은 그대로 남습니다. iPhone·iPad는 TestFlight에서 설치 가능한 버전을 확인하세요.", icon: "/shared/feature-art/feature-04.webp" },
       { title: "Gemini 사용량과 맥스 릴레이 현황", body: "사용량 조회 권한이 있는 분은 계정별 Gemini 잔여량과 맥스 릴레이의 진행 중인 요청 수, 오늘 처리 건수와 성공률, 최근 24시간 그래프를 볼 수 있습니다. 태블릿에서는 플립 시계와 날씨도 함께 보입니다.", icon: "/shared/feature-art/feature-12.webp" },
       { title: "오늘 뭐 먹지 식당 검색", body: "현재 위치나 직접 지정한 장소를 중심으로 주변 식당을 검색하고, 정사각형 사진을 눌러 상세 정보와 지도 선택을 확인합니다. 예시 음식 사진은 실제 식당 사진과 다를 수 있습니다.", icon: "/apps/hana/screens/nearby-restaurants-078.png" },
       { title: "iPhone 잠금 화면 위젯", body: "지원되는 iPhone의 잠금 화면에 투명 인물 원형 위젯을 추가해 하나를 빠르게 열 수 있습니다.", icon: "/apps/trackpadguard/features/feature-07.webp" },
